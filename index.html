@@ -192,76 +192,10 @@
     .mem-card .label { font-size: 1.35rem; margin-top: 4px; display: none; font-weight: bold; }
     .mem-card.flipped .label { display: block; }
 
-    /* ============ 第2節：裕文國小 3D 立體校園妝點 ============ */
-    .scene-container {
-      flex: 1;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      perspective: 1200px;
-      position: relative;
-      background: #e8f4f8;
-    }
-    .campus-hint {
-      position: absolute;
-      top: 14px;
-      background: rgba(255,255,255,0.95);
-      color: #1d3557;
-      padding: 8px 22px;
-      border-radius: 20px;
-      font-size: 1.35rem;
-      font-weight: bold;
-      border: 3px solid #2d6a4f;
-      z-index: 10;
-    }
-    .campus-3d {
-      width: 680px;
-      height: 460px;
-      background: #c7f9cc;
-      border: 6px solid #57cc99;
-      border-radius: 18px;
-      position: relative;
-      transform-style: preserve-3d;
-      transform: rotateX(48deg) rotateZ(-22deg);
-      box-shadow: -20px 30px 45px rgba(0,0,0,0.22);
-      transition: transform 0.5s ease;
-    }
-    .road-label {
-      position: absolute;
-      font-size: 1.1rem;
-      font-weight: bold;
-      color: #333;
-      background: rgba(255,255,255,0.9);
-      padding: 2px 10px;
-      border-radius: 8px;
-      transform: translateZ(2px);
-    }
-    .road-north { top: -36px; left: 50%; transform: translateX(-50%); }
-    .road-south { bottom: -36px; left: 50%; transform: translateX(-50%); }
-    .road-west { left: -88px; top: 50%; transform: translateY(-50%); }
-    .road-east { right: -92px; top: 50%; transform: translateY(-50%); }
 
-    .building {
-      position: absolute;
-      transform-style: preserve-3d;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      font-size: 1.3rem;
-      color: #fff;
-      text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
-      border-radius: 6px;
-      box-shadow: -6px 10px 0 rgba(0,0,0,0.25);
-    }
-    .building:hover { filter: brightness(1.12); }
-
-    @media(max-width:780px){header h1{font-size:1.05rem}.nav-btns button{font-size:.85rem;padding:7px 10px}.menu-grid{gap:10px}.lesson-card{padding:16px 4px}.lesson-card .icon{font-size:2.5rem}.lesson-card h2{font-size:1.1rem}.lesson-card p{font-size:.85rem}.lesson-card .tag{font-size:.85rem}.mem-card{height:105px}.screen{padding:10px}.prompt-bar{font-size:1.1rem}.campus-3d{scale:.7}}
+    @media(max-width:780px){header h1{font-size:1.05rem}.nav-btns button{font-size:.85rem;padding:7px 10px}.menu-grid{gap:10px}.lesson-card{padding:16px 4px}.lesson-card .icon{font-size:2.5rem}.lesson-card h2{font-size:1.1rem}.lesson-card p{font-size:.85rem}.lesson-card .tag{font-size:.85rem}.mem-card{height:105px}.screen{padding:10px}.prompt-bar{font-size:1.1rem}}
     .note{font:14px "Microsoft JhengHei",sans-serif;color:#666;margin:14px 0;text-align:center}.lesson-card.placeholder{border-style:dashed;opacity:.78}
-    .gate{left:260px;top:10px;width:160px;height:45px;background:#a86142}.school{left:55px;top:75px;width:190px;height:105px;background:#e3a34c}.gym{right:50px;top:80px;width:190px;height:110px;background:#66a6c9}.field{left:125px;bottom:48px;width:430px;height:160px;background:#459968;border:10px solid #f1ece0;border-radius:100px}.decor{position:absolute;font-size:3rem;cursor:pointer;transform:translateZ(20px)}#sky{background:radial-gradient(ellipse at bottom,#26375b,#090c22);color:white;justify-content:center;position:relative;overflow:hidden}#sky .big-btn{z-index:2}.spark{position:absolute;font-size:5rem;animation:boom 1.5s ease-out forwards;pointer-events:none}@keyframes boom{0%{transform:scale(.1);opacity:1}100%{transform:scale(2);opacity:0}}
+    #sky{background:radial-gradient(ellipse at bottom,#26375b,#090c22);color:white;justify-content:center;position:relative;overflow:hidden}#sky .big-btn{z-index:2}.spark{position:absolute;font-size:5rem;animation:boom 1.5s ease-out forwards;pointer-events:none}@keyframes boom{0%{transform:scale(.1);opacity:1}100%{transform:scale(2);opacity:0}}
   
 /* 元旦與農曆春節活動 */
 #wish,#beast,#envelopes{justify-content:flex-start;padding:clamp(10px,2vh,22px);gap:clamp(8px,1.3vh,18px);min-height:0}
@@ -481,13 +415,68 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
  .tree-toolbar .prompt-bar{width:100%;justify-content:center}
 }
 @media(max-height:560px) and (orientation:landscape){.orn-btn svg{height:32px}.orn-btn{font-size:.72rem}.tree-footer .small-action{padding:5px 8px;font-size:.8rem}.tree-footer .big-btn{padding:5px 12px;font-size:.9rem}}
+</style><style>
+/* ============ 第2節：校園平面圖＋立體大樓妝點 ============ */
+#campus,#campus3d{padding:clamp(6px,1.2vh,14px) clamp(8px,1.6vw,30px);gap:clamp(5px,1vh,12px);display:none;min-height:0;overflow:hidden;justify-content:stretch;background:#f3f7ee}
+#campus.active,#campus3d.active{display:flex}
+#campus{flex-direction:row;align-items:stretch}
+.plan-wrap{flex:1 1 auto;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
+#plan-svg{width:100%;height:100%;display:block}
+.plan-side{flex:0 0 clamp(230px,30vw,430px);display:flex;flex-direction:column;gap:clamp(6px,1.2vh,14px);min-height:0;overflow-y:auto}
+.plan-side .prompt-bar{margin:0;padding:8px 14px;font-size:clamp(1.05rem,2vw,1.8rem);justify-content:center}
+.plan-side .plan-tip{margin:0;font-weight:bold;color:#3d5a45;font-size:clamp(.9rem,1.5vw,1.3rem);text-align:center}
+.bld-btn{font:inherit;display:flex;align-items:center;gap:10px;padding:clamp(6px,1.1vh,12px) 12px;border:3px solid #cfdccf;border-radius:16px;background:#fff;cursor:pointer;text-align:left;box-shadow:0 4px 0 #cfdccf;touch-action:manipulation}
+.bld-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #cfdccf}
+.bld-chip{flex:0 0 auto;width:clamp(34px,4vw,52px);aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-weight:bold;font-size:clamp(1rem,1.8vw,1.6rem);color:#fff;text-shadow:0 1px 2px #0006}
+.bld-name{flex:1;font-weight:bold;font-size:clamp(1rem,1.9vw,1.7rem);color:#1d3557;line-height:1.15}
+.bld-name small{display:block;font-size:.62em;color:#5c6b63}
+.bld-count{font-weight:bold;font-size:clamp(.8rem,1.2vw,1.1rem);color:#b3202a;white-space:nowrap}
+#plan-svg .pl-bld{cursor:pointer}
+#plan-svg .pl-bld .pl-shape{transition:filter .15s}
+#plan-svg .pl-bld:hover .pl-shape,#plan-svg .pl-bld:focus .pl-shape{filter:brightness(.93) drop-shadow(0 0 6px #ff9800)}
+#plan-svg .pl-bld:focus{outline:none}
+#plan-svg .pl-badge{animation:plPulse 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes plPulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+.cp-toolbar{width:100%;display:flex;align-items:center;gap:clamp(6px,.9vw,12px);flex-wrap:wrap;flex:0 0 auto}
+.cp-toolbar .prompt-bar{margin:0;padding:7px 14px;font-size:clamp(.95rem,1.8vw,1.6rem)}
+#cp-title{font-weight:bold;font-size:clamp(1.15rem,2.4vw,2.1rem);color:#1d3557;white-space:nowrap}
+.cp-toolbar .cp-right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cp-body{flex:1 1 0;min-height:0;width:100%;display:flex;gap:clamp(6px,1vw,14px)}
+.cp-stage{flex:1 1 auto;min-width:0;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}
+#cp-svg{width:100%;height:100%;display:block;touch-action:none;border-radius:16px;cursor:grab}
+#cp-svg.placing{cursor:crosshair}
+.cp-info{position:absolute;left:10px;top:10px;background:#ffffffe8;border:3px solid #2f9fc7;border-radius:14px;padding:8px 12px;font-weight:bold;color:#1d3557;font-size:clamp(.8rem,1.3vw,1.15rem);line-height:1.45;max-width:min(48%,460px);pointer-events:none}
+.cp-info[hidden]{display:none}
+.cp-panel{flex:0 0 clamp(210px,23vw,340px);display:flex;flex-direction:column;gap:6px;min-height:0;overflow-y:auto;background:#fff;border:4px solid #1d3557;border-radius:18px;padding:8px}
+.cp-panel .panel-title{color:#1d3557}
+.cp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.cp-orn{font:inherit;border:3px solid #dbe3ee;border-radius:12px;background:#f6f9fd;padding:3px 2px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:clamp(.66rem,.9vw,.98rem);font-weight:bold;color:#1d3557;white-space:nowrap;overflow:hidden;touch-action:manipulation}
+.cp-orn svg{width:100%;height:clamp(34px,6vh,66px);pointer-events:none;background:#1d2b4a;border-radius:8px}
+.cp-orn[aria-pressed="true"]{border-color:#d94848;background:#fff0ef;box-shadow:0 0 0 3px #f4a26199}
+.cp-footer{flex:0 0 auto;width:100%;display:flex;gap:clamp(5px,.8vw,10px);align-items:center;flex-wrap:wrap}
+#cp-feedback{margin-right:auto;font-weight:bold;color:#1d3557;font-size:clamp(.85rem,1.5vw,1.35rem)}
+.cp-footer .small-action,.cp-toolbar .small-action{font-size:clamp(.82rem,1.35vw,1.25rem);padding:8px clamp(8px,1vw,15px)}
+.cp-footer .big-btn{font-size:clamp(1rem,1.6vw,1.45rem);padding:9px 20px;background:#1d3557}
+.cp-rotate{display:flex;align-items:center;gap:6px;background:#e6edf7;border-radius:14px;padding:4px 8px}
+.cp-rotate input{width:clamp(80px,11vw,200px);accent-color:#1d3557}
+.cp-rotate .small-action{background:#2f9fc7}
+#cp-name{font:inherit;font-size:clamp(.9rem,1.5vw,1.3rem);padding:6px 10px;border:3px solid #1d3557;border-radius:12px;width:min(190px,28vw);user-select:text;-webkit-user-select:text;background:#fff}
+@media(orientation:portrait){
+ #campus{flex-direction:column}
+ .plan-side{flex:0 0 auto;max-height:34vh}
+ .plan-side .bld-list{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+ .cp-body{flex-direction:column}
+ .cp-panel{flex:0 0 auto;max-height:30vh}
+ .cp-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
+}
+@media(max-height:560px) and (orientation:landscape){.cp-orn svg{height:30px}.cp-footer .small-action{padding:5px 8px;font-size:.78rem}.cp-footer .big-btn{padding:5px 12px;font-size:.9rem}}
 </style></head>
 <body>
 <header><h1>裕文國小｜快樂過節去！</h1><div class="nav-btns"><button class="btn-home" onclick="show('home')"> 首頁</button><select id="voice-select" aria-label="選擇國語音色"><option value="teacher" selected>老師的聲音（預設）</option></select><button class="btn-tts" onclick="speak()"> 語音</button></div></header>
 <main>
 <section id="home" class="screen active"><div class="menu-grid">
 <div class="lesson-card xmas-theme" onclick="show('memory')"><div class="icon art art-tree"><img class="tile-img" src="./images/tree.png" alt=""></div><span class="tag">第 1 節</span><h2>耶誕記憶翻翻樂</h2><p>翻翻樂＋布置我的耶誕樹</p></div>
-<div class="lesson-card xmas-theme" onclick="show('campus')"><div class="icon art art-school"><img class="tile-img" src="./images/school.png" alt=""></div><span class="tag">第 2 節</span><h2>3D 立體校園妝點</h2><p>一起布置我們的校園</p></div>
+<div class="lesson-card xmas-theme" onclick="show('campus')"><div class="icon art art-school"><img class="tile-img" src="./images/school.png" alt=""></div><span class="tag">第 2 節</span><h2>3D 立體校園妝點</h2><p>點平面圖，布置立體大樓</p></div>
 <div class="lesson-card ny-theme" onclick="show('sky')"><div class="icon art art-fireworks"><img class="tile-img" src="./images/fireworks.png" alt=""></div><span class="tag">第 3 節</span><h2>夜空煙火</h2><p>點亮新年的夜空</p></div>
 
 <div class="lesson-card ny-theme" onclick="show('wish')"><div class="icon art art-star"><img class="tile-img" src="./images/star.png" alt=""></div><span class="tag">第 4 節・元旦</span><h2>我的新年小願望</h2><p>選圖卡，大聲念願望</p></div>
@@ -572,7 +561,19 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 <div class="tree-footer"><div id="tree-feedback" role="status">先選一個裝飾，再點樹或地板放上去！</div><button class="small-action" id="tree-bigger" onclick="resizePlaced(1.15)" disabled>變大</button><button class="small-action" id="tree-smaller" onclick="resizePlaced(1/1.15)" disabled>變小</button><button class="small-action" id="tree-delete" onclick="deletePlaced()" disabled>拿掉</button><button class="small-action" onclick="undoPlaced()">復原</button><button class="small-action" onclick="clearPlaced()">全部清除</button><button class="big-btn" onclick="downloadTree()">完成＆下載</button></div>
 <div class="tree-preview" id="tree-preview"><div class="tree-preview-box"><img id="tree-preview-img" alt="我的耶誕布置圖片"><p id="tree-preview-msg">完成了！圖片已下載。</p><div class="row"><button class="big-btn" onclick="downloadTree()">再下載一次</button><button class="small-action" onclick="closeTreePreview()">關閉</button></div></div></div>
 </section>
-<section id="campus" class="screen full-bleed"><div class="scene-container"><div class="campus-hint">點一點，裝飾校園！</div><div class="campus-3d"><div class="building gate" onclick="decorate(this)">校門</div><div class="building school" onclick="decorate(this)">教室</div><div class="building gym" onclick="decorate(this)">活動中心</div><div class="building field" onclick="decorate(this)">操場</div></div></div></section>
+<section id="campus" class="screen">
+<div class="plan-wrap"><svg id="plan-svg" viewBox="40 135 1190 1510" preserveAspectRatio="xMidYMid meet" role="img" aria-label="裕文國小校舍配置平面圖"></svg></div>
+<div class="plan-side"><div class="prompt-bar">點一點，裝飾校園！</div><p class="plan-tip">在平面圖上點一棟大樓，就會出現立體大樓喔！</p><div class="bld-list" id="bld-list"></div></div>
+</section>
+<section id="campus3d" class="screen">
+<div class="cp-toolbar"><span id="cp-title">藍天樓</span><div class="prompt-bar">選一個裝飾，點大樓或草地放上去！</div><div class="cp-right"><label class="tree-name-label">我的名字<input id="cp-name" type="text" maxlength="12" placeholder="寫上名字" autocomplete="off"></label><button class="small-action" id="cp-night" onclick="cpToggleNight()">開燈（夜晚）</button><button class="small-action" onclick="cpToggleInfo()">樓層介紹</button><button class="fullscreen-btn" onclick="show('campus')">回平面圖</button></div></div>
+<div class="cp-body">
+<div class="cp-stage"><svg id="cp-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="可以旋轉的立體大樓"></svg><div class="cp-info" id="cp-info" hidden></div></div>
+<div class="cp-panel"><div class="panel-title">掛在牆上</div><div class="cp-grid" id="cp-wall-grid"></div><div class="panel-title">放在草地或屋頂</div><div class="cp-grid" id="cp-stand-grid"></div></div>
+</div>
+<div class="cp-footer"><div class="cp-rotate"><button class="small-action" onclick="cpSpin(-30)" aria-label="向左轉">◀ 左轉</button><input id="cp-yaw" type="range" min="0" max="359" value="25" aria-label="旋轉角度"><button class="small-action" onclick="cpSpin(30)" aria-label="向右轉">右轉 ▶</button><button class="small-action" onclick="cpSetZoom(cpZoom*1.2)">拉近</button><button class="small-action" onclick="cpSetZoom(cpZoom/1.2)">拉遠</button></div><div id="cp-feedback" role="status">拖曳天空可以轉動大樓</div><button class="small-action" id="cp-bigger" onclick="cpResize(1.15)" disabled>變大</button><button class="small-action" id="cp-smaller" onclick="cpResize(1/1.15)" disabled>變小</button><button class="small-action" id="cp-delete" onclick="cpDelete()" disabled>拿掉</button><button class="small-action" onclick="cpUndo()">復原</button><button class="small-action" onclick="cpClear()">全部清除</button><button class="big-btn" onclick="cpDownload()">拍照下載</button></div>
+<div class="tree-preview" id="cp-preview"><div class="tree-preview-box"><img id="cp-preview-img" alt="我布置的大樓圖片"><p id="cp-preview-msg"></p><div class="row"><button class="big-btn" onclick="cpDownload()">再下載一次</button><button class="small-action" onclick="document.getElementById('cp-preview').classList.remove('open')">關閉</button></div></div></div>
+</section>
 <section id="sky" class="screen">
 <canvas id="firework-canvas" aria-label="夜空煙火動畫"></canvas>
 <video id="fire-video" playsinline muted loop hidden></video><img id="fire-gif" alt="自訂煙火動畫" hidden>
@@ -598,7 +599,6 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 let page='home',first=null,lock=false;
 function show(id){if(page==='sky'&&id!=='sky'){fireVideo.pause();if(frame){cancelAnimationFrame(frame);frame=0}}page=id;document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));if(id==='memory')resetCards();if(id==='sky')initFire()}
 function resetCards(){first=null;lock=false;const pairs=[['santa','聖誕老人'],['tree','聖誕樹'],['gift','禮物'],['bell','鈴鐺']];const a=[...pairs,...pairs].sort(()=>Math.random()-.5);document.getElementById('cards').innerHTML='';a.forEach(([icon,label])=>{let c=document.createElement('div');c.className='mem-card';c.textContent='？';c.onclick=()=>{if(lock||c.classList.contains('flipped'))return;c.classList.add('flipped');c.innerHTML=art(icon)+'<span class="label">'+label+'</span>';if(!first){first={c,icon};return}if(first.icon===icon){first=null;return}let old=first.c;first=null;lock=true;setTimeout(()=>{for(let x of [old,c]){x.classList.remove('flipped');x.textContent='？'}lock=false},850)};document.getElementById('cards').append(c)})}
-function decorate(el){if(el.querySelector('.decor-art'))el.querySelector('.decor-art').remove();else el.insertAdjacentHTML('afterbegin',art('tree','decor-art'))}
 
 function speak(){say(document.querySelector('#'+page+' .activity-instruction, #'+page+' .prompt-bar, #'+page+' .campus-hint')?.textContent||'快樂過節去')}
 
@@ -874,4 +874,239 @@ function downloadTree(){
 function treeFail(){treeStatus('這台裝置無法自動產生圖片，請用螢幕截圖保存。')}
 function closeTreePreview(){document.getElementById('tree-preview').classList.remove('open')}
 initTreeScene();
+
+/* ============ 第2節：校園平面圖＋可旋轉的立體大樓 ============ */
+const cpBuildings={
+ A:{name:'藍天樓',letter:'A',color:'#2f9fc7',ink:'#fff',L:72,D:14,bays:12,info:['3F：自然教室、多功能教室、電腦教室、音樂教室','2F：資源班、輔導室、教務處、校長室、會議室','1F：健康中心、學務處、總務處、圖書館、視聽教室']},
+ B:{name:'智慧樓',letter:'B',color:'#f3d400',ink:'#3b3200',L:34,D:16,bays:4,info:['3F：405、406 教室','2F：402、403、404 教室','1F：101、201、401 教室']},
+ C:{name:'樂學樓',letter:'C',color:'#7cb342',ink:'#fff',L:48,D:16,bays:7,info:['3F：504～506 教室','2F：203～205、501～503 教室、穿堂','1F：202 教室、穿堂']},
+ D:{name:'彩虹樓',letter:'D',color:'url(#cpRainbow)',chip:'linear-gradient(90deg,#e53935,#fb8c00,#fdd835,#43a047,#1e88e5,#8e24aa)',ink:'#fff',L:62,D:12,bays:8,info:['3F：601～607 教室','2F：301～306 教室、教師研究室','1F：102～107 教室、玄關']},
+ E:{name:'綜合大樓',sub:'夢想館',letter:'E',color:'#8e7cc3',ink:'#fff',L:24,D:30,bays:3,court:true,info:['夢想館：三樓球場','206～208、307 教室','音樂教室、東側平台']}
+};
+Object.values(cpBuildings).forEach(b=>{b.floors=3;b.H=3*3.6+1.2;b.decos=[]});
+const CPS=20,CP_FL=3.6*CPS,CP_PAR=1.2*CPS,CP_PITCH=28*Math.PI/180,CP_CP=Math.cos(CP_PITCH),CP_SP=Math.sin(CP_PITCH),CP_M=7;
+
+/* ---------- 平面圖 ---------- */
+function plText(x,y,t,size,cls,extra){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" dominant-baseline="central" class="'+(cls||'pl-t')+'" '+(extra||'')+'>'+t+'</text>'}
+function plVText(x,y1,y2,t,size,cls){const ch=[...t],step=Math.min(size*1.15,(y2-y1)/ch.length),y0=(y1+y2)/2-step*(ch.length-1)/2;return ch.map((c,i)=>plText(x,(y0+i*step).toFixed(1),c,size,cls)).join('')}
+function plCells(cells,size){return cells.map(([x1,y1,x2,y2,t])=>'<rect x="'+x1+'" y="'+y1+'" width="'+(x2-x1)+'" height="'+(y2-y1)+'" class="pl-cell"/>'+(t?((y2-y1)>(x2-x1)*1.6&&t.length>2&&!/^\d+$/.test(t)?plVText((x1+x2)/2,y1+6,y2-6,t,size):plText((x1+x2)/2,(y1+y2)/2,t,t.length>3?size*.78:size)):'')).join('')}
+function plRows(xs,ys,rows){const out=[];rows.forEach((r,i)=>r.forEach((t,j)=>{if(t!==null)out.push([xs[j],ys[i],xs[j+1],ys[i+1],t])}));return out}
+function plBadge(x,y,w,t,fill,ink){return '<g class="pl-badge"><rect x="'+(x-w/2)+'" y="'+(y-24)+'" width="'+w+'" height="48" rx="8" fill="'+fill+'" stroke="#fff" stroke-width="4"/>'+plText(x,y,t,30,'pl-badge-t','fill="'+ink+'"')+'</g>'}
+function buildPlan(){
+ const A=plRows([217,292,381,470,558,750,838],[347,422,497,570],[['3F廁所','自然教室','多功能教室','電腦教室','音樂教室',''],['2F廁所','資源班','輔導室','教務處',null,'2F廁所'],['1F廁所','健康中心','學務處','總務處','玄關','1F廁所']]).concat([[558,422,621,497,'人事'],[621,422,750,497,'校長室'],[152,347,217,570,'樓梯'],[152,570,750,625,'地下室'],[750,570,838,625,'地下室廁所']]);
+ const D=plRows([132,218,283,359,436,513,590,667,743],[665,718,771,828],[['607','3F廁所','606','605','604','603','602','601'],['教研室','2F廁所','306','305','304','303','302','301'],['玄關','1F廁所','107','106','105','104','103','102']]);
+ const B=plRows([759,849,940,1032,1105],[652,722,788,855],[['507','406','405','3F廁所'],['404','403','402','2F廁所'],['101','201','401','1F廁所']]);
+ const C=plRows([390,468,541,615,682,759,848],[930,1006,1082,1158],[['3F廁所','','',null,'506','505'],['2F廁所','504','503','穿堂','502','501'],['1F廁所','205','204','穿堂','203','202']]).concat([[468,930,682,1006,''],[335,930,390,1158,'東側樓梯'],[848,930,906,1158,'西側樓梯']]).filter(c=>!(c[0]===541&&c[1]===930)&&!(c[0]===468&&c[1]===930&&c[2]===541));
+ const E=[[128,860,195,1178,'夢想館三樓球場'],[195,860,263,958,'307'],[195,958,263,1056,'208'],[195,1056,263,1178,'207'],[263,860,340,958,'音樂教室'],[263,958,340,1095,'206'],[263,1095,340,1178,'東側平台']];
+ const aCurve='M838 347H1095Q1088 545 862 625H838Z';
+ let s='<defs><linearGradient id="plRainbow" x1="0" x2="1"><stop offset="0" stop-color="#e53935"/><stop offset=".2" stop-color="#fb8c00"/><stop offset=".4" stop-color="#fdd835"/><stop offset=".6" stop-color="#43a047"/><stop offset=".8" stop-color="#1e88e5"/><stop offset="1" stop-color="#8e24aa"/></linearGradient><clipPath id="plACurve"><path d="'+aCurve+'"/></clipPath></defs>';
+ s+='<style>#plan-svg .pl-t{fill:#26323a;font-weight:bold}#plan-svg .pl-cell{fill:none;stroke:#7b8a93;stroke-width:1.5}#plan-svg .pl-road{fill:#cfd5d9}#plan-svg .pl-road-t{fill:#53616b;font-weight:bold;letter-spacing:6px}#plan-svg .pl-badge-t{font-weight:bold}</style>';
+ // 道路
+ s+='<rect class="pl-road" x="40" y="135" width="1190" height="100"/><rect class="pl-road" x="40" y="1585" width="1190" height="60"/><rect class="pl-road" x="40" y="135" width="66" height="1510"/><rect class="pl-road" x="1126" y="135" width="104" height="1510"/>';
+ s+='<path d="M60 185H1210M73 250V1630M1178 250V1630M60 1615H1210" stroke="#fff" stroke-width="3" stroke-dasharray="22 18"/>';
+ s+=plText(635,170,'裕　文　路',40,'pl-road-t')+plText(635,1615,'裕　信　二　街',34,'pl-road-t')+plVText(73,600,1150,'裕文一街',40,'pl-road-t')+plVText(1178,600,1150,'裕信路',42,'pl-road-t');
+ // 校地
+ s+='<rect x="123" y="262" width="992" height="1310" fill="#e6f0da"/><path d="M465 262H123V1572H1115V262H773" fill="none" stroke="#5b6b5a" stroke-width="5"/>';
+ s+='<rect x="536" y="210" width="136" height="82" fill="#fff" stroke="#5b6b5a" stroke-width="3"/>'+plText(604,251,'警衛室',26)+plText(497,248,'小門',22)+plText(722,248,'大門',22)+plText(270,290,'戶外停車場',24);
+ s+='<rect x="1058" y="1052" width="56" height="103" fill="#fff" stroke="#5b6b5a" stroke-width="3"/>'+plVText(1086,1058,1150,'西側門',22)+plVText(110,830,900,'東側門',18);
+ s+='<g><path d="M1060 300l12 -28l12 28l-12 -8z" fill="#c62828"/>'+plText(1072,318,'北',22)+'</g>';
+ // 操場、司令台
+ s+='<ellipse cx="510" cy="1400" rx="278" ry="104" fill="#d9825b"/><ellipse cx="510" cy="1400" rx="226" ry="66" fill="#8cc56b"/><ellipse cx="510" cy="1400" rx="252" ry="85" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/>'+plText(510,1400,'操場',44);
+ s+='<rect x="472" y="1178" width="212" height="90" fill="#fff" stroke="#5b6b5a" stroke-width="3"/>'+plText(578,1223,'司令台',36);
+ s+='<rect x="790" y="860" width="56" height="78" fill="#f7c6cc" stroke="#b0646c" stroke-width="2"/>'+plVText(818,866,932,'欣橋',22);
+ // 大樓
+ const bld=(id,shape,cells,badge,fill)=>'<g class="pl-bld" data-b="'+id+'" tabindex="0" role="button" aria-label="'+cpBuildings[id].name+'">'+shape.replace('/>',' class="pl-shape" fill="'+fill+'" stroke="#36454f" stroke-width="3"/>')+plCells(cells,20)+badge+'</g>';
+ s+=bld('A','<path d="M152 347H1095Q1088 545 862 625H152Z"/>',A,'',"#d7eef7").replace('</g>','<g clip-path="url(#plACurve)"><path d="M838 422H1100M838 497H1100M838 570H1100" stroke="#7b8a93" stroke-width="1.5"/></g>'+plText(905,384,'陽光廣場',20)+plText(905,459,'會議室',20)+plText(900,534,'圖書室',20)+plText(895,597,'視聽教室',18)+plBadge(662,582,170,'藍天樓(A)','#2f9fc7','#fff')+'</g>');
+ s+=bld('D','<rect x="132" y="665" width="611" height="163"/>',D,plBadge(510,640,160,'彩虹樓(D)','url(#plRainbow)','#fff'),'#fdf3f6');
+ s+=bld('B','<rect x="759" y="652" width="346" height="203"/>',B,plBadge(940,632,160,'智慧樓(B)','#f3d400','#3b3200'),'#fffbd6');
+ s+=bld('C','<rect x="335" y="930" width="571" height="228"/>',C,plBadge(580,955,160,'樂學樓(C)','#7cb342','#fff'),'#e8f4dc');
+ s+=bld('E','<path d="M128 860H340V1178H128Z"/>',E,plBadge(245,1205,234,'綜合大樓(E)','#8e7cc3','#fff'),'#ece6f6');
+ const svg=document.getElementById('plan-svg');svg.innerHTML=s;
+ svg.querySelectorAll('.pl-bld').forEach(g=>{g.addEventListener('click',()=>openBuilding(g.dataset.b));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBuilding(g.dataset.b)}})});
+ const list=document.getElementById('bld-list');
+ Object.entries(cpBuildings).forEach(([id,b])=>{const btn=document.createElement('button');btn.type='button';btn.className='bld-btn';btn.innerHTML='<span class="bld-chip" style="background:'+(b.chip||b.color)+';color:'+b.ink+'">'+b.letter+'</span><span class="bld-name">'+b.name+(b.sub?'<small>'+b.sub+'</small>':'')+'</span><span class="bld-count" id="bld-count-'+id+'"></span>';btn.onclick=()=>openBuilding(id);list.append(btn)})
+}
+function updatePlanCounts(){Object.entries(cpBuildings).forEach(([id,b])=>{const n=b.decos.length;document.getElementById('bld-count-'+id).textContent=n?'已布置 '+n+' 個':''})}
+
+/* ---------- 裝飾圖案（單位：1 公尺 = 20） ---------- */
+function cpQuad(p0,c,p1,t){const u=1-t;return[u*u*p0[0]+2*u*t*c[0]+t*t*p1[0],u*u*p0[1]+2*u*t*c[1]+t*t*p1[1]]}
+function cpLights(id,colors){let s='<g id="cps-'+id+'"><path d="M-120 -6Q-60 22 0 -6Q60 22 120 -6" fill="none" stroke="#25352a" stroke-width="2.5"/>';for(let i=0;i<16;i++){const k=i<8?0:1,t=((i%8)+.5)/8,p=cpQuad([-120+120*k,-6],[-60+120*k,22],[120*k,-6],t);s+='<ellipse class="bulb glow" cx="'+p[0].toFixed(1)+'" cy="'+(p[1]+6).toFixed(1)+'" rx="5.5" ry="7.5" fill="'+colors[i%colors.length]+'" style="animation-delay:'+((i*.29)%1.3).toFixed(2)+'s"/>'}return s+'</g>'}
+const cpSnowArms=(()=>{let a='';for(let i=0;i<6;i++)a+='<path transform="rotate('+(i*60)+')" d="M0 0V-36M0 -24L-9 -33M0 -24L9 -33M0 -12L-7 -19M0 -12L7 -19"/>';return a})();
+const cpIcicles=(()=>{let s='';for(let i=0;i<24;i++){const x=-115+i*10,l=12+((i*7)%4)*9;s+='<path d="M'+x+' 0V'+l+'" stroke="#d9f3ff" stroke-width="3" stroke-linecap="round" class="glow"/><circle class="bulb glow" cx="'+x+'" cy="'+(l+2)+'" r="3" fill="#fff" style="animation-delay:'+((i*.23)%1.3).toFixed(2)+'s"/>'}return s})();
+const cpStarBulbs=(()=>{let s='';starPoints(36,15).split(' ').forEach((p,i)=>{const [x,y]=p.split(',');s+='<circle class="bulb glow" cx="'+x+'" cy="'+y+'" r="4" fill="#fff59d" style="animation-delay:'+(i*.13).toFixed(2)+'s"/>'});return s})();
+const cpWallItems={
+ 'lights-color':{label:'彩色燈串',vb:'-125 -25 250 60',box:[-125,-12,250,40],svg:cpLights('lights-color',['#ff4d4d','#ffd23f','#3ec1ff','#7bed6c','#ff8ae2'])},
+ 'lights-warm':{label:'暖黃燈串',vb:'-125 -25 250 60',box:[-125,-12,250,40],svg:cpLights('lights-warm',['#ffe08a','#fff3c4'])},
+ 'icicle':{label:'冰柱燈',vb:'-125 -12 250 64',box:[-125,-6,250,52],svg:'<g id="cps-icicle"><path d="M-120 0H120" stroke="#9fb4bf" stroke-width="2.5"/>'+cpIcicles+'</g>'},
+ 'star-light':{label:'星星燈',vb:'-42 -42 84 84',box:[-40,-40,80,80],svg:'<g id="cps-star-light"><polygon points="'+starPoints(36,15)+'" fill="#fff6c2" fill-opacity=".35" stroke="#ffd54a" stroke-width="4" stroke-linejoin="round" class="glow"/>'+cpStarBulbs+'</g>'},
+ 'snow-light':{label:'雪花燈',vb:'-42 -42 84 84',box:[-40,-40,80,80],svg:'<g id="cps-snow-light"><g stroke="#cdeeff" stroke-width="4.5" stroke-linecap="round" fill="none" class="glow">'+cpSnowArms+'</g><circle class="bulb glow" r="5" fill="#fff"/></g>'},
+ 'wreath':{label:'聖誕花圈',vb:'-44 -42 88 92',box:[-40,-40,80,88],svg:'<g id="cps-wreath"><circle r="28" fill="none" stroke="#2e7d32" stroke-width="15"/><circle r="28" fill="none" stroke="#5cb860" stroke-width="7" stroke-dasharray="6 6"/>'+[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4+.3;return '<circle class="bulb glow" cx="'+(Math.cos(a)*28).toFixed(1)+'" cy="'+(Math.sin(a)*28).toFixed(1)+'" r="4" fill="#e53935" style="animation-delay:'+(i*.17).toFixed(2)+'s"/>'}).join('')+'<path d="M0 28L-20 16L-18 40ZM0 28L20 16L18 40Z" fill="#d32f2f" stroke="#8f1515" stroke-width="2"/><path d="M-3 30L-12 48M3 30L12 48" stroke="#d32f2f" stroke-width="5" stroke-linecap="round"/><circle cy="28" r="6" fill="#e84545"/></g>'},
+ 'deer-light':{label:'麋鹿燈飾',vb:'-46 -70 104 112',box:[-42,-68,96,108],svg:'<g id="cps-deer-light"><g fill="none" stroke="#fff0b3" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="glow"><path d="M-30 0Q-30 -18 -5 -18H22Q34 -18 34 -4Q34 8 22 8H-20Q-30 8 -30 0Z"/><path d="M-22 8L-26 36M-12 8L-10 36M16 8L12 36M26 8L30 36M24 -16L34 -40M30 -44Q40 -50 50 -42Q46 -36 34 -36ZM34 -46L28 -64M31 -56L22 -60M38 -46L44 -64M42 -56L50 -60M-30 -4L-38 -10"/></g><circle class="bulb glow" cx="50" cy="-42" r="4" fill="#ff5252"/></g>'},
+ 'santa-climb':{label:'爬牆耶誕老人',vb:'-40 -78 80 156',box:[-34,-74,68,148],svg:'<g id="cps-santa-climb"><path d="M-14 -72V72M14 -72V72" stroke="#c49a6c" stroke-width="3.5"/><path d="M-14 -60H14M-14 -44H14M-14 -28H14M-14 -12H14M-14 4H14M-14 20H14M-14 36H14M-14 52H14M-14 68H14" stroke="#c49a6c" stroke-width="3"/><path d="M-11 -6L-13 -34M11 -6L13 -36" stroke="#d32f2f" stroke-width="8" stroke-linecap="round"/><circle cx="-13" cy="-36" r="5" fill="#fff"/><circle cx="13" cy="-38" r="5" fill="#fff"/><rect x="-12" y="16" width="9" height="20" rx="3" fill="#d32f2f"/><rect x="3" y="16" width="9" height="14" rx="3" fill="#d32f2f"/><rect x="-14" y="34" width="12" height="7" rx="3" fill="#222"/><rect x="1" y="28" width="12" height="7" rx="3" fill="#222"/><ellipse cy="2" rx="16" ry="19" fill="#d32f2f" stroke="#9a1b1b" stroke-width="2"/><rect x="-16" y="6" width="32" height="6" fill="#222"/><rect x="-4" y="5" width="8" height="8" fill="#f2c94c"/><circle cy="-24" r="10" fill="#f5d0b0"/><path d="M-11 -22Q-10 -8 0 -6Q10 -8 11 -22Q4 -17 0 -18Q-4 -17 -11 -22Z" fill="#fff"/><path d="M-11 -29Q-6 -44 10 -42L14 -32Q4 -36 -11 -29Z" fill="#d32f2f"/><ellipse cy="-29" rx="12" ry="4" fill="#fff"/><circle cx="15" cy="-33" r="4" fill="#fff"/></g>'},
+ 'banner':{label:'聖誕布條',vb:'-116 -30 232 60',box:[-114,-28,228,56],svg:'<g id="cps-banner"><rect x="-110" y="-24" width="220" height="48" rx="6" fill="#c62828" stroke="#f2c94c" stroke-width="4"/><text y="-3" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="bold" font-family="DFKai-SB,BiauKai,Microsoft JhengHei,sans-serif">聖誕快樂</text><text y="15" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#ffe9a8" font-weight="bold" font-family="Arial,sans-serif">MERRY CHRISTMAS</text><circle class="bulb glow" cx="-98" cy="-12" r="4" fill="#ffd23f"/><circle class="bulb glow" cx="98" cy="-12" r="4" fill="#ffd23f"/></g>'},
+ 'bells':{label:'聖誕鈴鐺',vb:'-42 -40 84 84',box:[-38,-36,76,76],svg:'<g id="cps-bells"><g transform="rotate(-16 -12 -20)"><path d="M-30 18C-30 -4 -26 -18 -12 -20C2 -18 6 -4 6 18L11 23H-35Z" fill="url(#gGold)" stroke="#a87b06" stroke-width="2"/><circle cx="-12" cy="26" r="5" fill="#a87b06"/></g><g transform="rotate(16 12 -20)"><path d="M-6 18C-6 -4 -2 -18 12 -20C26 -18 30 -4 30 18L35 23H-11Z" fill="url(#gGold)" stroke="#a87b06" stroke-width="2"/><circle cx="12" cy="26" r="5" fill="#a87b06"/></g><path d="M0 -24L-20 -36L-18 -14ZM0 -24L20 -36L18 -14Z" fill="#d32f2f" stroke="#8f1515" stroke-width="2"/><circle cy="-24" r="6" fill="#e84545"/><path d="M0 -42V-30" stroke="#2e7d32" stroke-width="4"/></g>'}
+};
+const cpTreeBulbs=(()=>{let s='';const pts=[[-28,-50],[0,-44],[28,-52],[-20,-82],[18,-86],[0,-112],[-12,-128],[12,-136],[-38,-30],[38,-34]];const c=['#ff4d4d','#ffd23f','#3ec1ff','#7bed6c','#ff8ae2'];pts.forEach((p,i)=>s+='<circle class="bulb glow" cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="'+c[i%5]+'" style="animation-delay:'+((i*.31)%1.3).toFixed(2)+'s"/>');return s})();
+const cpStandItems={
+ 'inflate-santa':{label:'充氣耶誕老人',vb:'-52 -146 104 152',box:[-50,-142,100,150],svg:'<g id="cps-inflate-santa"><ellipse rx="42" ry="8" fill="#0000002e"/><ellipse cx="-15" cy="-8" rx="13" ry="9" fill="#222"/><ellipse cx="15" cy="-8" rx="13" ry="9" fill="#222"/><ellipse cx="-44" cy="-64" rx="10" ry="22" fill="#d32f2f" transform="rotate(25 -44 -64)"/><ellipse cx="46" cy="-94" rx="10" ry="22" fill="#d32f2f" transform="rotate(-35 46 -94)"/><circle cx="-52" cy="-46" r="8" fill="#fff"/><circle cx="58" cy="-112" r="8" fill="#fff"/><ellipse cy="-50" rx="38" ry="44" fill="#d32f2f" stroke="#9a1b1b" stroke-width="2"/><rect x="-5" y="-92" width="10" height="72" fill="#fff"/><rect x="-38" y="-52" width="76" height="11" fill="#222"/><rect x="-9" y="-54" width="18" height="15" rx="2" fill="#f2c94c"/><circle cy="-102" r="23" fill="#f6d3b5"/><path d="M-23 -102Q-22 -70 0 -66Q22 -70 23 -102Q12 -92 0 -95Q-12 -92 -23 -102Z" fill="#fff"/><circle cx="-8" cy="-106" r="3" fill="#333"/><circle cx="8" cy="-106" r="3" fill="#333"/><circle cy="-98" r="4" fill="#f28b82"/><path d="M-25 -110Q-22 -140 6 -142Q30 -140 36 -120L24 -114Q12 -126 -25 -110Z" fill="#d32f2f"/><ellipse cy="-112" rx="27" ry="7" fill="#fff"/><circle cx="36" cy="-118" r="8" fill="#fff"/></g>'},
+ 'inflate-snowman':{label:'充氣雪人',vb:'-52 -144 104 152',box:[-48,-140,96,148],svg:'<g id="cps-inflate-snowman"><ellipse rx="40" ry="8" fill="#0000002e"/><g fill="#fff" stroke="#b9cfe0" stroke-width="3"><circle cy="-34" r="36"/><circle cy="-88" r="26"/></g><path d="M-24 -66Q0 -56 24 -66V-58Q0 -48 -24 -58Z" fill="#d32f2f"/><rect x="10" y="-62" width="10" height="26" rx="4" fill="#d32f2f"/><rect x="-26" y="-112" width="52" height="8" rx="2" fill="#222"/><rect x="-17" y="-138" width="34" height="28" rx="3" fill="#222"/><rect x="-17" y="-117" width="34" height="5" fill="#2e7d32"/><circle cx="-8" cy="-94" r="3.2" fill="#222"/><circle cx="8" cy="-94" r="3.2" fill="#222"/><path d="M0 -88L20 -84L0 -81Z" fill="#f08a24"/><circle cy="-40" r="4" fill="#222"/><circle cy="-24" r="4" fill="#222"/><path d="M-30 -50L-56 -72M30 -50L56 -70" stroke="#7a4a20" stroke-width="5" stroke-linecap="round"/></g>'},
+ 'inflate-deer':{label:'充氣麋鹿',vb:'-52 -124 110 132',box:[-50,-118,108,126],svg:'<g id="cps-inflate-deer"><ellipse rx="44" ry="8" fill="#0000002e"/><g fill="#a0663a" stroke="#6e3e1c" stroke-width="2"><rect x="-32" y="-34" width="11" height="34" rx="5"/><rect x="-14" y="-34" width="11" height="34" rx="5"/><rect x="10" y="-34" width="11" height="34" rx="5"/><rect x="26" y="-34" width="11" height="34" rx="5"/><ellipse cy="-46" rx="40" ry="22"/><path d="M22 -58L30 -88L44 -84L36 -56Z"/><ellipse cx="40" cy="-94" rx="17" ry="14"/></g><path d="M30 -104L22 -122M26 -114L16 -116M44 -104L48 -122M47 -114L56 -118" stroke="#6e3e1c" stroke-width="4" stroke-linecap="round"/><ellipse cx="34" cy="-36" rx="1" ry="1" fill="none"/><circle cx="36" cy="-98" r="3" fill="#222"/><circle class="bulb glow" cx="56" cy="-90" r="6" fill="#ff3b3b"/><path d="M18 -62Q34 -54 44 -72" stroke="#2e7d32" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="-8" cy="-52" rx="18" ry="10" fill="#d9a066" opacity=".7"/></g>'},
+ 'big-tree':{label:'大耶誕樹',vb:'-62 -182 124 188',box:[-58,-178,116,184],svg:'<g id="cps-big-tree"><ellipse rx="48" ry="8" fill="#0000002e"/><rect x="-8" y="-20" width="16" height="20" fill="#6b3e1f"/><g fill="#2e7d32" stroke="#1b5e20" stroke-width="2" stroke-linejoin="round"><path d="M0 -90L50 -18H-50Z"/><path d="M0 -122L40 -58H-40Z"/><path d="M0 -158L30 -98H-30Z"/></g>'+cpTreeBulbs+'<polygon points="'+starPoints(14,6).split(' ').map(p=>{const [x,y]=p.split(',');return x+','+(+y-164)}).join(' ')+'" fill="#ffd54a" stroke="#b8860b" stroke-width="2" class="glow"/></g>'},
+ 'gift-pile':{label:'大禮物堆',vb:'-42 -58 84 62',box:[-38,-52,76,56],svg:'<g id="cps-gift-pile"><ellipse rx="40" ry="6" fill="#0000002e"/><rect x="-36" y="-30" width="34" height="30" fill="#d32f2f" stroke="#8f1515" stroke-width="2"/><rect x="-22" y="-30" width="6" height="30" fill="#f2c94c"/><rect x="0" y="-26" width="36" height="26" fill="#1e88e5" stroke="#0d47a1" stroke-width="2"/><rect x="15" y="-26" width="6" height="26" fill="#fff"/><rect x="-18" y="-52" width="30" height="22" fill="#43a047" stroke="#1b5e20" stroke-width="2"/><rect x="-6" y="-52" width="6" height="22" fill="#e53935"/></g>'},
+ 'candy-lamp':{label:'拐杖糖燈',vb:'-36 -108 72 114',box:[-32,-102,64,106],svg:'<g id="cps-candy-lamp"><ellipse rx="16" ry="5" fill="#0000002e"/><path d="M8 0V-78A18 18 0 0 0 -28 -78V-66" fill="none" stroke="#a81818" stroke-width="15" stroke-linecap="round"/><path d="M8 0V-78A18 18 0 0 0 -28 -78V-66" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" class="glow"/><path d="M8 0V-78A18 18 0 0 0 -28 -78V-66" fill="none" stroke="#e53935" stroke-width="11" stroke-dasharray="9 9"/></g>'}
+};
+const cpAllItems={...cpWallItems,...cpStandItems};
+
+/* ---------- 立體場景 ---------- */
+let cpZoom=1,cpK0=10,cpB=null,cpId='A',cpYaw=25*Math.PI/180,cpK=10,cpCX=800,cpCY=470,cpTool=null,cpSel=null,cpDrag=null,cpNight=false,cpPreviewUrl=null;
+const cpSvg=document.getElementById('cp-svg');
+function cpLin(v){const c=Math.cos(cpYaw),s=Math.sin(cpYaw);return[(v[0]*c-v[1]*s)*cpK,-(v[0]*s+v[1]*c)*CP_SP*cpK-v[2]*CP_CP*cpK]}
+function cpPt(p){const l=cpLin(p);return[cpCX+l[0],cpCY+l[1]]}
+function cpMat(O,U,V){const a=cpLin(U),d=cpLin(V),o=cpPt(O);return 'matrix('+[a[0]/CPS,a[1]/CPS,d[0]/CPS,d[1]/CPS,o[0],o[1]].map(n=>n.toFixed(4)).join(' ')+')'}
+function cpFaceDefs(b){const L=b.L,D=b.D,H=b.H,GL=L+2*CP_M,GD=D+2*CP_M,T=1.6;return{
+ walls:[{id:'S',O:[-L/2,-D/2,H],U:[1,0,0],len:L,n:[0,-1],type:'corridor'},{id:'N',O:[L/2,D/2,H],U:[-1,0,0],len:L,n:[0,1],type:'window'},{id:'E',O:[L/2,-D/2,H],U:[0,1,0],len:D,n:[1,0],type:'end'},{id:'W',O:[-L/2,D/2,H],U:[0,-1,0],len:D,n:[-1,0],type:'end'}],
+ slab:[{O:[-GL/2,-GD/2,0],U:[1,0,0],len:GL,n:[0,-1]},{O:[GL/2,GD/2,0],U:[-1,0,0],len:GL,n:[0,1]},{O:[GL/2,-GD/2,0],U:[0,1,0],len:GD,n:[1,0]},{O:[-GL/2,GD/2,0],U:[0,-1,0],len:GD,n:[-1,0]}].map(f=>Object.assign(f,{h:T})),
+ ground:{O:[-GL/2,GD/2,0],w:GL,d:GD},roof:{O:[-L/2,D/2,H],w:L,d:D}}}
+function cpR(x,y,w,h,cls,extra){return '<rect x="'+(+x).toFixed(1)+'" y="'+(+y).toFixed(1)+'" width="'+(+w).toFixed(1)+'" height="'+(+h).toFixed(1)+'" class="'+cls+'" '+(extra||'')+'/>'}
+function cpFacade(f,b){
+ const W=f.len*CPS,H=b.H*CPS,n=b.floors;let s='';
+ const slabs=()=>{let t='';for(let i=1;i<=n;i++){const y=H-i*CP_FL;t+=cpR(0,y-4,W,9,'conc')}return t+cpR(0,0,W,6,'conc')+cpR(0,H-5,W,5,'base')};
+ if(f.type==='corridor'){
+  const bays=b.bays,bw=W/bays;s+=cpR(0,0,W,H,'recess');
+  for(let i=0;i<n;i++){const top=H-(i+1)*CP_FL;for(let j=0;j<bays;j++){const x=j*bw;s+=cpR(x+bw*.12,top+CP_FL*.28,bw*.34,CP_FL*.38,'win')+cpR(x+bw*.58,top+CP_FL*.22,bw*.16,CP_FL*.78,'door')}}
+  for(let i=1;i<n;i++){const y=H-i*CP_FL;s+=cpR(0,y-24,W,20,'wall')+cpR(0,y-40,W,16,'railf','fill="url(#cpRail)"')+cpR(0,y-42,W,3,'rail')}
+  s+=cpR(0,0,W,CP_PAR+6,'wall');
+  for(let j=0;j<=bays;j++){const x=Math.min(W-7,Math.max(7,j*bw));s+=cpR(x-7,0,14,H,'col')+cpR(x-2,CP_PAR+8,4,H-CP_PAR-14,'mosaic')}
+  s+=slabs();
+  const sw=Math.min(W*.6,250);s+='<rect x="'+(W/2-sw/2).toFixed(1)+'" y="2" width="'+sw.toFixed(1)+'" height="'+(CP_PAR+26)+'" rx="4" fill="'+b.color+'" stroke="#fff" stroke-width="2"/><text x="'+(W/2).toFixed(1)+'" y="'+((CP_PAR+30)/2).toFixed(1)+'" font-size="'+Math.min(32,sw/5.2).toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-weight="bold" fill="'+b.ink+'" font-family="DFKai-SB,BiauKai,Microsoft JhengHei,sans-serif">'+b.name+' '+b.letter+'</text>';
+ }else if(f.type==='window'){
+  const bays=b.bays,bw=W/bays;s+=cpR(0,0,W,H,'wall');
+  for(let i=0;i<n;i++){const top=H-(i+1)*CP_FL;for(let j=0;j<bays;j++){const x=j*bw;s+=cpR(x+bw*.14,top+CP_FL*.22,bw*.3,CP_FL*.48,'win','stroke="#8d969e" stroke-width="2"')+cpR(x+bw*.56,top+CP_FL*.22,bw*.3,CP_FL*.48,'win','stroke="#8d969e" stroke-width="2"')}}
+  for(let j=0;j<=bays;j++){const x=Math.min(W-7,Math.max(7,j*bw));s+=cpR(x-7,0,14,H,'col')}
+  s+=slabs();
+ }else{
+  s+=cpR(0,0,W,H,'wall');const gw=Math.min(W*.3,60);s+=cpR(W/2-gw/2,CP_PAR+6,gw,H-CP_PAR-12,'glass');
+  for(let y=CP_PAR+6+CP_FL/2;y<H-10;y+=CP_FL/2)s+=cpR(W/2-gw/2,y,gw,3,'col');
+  if(W>220)for(let i=0;i<n;i++){const top=H-(i+1)*CP_FL;s+=cpR(W*.12,top+CP_FL*.25,W*.16,CP_FL*.42,'win','stroke="#8d969e" stroke-width="2"')+cpR(W*.72,top+CP_FL*.25,W*.16,CP_FL*.42,'win','stroke="#8d969e" stroke-width="2"')}
+  s+=cpR(0,0,10,H,'col')+cpR(W-10,0,10,H,'col')+slabs();
+ }
+ return s
+}
+function cpRoof(b){const W=b.L*CPS,D=b.D*CPS;let s=cpR(0,0,W,D,'roof')+cpR(0,0,W,D,'conc','fill-opacity="0" stroke="#8c939a" stroke-width="10" style="fill:none"');
+ if(b.court){s+=cpR(W*.1,D*.1,W*.8,D*.8,'court')+'<g fill="none" stroke="#fff" stroke-width="3"><rect x="'+(W*.16)+'" y="'+(D*.15)+'" width="'+(W*.68)+'" height="'+(D*.7)+'"/><path d="M'+(W*.16)+' '+(D*.5)+'H'+(W*.84)+'"/><circle cx="'+(W*.5)+'" cy="'+(D*.5)+'" r="'+(W*.12)+'"/></g>'+cpR(W*.1,D*.1,W*.8,D*.8,'fence','fill="none" stroke-width="5" stroke-dasharray="4 6"')}
+ else{for(let i=0;i<Math.max(2,Math.floor(b.L/14));i++)s+=cpR(W*(.1+i*.8/Math.max(2,Math.floor(b.L/14))),D*.3,34,26,'ac')}
+ return s}
+function cpGround(g,b){const W=g.w*CPS,D=g.d*CPS,m=CP_M*CPS,ap=2.5*CPS;return cpR(0,0,W,D,'lawn')+'<path d="M0 '+(D-m*.45)+'H'+W+'" class="pathway" stroke-width="'+(CPS*2.4)+'"/>'+cpR(m-ap,m-ap,W-2*m+2*ap,D-2*m+2*ap,'apron','rx="12"')+cpR(m,m,W-2*m,D-2*m,'shadow')}
+function cpDefs(){return '<defs><style>'+
+ '.sky-night,.moon{display:none}.night .sky-day,.night .sun{display:none}.night .sky-night,.night .moon{display:inline}'+
+ '.wall{fill:#eee4cd}.conc{fill:#bcc1c6}.base{fill:#8a8f94}.col{fill:#cfd3d7}.recess{fill:#5f6873}.win{fill:#3f5a6b}.door{fill:#2f3b44}.rail{fill:#2f8f8f}.railbar{fill:#2f8f8f}.mosaic{fill:#5fb3b9}.glass{fill:#4f8f99}.roof{fill:#a9afb5}.ac{fill:#8a9097}.court{fill:#4f9a6a}.fence{stroke:#2f8f8f}.lawn{fill:#8cc56b}.apron{fill:#d8d0c0}.shadow{fill:#00000026}.soil{fill:#9c6b3f}.grass-edge{fill:#6aa84f}.pathway{stroke:#e6dcc6;fill:none}.foliage{fill:#4caf50}.foliage2{fill:#388e3c}.trunk{fill:#7a5230}'+
+ '.night .wall{fill:#4d4f63}.night .conc{fill:#3d4252}.night .base{fill:#2b2f3a}.night .col{fill:#4a4f60}.night .recess{fill:#1c2130}.night .win{fill:#ffd36e}.night .door{fill:#e0b85a}.night .rail,.night .railbar{fill:#3d7076}.night .mosaic{fill:#3b6e74}.night .glass{fill:#ffe39a}.night .roof{fill:#3b4050}.night .ac{fill:#2e3340}.night .court{fill:#2b5a3e}.night .lawn{fill:#2a4a33}.night .apron{fill:#4a4a52}.night .soil{fill:#4a3320}.night .grass-edge{fill:#23402b}.night .pathway{stroke:#55524c}.night .foliage{fill:#1f4d2c}.night .foliage2{fill:#173d22}.night .trunk{fill:#3a2818}'+
+ '.night .glow{filter:url(#cpGlow)}.bulb{animation:cpTw 1.3s ease-in-out infinite alternate}@keyframes cpTw{from{opacity:1}to{opacity:.4}}'+
+ '.placed{cursor:grab}.sel-ring{fill:none;stroke:#ff6b00;stroke-width:3;stroke-dasharray:9 6;pointer-events:none}'+
+ '</style>'+
+ '<linearGradient id="cpSkyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc8f5"/><stop offset="1" stop-color="#e6f6ff"/></linearGradient>'+
+ '<linearGradient id="cpSkyNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070d24"/><stop offset="1" stop-color="#26386a"/></linearGradient>'+
+ '<linearGradient id="cpRainbow" x1="0" x2="1"><stop offset="0" stop-color="#e53935"/><stop offset=".2" stop-color="#fb8c00"/><stop offset=".4" stop-color="#fdd835"/><stop offset=".6" stop-color="#43a047"/><stop offset=".8" stop-color="#1e88e5"/><stop offset="1" stop-color="#8e24aa"/></linearGradient>'+
+ '<radialGradient id="gGold" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#fff5b0"/><stop offset=".45" stop-color="#ebbd2a"/><stop offset="1" stop-color="#8a6205"/></radialGradient>'+
+ '<pattern id="cpRail" width="9" height="16" patternUnits="userSpaceOnUse"><rect width="2.5" height="16" class="railbar"/></pattern>'+
+ '<filter id="cpGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+ Object.values(cpAllItems).map(o=>o.svg).join('')+
+ '<g id="cps-scn-tree"><rect x="-5" y="-60" width="10" height="60" class="trunk"/><circle cy="-92" r="40" class="foliage2"/><circle cx="-22" cy="-74" r="26" class="foliage"/><circle cx="20" cy="-108" r="26" class="foliage"/><circle cx="24" cy="-70" r="22" class="foliage"/></g>'+
+ '</defs>'}
+function cpSky(){let stars='';for(let i=0;i<70;i++)stars+='<circle cx="'+(Math.random()*1600).toFixed(0)+'" cy="'+(Math.random()*520).toFixed(0)+'" r="'+(1+Math.random()*1.8).toFixed(1)+'" fill="#fff" opacity="'+(.5+Math.random()*.5).toFixed(2)+'"/>';
+ return '<rect class="sky sky-day" width="1600" height="900" fill="url(#cpSkyDay)"/><g class="sky-day sun"><circle cx="1420" cy="120" r="90" fill="#fff6c2" opacity=".5"/><circle cx="1420" cy="120" r="52" fill="#ffe27a"/></g><g class="sky-day" fill="#fff" opacity=".85"><ellipse cx="260" cy="140" rx="90" ry="26"/><ellipse cx="320" cy="122" rx="60" ry="30"/><ellipse cx="1100" cy="90" rx="80" ry="22"/></g>'+
+ '<rect class="sky sky-night" width="1600" height="900" fill="url(#cpSkyNight)"/><g class="sky-night">'+stars+'</g><g class="moon"><circle cx="1400" cy="130" r="80" fill="#fff6c8" opacity=".15"/><circle cx="1400" cy="130" r="40" fill="#fff6c8"/></g>'}
+function cpBuildScene(){
+ const b=cpB,f=cpFaceDefs(b);cpB.faces=f;
+ const GL=f.ground.w,GD=f.ground.d,G=Math.hypot(GL,GD);
+ cpK0=Math.min(1500/G,820/(G*CP_SP+b.H*CP_CP));cpK=cpK0*cpZoom;cpCY=450+b.H*CP_CP*cpK*.5;
+ let s=cpDefs()+cpSky()+'<g id="cp-slab">'+f.slab.map((x,i)=>'<g data-slab="'+i+'">'+cpR(0,0,x.len*CPS,x.h*CPS,'soil')+cpR(0,0,x.len*CPS,8,'grass-edge')+'</g>').join('')+'</g>';
+ s+='<g id="cp-ground" data-face="ground">'+cpGround(f.ground,b)+'<g class="decos"></g></g><g id="cp-bb-back"></g><g id="cp-walls">'+f.walls.map(w=>'<g data-face="'+w.id+'">'+cpFacade(w,b)+'<g class="decos"></g></g>').join('')+'</g>';
+ s+='<g id="cp-roof" data-face="roof">'+cpRoof(b)+'<g class="decos"></g></g><g id="cp-bb-roof"></g><g id="cp-bb-front"></g>';
+ cpSvg.innerHTML=s;cpSvg.classList.toggle('night',cpNight);
+ // 景觀樹（兩側）
+ cpB.scenery=[[-b.L/2-6,b.D/2+4],[b.L/2+6,-b.D/2-3]].map(([x,y])=>{const g=document.createElementNS(SVGNS,'g');g.setAttribute('class','scenery');g.append(cpUse('scn-tree'));return{el:g,surface:'ground',wx:x,wy:y,s:1}});
+ b.decos.forEach(d=>cpMakeEl(d));
+ cpSelect(null);cpRender()
+}
+function cpUse(id){const u=document.createElementNS(SVGNS,'use');u.setAttribute('href','#cps-'+id);u.setAttributeNS(XLINK,'xlink:href','#cps-'+id);return u}
+function cpSurfaceWorld(d){const f=cpB.faces;if(d.surface==='ground')return[f.ground.O[0]+d.u/CPS,f.ground.O[1]-d.v/CPS,0];return[f.roof.O[0]+d.u/CPS,f.roof.O[1]-d.v/CPS,cpB.H]}
+function cpRayHitsBuilding(x,y){const c=Math.cos(cpYaw),s=Math.sin(cpYaw),dx=-s,dy=-c,hx=cpB.L/2,hy=cpB.D/2;let t0=0,t1=1e9;for(const [p,d,h] of [[x,dx,hx],[y,dy,hy]]){if(Math.abs(d)<1e-9){if(Math.abs(p)>h)return false;continue}let a=(-h-p)/d,bb=(h-p)/d;if(a>bb)[a,bb]=[bb,a];t0=Math.max(t0,a);t1=Math.min(t1,bb);if(t0>t1)return false}return true}
+function cpRender(){
+ if(!cpB)return;const f=cpB.faces,c=Math.cos(cpYaw),s=Math.sin(cpYaw),vis=n=>n[0]*s+n[1]*c<-1e-6;
+ cpSvg.querySelectorAll('#cp-slab>g').forEach((g,i)=>{const x=f.slab[i];g.style.display=vis(x.n)?'':'none';g.setAttribute('transform',cpMat(x.O,x.U,[0,0,-1]))});
+ document.getElementById('cp-ground').setAttribute('transform',cpMat(f.ground.O,[1,0,0],[0,-1,0]));
+ f.walls.forEach(w=>{const g=cpSvg.querySelector('#cp-walls>[data-face="'+w.id+'"]');g.style.display=vis(w.n)?'':'none';g.setAttribute('transform',cpMat(w.O,w.U,[0,0,-1]))});
+ document.getElementById('cp-roof').setAttribute('transform',cpMat(f.roof.O,[1,0,0],[0,-1,0]));
+ const back=document.getElementById('cp-bb-back'),front=document.getElementById('cp-bb-front'),roof=document.getElementById('cp-bb-roof');
+ const bbs=cpB.scenery.concat(cpB.decos.filter(d=>d.surface==='ground'||d.surface==='roof')).map(d=>{const w=d.wx!==undefined?[d.wx,d.wy,0]:cpSurfaceWorld(d);return{d,w,depth:w[0]*s+w[1]*c}}).sort((a,b)=>b.depth-a.depth);
+ bbs.forEach(({d,w})=>{const p=cpPt(w);d.el.setAttribute('transform','translate('+p[0].toFixed(1)+' '+p[1].toFixed(1)+') scale('+(cpK/CPS*d.s).toFixed(4)+')');(d.surface==='roof'?roof:(cpRayHitsBuilding(w[0],w[1])?back:front)).append(d.el)});
+ document.getElementById('cp-yaw').value=Math.round(((cpYaw*180/Math.PI)%360+360)%360)
+}
+function cpMakeEl(d){const it=cpAllItems[d.item],g=document.createElementNS(SVGNS,'g');g.setAttribute('class','placed');g.append(cpUse(d.item));d.el=g;
+ if(cpWallItems[d.item]){cpSvg.querySelector('#cp-walls>[data-face="'+d.surface+'"] .decos').append(g);cpPlaceWall(d)}return g}
+function cpPlaceWall(d){d.el.setAttribute('transform','translate('+d.u.toFixed(1)+' '+d.v.toFixed(1)+') scale('+d.s.toFixed(3)+')')}
+function cpSelect(d){
+ if(cpSel)cpSel.el.querySelector('.sel-ring')?.remove();cpSel=d;
+ if(d){const b=cpAllItems[d.item].box,rr=document.createElementNS(SVGNS,'rect');rr.setAttribute('class','sel-ring');['x','y','width','height'].forEach((k,i)=>rr.setAttribute(k,b[i]-4*(i<2?1:-2)));rr.setAttribute('rx','8');rr.setAttribute('vector-effect','non-scaling-stroke');d.el.append(rr)}
+ ['cp-bigger','cp-smaller','cp-delete'].forEach(id=>document.getElementById(id).disabled=!d)
+}
+function cpStatus(m){document.getElementById('cp-feedback').textContent=m}
+function cpLocal(group,e){const m=group.getScreenCTM();if(!m)return null;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());return p}
+function cpSurfaceGroup(surface){return surface==='ground'?document.getElementById('cp-ground'):surface==='roof'?document.getElementById('cp-roof'):cpSvg.querySelector('#cp-walls>[data-face="'+surface+'"]')}
+function cpClamp(d,u,v){const f=cpB.faces;let W,H;if(d.surface==='ground'){W=f.ground.w*CPS;H=f.ground.d*CPS}else if(d.surface==='roof'){W=f.roof.w*CPS;H=f.roof.d*CPS}else{W=f.walls.find(w=>w.id===d.surface).len*CPS;H=cpB.H*CPS}
+ d.u=Math.max(0,Math.min(W,u));d.v=Math.max(0,Math.min(H,v));
+ if(d.surface==='ground'){const m=CP_M*CPS,iu=d.u-m,iv=d.v-m,bw=cpB.L*CPS,bd=cpB.D*CPS;if(iu>0&&iu<bw&&iv>0&&iv<bd){/* 放在大樓底下時推到外面 */const k=[iu,bw-iu,iv,bd-iv].indexOf(Math.min(iu,bw-iu,iv,bd-iv));if(k===0)d.u=m-4;else if(k===1)d.u=m+bw+4;else if(k===2)d.v=m-4;else d.v=m+bd+4}}}
+cpSvg.addEventListener('pointerdown',e=>{
+ if(e.button>0||!cpB)return;
+ const pe=e.target.closest('.placed');
+ if(pe){const d=cpB.decos.find(x=>x.el===pe);if(!d)return;cpSelect(d);const p=cpLocal(cpSurfaceGroup(d.surface),e);cpDrag={kind:'item',d,id:e.pointerId,du:p?p.x-d.u:0,dv:p?p.y-d.v:0};try{cpSvg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();return}
+ const fe=e.target.closest('[data-face]');
+ if(cpTool&&fe){const surface=fe.dataset.face,isWall=!!cpWallItems[cpTool],wallFace=surface!=='ground'&&surface!=='roof';
+  if(isWall!==wallFace){cpStatus(isWall?'這個要掛在大樓的牆上喔！':'這個要放在草地或屋頂上喔！');e.preventDefault();return}
+  const p=cpLocal(fe,e);if(!p)return;const d={item:cpTool,surface,u:0,v:0,s:cpWallItems[cpTool]?1.5:1.2};cpClamp(d,p.x,p.y);cpB.decos.push(d);cpMakeEl(d);cpSelect(d);cpRender();playChime();updatePlanCounts();cpStatus('放好了！可以拖曳移動，也可以變大、變小。');e.preventDefault();return}
+ cpSelect(null);cpDrag={kind:'rotate',id:e.pointerId,x:e.clientX,yaw:cpYaw};try{cpSvg.setPointerCapture(e.pointerId)}catch(_){}
+});
+cpSvg.addEventListener('pointermove',e=>{if(!cpDrag||e.pointerId!==cpDrag.id)return;
+ if(cpDrag.kind==='rotate'){const w=cpSvg.getBoundingClientRect().width||1600;cpYaw=cpDrag.yaw+(e.clientX-cpDrag.x)/w*Math.PI*1.6;cpRender();return}
+ const d=cpDrag.d,p=cpLocal(cpSurfaceGroup(d.surface),e);if(!p)return;cpClamp(d,p.x-cpDrag.du,p.y-cpDrag.dv);if(cpWallItems[d.item])cpPlaceWall(d);else cpRender()});
+['pointerup','pointercancel'].forEach(t=>cpSvg.addEventListener(t,()=>{cpDrag=null}));
+document.getElementById('cp-yaw').addEventListener('input',e=>{cpYaw=e.target.value*Math.PI/180;cpRender()});
+let cpSpinTimer=0;
+function cpSetZoom(z){cpZoom=Math.max(.6,Math.min(2.6,z));if(!cpB)return;cpK=cpK0*cpZoom;cpCY=450+cpB.H*CP_CP*cpK*.5;cpRender()}
+cpSvg.addEventListener('wheel',e=>{if(!cpB)return;e.preventDefault();cpSetZoom(cpZoom*(e.deltaY<0?1.1:1/1.1))},{passive:false});
+function cpSpin(deg){cancelAnimationFrame(cpSpinTimer);const from=cpYaw,to=cpYaw+deg*Math.PI/180,t0=performance.now();const step=now=>{const t=Math.min(1,(now-t0)/350),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;cpYaw=from+(to-from)*e;cpRender();if(t<1)cpSpinTimer=requestAnimationFrame(step)};cpSpinTimer=requestAnimationFrame(step)}
+document.addEventListener('keydown',e=>{if(page!=='campus3d'||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;if(e.key==='ArrowLeft'){e.preventDefault();cpSpin(-15)}else if(e.key==='ArrowRight'){e.preventDefault();cpSpin(15)}else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();cpDelete()}});
+function cpResize(f){if(!cpSel)return;cpSel.s=Math.max(.4,Math.min(3,cpSel.s*f));if(cpWallItems[cpSel.item])cpPlaceWall(cpSel);else cpRender()}
+function cpRemove(d){if(cpSel===d)cpSelect(null);d.el.remove();cpB.decos.splice(cpB.decos.indexOf(d),1);updatePlanCounts()}
+function cpDelete(){if(cpSel){cpRemove(cpSel);cpStatus('拿掉了！')}}
+function cpUndo(){const d=cpB.decos[cpB.decos.length-1];if(!d){cpStatus('還沒有放裝飾喔！');return}cpRemove(d);cpStatus('已復原上一步。')}
+function cpClear(){if(!cpB.decos.length)return;if(!confirm('確定要拿掉這棟大樓全部的裝飾嗎？'))return;[...cpB.decos].forEach(cpRemove);cpStatus('清空了，重新布置吧！')}
+function cpPick(id){cpTool=cpTool===id?null:id;document.querySelectorAll('.cp-orn').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===cpTool)));cpSvg.classList.toggle('placing',!!cpTool);
+ if(cpTool){const it=cpAllItems[cpTool];cpStatus('選好了「'+it.label+'」，'+(cpWallItems[cpTool]?'點大樓的牆面掛上去！':'點草地或屋頂放上去！'));say(it.label)}else cpStatus('拖曳天空可以轉動大樓')}
+function cpToggleNight(){cpNight=!cpNight;cpSvg.classList.toggle('night',cpNight);document.getElementById('cp-night').textContent=cpNight?'關燈（白天）':'開燈（夜晚）'}
+function cpToggleInfo(){const el=document.getElementById('cp-info');el.hidden=!el.hidden}
+function openBuilding(id){cpId=id;cpB=cpBuildings[id];const b=cpB;document.getElementById('cp-title').textContent=b.name+(b.sub?'・'+b.sub:'')+'（'+b.letter+'）';
+ const info=document.getElementById('cp-info');info.innerHTML='<div style="color:'+(b.letter==='D'?'#c2185b':b.letter==='B'?'#8a7400':b.color)+'">'+b.name+'</div>'+b.info.map(t=>'<div>'+t+'</div>').join('');info.style.borderColor=b.letter==='D'?'#e91e63':b.color;
+ cpYaw=(b.L<b.D?-35:25)*Math.PI/180;cpZoom=1;show('campus3d');requestAnimationFrame(cpBuildScene);say(b.name)}
+function initCampus(){buildPlan();
+ [[cpWallItems,'cp-wall-grid'],[cpStandItems,'cp-stand-grid']].forEach(([items,box])=>Object.entries(items).forEach(([id,o])=>{const b=document.createElement('button');b.type='button';b.className='cp-orn';b.dataset.id=id;b.setAttribute('aria-pressed','false');
+  b.innerHTML='<svg viewBox="'+o.vb+'" aria-hidden="true" class="night"><use href="#cps-'+id+'"/></svg><span>'+o.label+'</span>';b.onclick=()=>cpPick(id);document.getElementById(box).append(b)}));
+ // 讓按鈕上的小圖可以在立體畫面出現前就顯示
+ const hold=document.createElementNS(SVGNS,'svg');hold.setAttribute('width','0');hold.setAttribute('height','0');hold.style.position='absolute';hold.innerHTML=cpDefs();hold.id='cp-symbol-holder';
+ hold.querySelectorAll('[id^="cps-"]').forEach(n=>{n.id='h-'+n.id});document.body.append(hold);
+ document.querySelectorAll('.cp-orn use').forEach(u=>u.setAttribute('href','#h-'+u.getAttribute('href').slice(1)));
+ updatePlanCounts()}
+function cpDownload(){
+ if(!cpB)return;const W=1920,H=1080,clone=cpSvg.cloneNode(true);clone.querySelectorAll('.sel-ring').forEach(n=>n.remove());clone.setAttribute('width',W);clone.setAttribute('height',H);clone.removeAttribute('style');
+ const xml=new XMLSerializer().serializeToString(clone),img=new Image();cpStatus('正在拍照……');
+ img.onload=()=>{const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');c.drawImage(img,0,0,W,H);
+  const name=document.getElementById('cp-name').value.trim(),title=(name||'我')+'布置的'+cpB.name,font='"DFKai-SB","BiauKai","標楷體","Microsoft JhengHei",sans-serif';
+  c.font='bold 60px '+font;const tw=c.measureText(title).width;c.fillStyle='rgba(255,255,255,.9)';roundRect(c,36,30,tw+70,96,26);c.fill();c.strokeStyle='#1d3557';c.lineWidth=6;c.stroke();c.fillStyle='#b3202a';c.textBaseline='middle';c.fillText(title,71,80);
+  const d=new Date(),foot='裕文國小｜快樂過節去！  '+d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate();c.font='bold 30px '+font;const fw=c.measureText(foot).width;c.fillStyle='rgba(255,255,255,.85)';roundRect(c,W-fw-70,H-74,fw+44,52,16);c.fill();c.fillStyle='#1d3557';c.fillText(foot,W-fw-48,H-47);
+  const file=title.replace(/[\\/:*?"<>|]/g,'')+'.png';
+  try{cv.toBlob(blob=>{if(!blob){cpStatus('這台裝置無法自動產生圖片，請用螢幕截圖保存。');return}if(cpPreviewUrl)URL.revokeObjectURL(cpPreviewUrl);cpPreviewUrl=URL.createObjectURL(blob);const a=document.createElement('a');a.href=cpPreviewUrl;a.download=file;document.body.append(a);a.click();a.remove();
+   document.getElementById('cp-preview-img').src=cpPreviewUrl;document.getElementById('cp-preview-msg').textContent='完成了！圖片「'+file+'」已下載。若沒有自動下載，可以在圖片上按右鍵（平板請長按）另存圖片。';document.getElementById('cp-preview').classList.add('open');cpStatus('拍照完成！');playChime()},'image/png')}catch(err){cpStatus('這台裝置無法自動產生圖片，請用螢幕截圖保存。')}};
+ img.onerror=()=>cpStatus('這台裝置無法自動產生圖片，請用螢幕截圖保存。');img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml)}
+initCampus();
 </script></body></html>
