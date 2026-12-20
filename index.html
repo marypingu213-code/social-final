@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>裕文國小｜快樂過節去！6堂課大電視互動教學網</title>
+  <style>
+    :root {
+      --bg: #fdfaf3;
+      --card-bg: #ffffff;
+      --primary: #d94848;
+      --xmas: #2d6a4f;
+      --newyear: #1d3557;
+      --lunar: #c1121f;
+      --accent: #f4a261;
+      --text: #2b2d42;
+    }
+
+    * { box-sizing: border-box; user-select: none; }
+
+    body {
+      margin: 0;
+      font-family: "DFKai-SB", "BiauKai", "標楷體", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: background 0.4s ease;
+    }
+
+    body.night-mode {
+      background-color: #0b132b;
+      color: #fff;
+    }
+
+    /* 頂部導覽列 */
+    header {
+      background: #1d3557;
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+      z-index: 30;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      letter-spacing: 1.5px;
+    }
+
+    .nav-btns button {
+      font-family: inherit;
+      font-size: 1.15rem;
+      padding: 8px 18px;
+      margin-left: 8px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.1s;
+    }
+    .nav-btns button:active { transform: scale(0.95); }
+    .btn-home { background: #e9ecef; color: #1d3557; }
+    .btn-tts { background: #ffb703; color: #000; }
+
+    /* 主畫面容器 (16:9 友善) */
+    main {
+      flex: 1;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    .screen.active { display: flex; }
+
+    /* 滿版特殊畫面（第2節3D校園、第3節夜空煙火） */
+    .screen.full-bleed {
+      padding: 0;
+      overflow: hidden;
+      flex-direction: row;
+    }
+
+    /* 首頁 6 堂課選單 */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      width: 100%;
+      max-width: 1180px;
+      margin-top: 16px;
+    }
+
+    .lesson-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 26px 18px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      cursor: pointer;
+      border: 5px solid transparent;
+      transition: transform 0.15s;
+    }
+    .lesson-card:hover { transform: translateY(-6px); }
+    .lesson-card .icon { font-size: 4.2rem; margin-bottom: 8px; }
+    .lesson-card .tag {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 20px;
+      color: #fff;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    .lesson-card h2 { font-size: 1.55rem; margin: 6px 0; }
+    .lesson-card p { font-size: 1.15rem; color: #555; margin: 0; }
+
+    .xmas-theme { border-color: var(--xmas); }
+    .xmas-theme .tag { background: var(--xmas); }
+    .ny-theme { border-color: var(--newyear); }
+    .ny-theme .tag { background: var(--newyear); }
+    .lunar-theme { border-color: var(--lunar); }
+    .lunar-theme .tag { background: var(--lunar); }
+
+    /* 通用任務提示列與大按鈕 */
+    .prompt-bar {
+      background: #fff;
+      border: 4px solid var(--accent);
+      border-radius: 20px;
+      padding: 12px 26px;
+      font-size: 1.65rem;
+      font-weight: bold;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      color: #2b2d42;
+    }
+
+    .big-btn {
+      font-family: inherit;
+      font-size: 1.5rem;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 16px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.2);
+      transition: transform 0.1s;
+    }
+    .big-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.2); }
+
+    /* ============ 第1節：耶誕記憶翻翻樂 ============ */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      width: 85%;
+      max-width: 820px;
+    }
+    .mem-card {
+      height: 150px;
+      background: var(--xmas);
+      color: #fff;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-size: 3.6rem;
+      cursor: pointer;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+    }
+    .mem-card.flipped { background: #fff; color: #000; border: 4px solid var(--xmas); }
+    .mem-card .label { font-size: 1.35rem; margin-top: 4px; display: none; font-weight: bold; }
+    .mem-card.flipped .label { display: block; }
+
+    /* ============ 第2節：裕文國小 3D 立體校園妝點 ============ */
+    .scene-container {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      position: relative;
+      background: #e8f4f8;
+    }
+    .campus-hint {
+      position: absolute;
+      top: 14px;
+      background: rgba(255,255,255,0.95);
+      color: #1d3557;
+      padding: 8px 22px;
+      border-radius: 20px;
+      font-size: 1.35rem;
+      font-weight: bold;
+      border: 3px solid #2d6a4f;
+      z-index: 10;
+    }
+    .campus-3d {
+      width: 680px;
+      height: 460px;
+      background: #c7f9cc;
+      border: 6px solid #57cc99;
+      border-radius: 18px;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(48deg) rotateZ(-22deg);
+      box-shadow: -20px 30px 45px rgba(0,0,0,0.22);
+      transition: transform 0.5s ease;
+    }
+    .road-label {
+      position: absolute;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #333;
+      background: rgba(255,255,255,0.9);
+      padding: 2px 10px;
+      border-radius: 8px;
+      transform: translateZ(2px);
+    }
+    .road-north { top: -36px; left: 50%; transform: translateX(-50%); }
+    .road-south { bottom: -36px; left: 50%; transform: translateX(-50%); }
+    .road-west { left: -88px; top: 50%; transform: translateY(-50%); }
+    .road-east { right: -92px; top: 50%; transform: translateY(-50%); }
+
+    .building {
+      position: absolute;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.3rem;
+      color: #fff;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+      border-radius: 6px;
+      box-shadow: -6px 10px 0 rgba(0,0,0,0.25);
+    }
+    .building:hover { filter: brightness(1.12); }
+
+    @media(max-width:780px){header h1{font-size:1.05rem}.nav-btns button{font-size:.85rem;padding:7px 10px}.menu-grid{gap:10px}.lesson-card{padding:16px 4px}.lesson-card .icon{font-size:2.5rem}.lesson-card h2{font-size:1.1rem}.lesson-card p{font-size:.85rem}.lesson-card .tag{font-size:.85rem}.mem-card{height:105px}.screen{padding:10px}.prompt-bar{font-size:1.1rem}.campus-3d{scale:.7}}
+    .note{font:14px "Microsoft JhengHei",sans-serif;color:#666;margin:14px 0;text-align:center}.lesson-card.placeholder{border-style:dashed;opacity:.78}
+    .gate{left:260px;top:10px;width:160px;height:45px;background:#a86142}.school{left:55px;top:75px;width:190px;height:105px;background:#e3a34c}.gym{right:50px;top:80px;width:190px;height:110px;background:#66a6c9}.field{left:125px;bottom:48px;width:430px;height:160px;background:#459968;border:10px solid #f1ece0;border-radius:100px}.decor{position:absolute;font-size:3rem;cursor:pointer;transform:translateZ(20px)}#sky{background:radial-gradient(ellipse at bottom,#26375b,#090c22);color:white;justify-content:center;position:relative;overflow:hidden}#sky .big-btn{z-index:2}.spark{position:absolute;font-size:5rem;animation:boom 1.5s ease-out forwards;pointer-events:none}@keyframes boom{0%{transform:scale(.1);opacity:1}100%{transform:scale(2);opacity:0}}
+  
+/* 元旦與農曆春節活動 */
+#wish,#beast,#envelopes{justify-content:flex-start;padding:clamp(10px,2vh,22px);gap:clamp(8px,1.3vh,18px);min-height:0}
+#home .menu-grid{grid-auto-rows:1fr}
+#home .lesson-card{cursor:pointer}
+#home .lesson-card p{line-height:1.4}
+#home .note{font-size:14px}
+.activity-title{font-size:clamp(1.25rem,2.65vw,2.2rem);margin:0;text-align:center;font-weight:bold;color:#1d3557}
+.activity-instruction{font-size:clamp(1.05rem,1.9vw,1.5rem);font-weight:bold;margin:0;text-align:center}
+.choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(96%,1080px);gap:clamp(8px,1.2vw,18px);flex:1;min-height:0;max-height:55vh}
+.wish-card{border:4px solid #adc8de;border-radius:24px;background:#fff;font-family:inherit;color:var(--text);font-weight:bold;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;cursor:pointer;box-shadow:0 5px 0 #bdd4e4;padding:8px;min-height:85px}
+.wish-card .pic{font-size:clamp(2.3rem,5.5vw,4.5rem);line-height:1.1}
+.wish-card .caption{font-size:clamp(1rem,2.2vw,1.7rem)}
+.wish-card.selected{border-color:#17865f;background:#eafbef;box-shadow:0 5px 0 #17865f;transform:scale(.98)}
+.wish-output{display:flex;justify-content:center;align-items:center;gap:clamp(8px,2vw,24px);width:min(96%,1080px);padding:10px 14px;background:#fff;border:3px solid #f4a261;border-radius:18px;min-height:70px}
+.wish-output strong{flex:1;text-align:center;font-size:clamp(1.15rem,2.6vw,2rem)}
+.small-action{padding:10px 18px;font-size:clamp(1rem,1.8vw,1.4rem);font-family:inherit;border:0;border-radius:13px;font-weight:bold;cursor:pointer;background:#1d3557;color:white;white-space:nowrap}
+.small-action:disabled{background:#a0a6ac;cursor:default}
+#beast{background:linear-gradient(#fff6da,#ffe7b0);color:#761b25}
+#beast .activity-title,#envelopes .activity-title{color:#a51f29}
+.beast-stage{position:relative;width:min(96%,1060px);flex:1;min-height:130px;max-height:48vh;background:linear-gradient(#fffaf0 0 62%,#d9ab69 62%);overflow:hidden;border:4px solid #d75c42;border-radius:26px;display:grid;place-items:center}
+.beast-stage .lantern{position:absolute;font-size:clamp(2rem,5vw,4rem);top:6px}
+.beast-stage .lantern:first-child{left:7%}.beast-stage .lantern:nth-child(2){right:7%}
+.beast-character{font-size:clamp(5rem,15vw,11rem);line-height:1;transition:transform .2s,opacity .3s;filter:drop-shadow(0 12px 5px #69351d55); user-select:none}
+.beast-character.jump{animation:scared .25s ease}
+@keyframes scared{0%,100%{translate:0 0}25%{translate:-18px -12px;rotate:-7deg}75%{translate:18px -10px;rotate:7deg}}
+.beast-character.gone{transform:translate(25vw,-15px) scale(.15);opacity:0}
+.beast-stage .burst{display:none;position:absolute;inset:0;place-items:center;pointer-events:none;font-size:clamp(2.5rem,8vw,6rem);font-weight:bold;color:#c33;text-shadow:2px 2px white;z-index:3}
+.beast-stage .burst.flash{display:grid;animation:pop .35s ease-out forwards}
+@keyframes pop{from{transform:scale(.5);opacity:1}to{transform:scale(1.3);opacity:0}}
+.beast-win{display:none;position:absolute;inset:0;place-items:center;text-align:center;font-size:clamp(1.65rem,4.8vw,3.4rem);font-weight:bold;color:#b52428;background:#fff1cce8}
+.beast-win.visible{display:grid}
+.progress-row{width:min(96%,1060px);display:flex;align-items:center;gap:12px;font-size:clamp(1rem,2vw,1.6rem);font-weight:bold}
+.progress-track{height:24px;background:#fbe1c5;border:2px solid #a84b31;border-radius:99px;flex:1;overflow:hidden}
+.progress-fill{width:0;height:100%;background:#c9342d;border-radius:99px;transition:width .2s}
+.action-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+#drum-btn{font-size:clamp(1.5rem,3.3vw,2.5rem);background:#b91c2e;padding:12px 42px;min-height:70px}
+#drum-btn:disabled{background:#9f837b;cursor:default}
+#envelopes{background:linear-gradient(145deg,#fff7e0,#ffd6b7)}
+.coin-score{background:#fff1b4;border:3px solid #d49b24;border-radius:18px;padding:6px 22px;font-size:clamp(1.2rem,2.7vw,2rem);color:#815511;font-weight:bold}
+.envelope-top{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.envelope-top .activity-title{margin:0}
+.envelope-grid{width:min(96%,1050px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.45vw,18px);flex:1;min-height:0;max-height:52vh}
+.envelope-card{position:relative;overflow:hidden;border:3px solid #a31824;border-radius:16px;background:linear-gradient(150deg,#e64b39,#a91c2b);color:#ffe4a1;cursor:pointer;box-shadow:0 5px 0 #8f1820;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 clamp(1.1rem,2vw,1.6rem) inherit;padding:8px;min-height:86px}
+.envelope-card .seal{font-size:clamp(2.2rem,5vw,4rem)}.envelope-card .env-label{font:bold clamp(.95rem,2vw,1.45rem) "DFKai-SB","Microsoft JhengHei",sans-serif}
+.envelope-card.open{background:#fff6d6;color:#ad1e29;border-color:#e6a12e;box-shadow:0 5px 0 #e6a12e;cursor:default}
+.envelope-card.open .seal{font-size:clamp(1.2rem,2.6vw,2rem)}
+.envelope-card.open .env-label{font-size:clamp(1rem,2.3vw,1.7rem)}
+.envelope-result{width:min(96%,1050px);background:#fff;border:3px solid #e3a02a;border-radius:20px;min-height:65px;display:flex;align-items:center;justify-content:center;padding:10px;gap:14px}
+.envelope-result strong{flex:1;font-size:clamp(1.2rem,2.55vw,2rem);text-align:center}
+@media(min-width:800px) and (max-height:640px){#home .menu-grid{gap:12px;margin-top:6px}#home .lesson-card{padding:12px 8px}#home .lesson-card .icon{font-size:2.75rem}#home .lesson-card h2{font-size:1.25rem}#home .lesson-card p{font-size:1.05rem}#home .note{margin:8px 0}}
+@media(max-width:620px){.choice-grid{grid-template-columns:repeat(3,1fr);gap:7px}.envelope-grid{grid-template-columns:repeat(4,1fr);gap:7px}.wish-output,.envelope-result{gap:6px;padding:8px}.small-action{padding:9px 12px}.beast-stage{max-height:44vh}#home .menu-grid{grid-template-columns:repeat(2,1fr)}.activity-instruction{font-size:1rem}.envelope-card{padding:4px}}
+</style>
+
+<style>
+:root{--sprite-image:none}
+.art{display:block;width:clamp(52px,9vw,110px);height:auto;aspect-ratio:1;background-image:var(--sprite-image);background-size:400% 400%;background-repeat:no-repeat;flex-shrink:0;border-radius:12px;mix-blend-mode:multiply}
+.art-tree{background-position:0% 0%}.art-school{background-position:33.333% 0%}.art-fireworks{background-position:66.667% 0%}.art-star{background-position:100% 0%}
+.art-beast{background-position:0% 33.333%}.art-envelope{background-position:33.333% 33.333%}.art-santa{background-position:66.667% 33.333%}.art-gift{background-position:100% 33.333%}
+.art-bell{background-position:0% 66.667%}.art-health{background-position:33.333% 66.667%}.art-happy{background-position:66.667% 66.667%}.art-study{background-position:100% 66.667%}
+.art-friend{background-position:0% 100%}.art-brave{background-position:33.333% 100%}.art-family{background-position:66.667% 100%}.art-drum{background-position:100% 100%}
+.lesson-card .icon{margin:0 auto 5px;height:auto;width:clamp(58px,11vw,130px)}
+.mem-card .art{width:min(80%,112px);margin:0 auto}.mem-card.flipped .label{margin:0}
+.wish-card .art{width:clamp(54px,10vh,120px);margin:0}
+.beast-stage .beast-character{width:clamp(150px,25vw,300px);height:auto;aspect-ratio:1}
+.beast-stage .lantern{width:32px;height:47px;background:#ce2537;border:3px solid #eaac41;border-radius:45%;box-shadow:inset 0 0 0 4px #b81c2b;top:10px}
+.beast-stage .lantern:after{content:'';width:3px;height:15px;background:#c89a2b;position:absolute;top:100%;left:50%}
+.big-btn .art{display:inline-block;width:54px;vertical-align:middle;margin-right:8px;background-color:transparent}
+.envelope-card .art{width:clamp(50px,10vh,100px);mix-blend-mode:normal}
+.envelope-card{background:#fff8e8;color:#a91c2b;border-color:#a91c2b}
+.envelope-card .seal{font-size:1.3rem;color:#875a13}
+.gold-coin{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;border:3px solid #c58713;background:#ffdf66;color:#97591c;font-weight:bold;vertical-align:middle;font-size:.7em;box-shadow:inset 0 0 0 2px #fff0a8}
+#sky{display:none;padding:0;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at bottom,#26375b,#090c22)}
+#sky.active{display:flex}
+#firework-canvas,#fire-video,#fire-gif{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#firework-canvas{z-index:0}
+#fire-video,#fire-gif{z-index:1;background:#080c18}
+#sky .sky-toolbar{position:absolute;z-index:3;top:14px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;width:95%}
+#sky .sky-toolbar .prompt-bar{font-size:clamp(1.05rem,2.5vw,1.75rem);margin:0}
+#sky .fire-button{position:absolute;bottom:18px;z-index:3;font-size:clamp(1.4rem,3vw,2rem)}
+#sky .sky-control{padding:8px 12px;font:700 clamp(.85rem,1.7vw,1.15rem) "Microsoft JhengHei",sans-serif;border:0;border-radius:12px;cursor:pointer;color:#18213d;background:#fff2c5}
+#sky [hidden]{display:none!important}
+#voice-select{max-width:180px;font:700 1rem "Microsoft JhengHei",sans-serif;border:0;border-radius:10px;padding:8px 6px;background:#fff;color:#23324f}
+@media(max-width:800px){#voice-select{max-width:120px;font-size:.8rem}.nav-btns button{margin-left:3px}.lesson-card .icon{width:76px}}
+@media(max-height:640px) and (min-width:800px){.lesson-card .icon{width:78px}}
+</style><style>.decor-art{width:44px;position:absolute;left:5px;top:0}.activity-title{white-space:normal}</style><style>
+.art{position:relative;overflow:hidden;background-image:none!important;background-color:#fff;mix-blend-mode:normal;aspect-ratio:1;flex-shrink:0}
+.art .tile-img{display:block;position:absolute;width:400%;height:400%;max-width:none;max-height:none;object-fit:fill;pointer-events:none;user-select:none}
+.beast-character.art{mix-blend-mode:multiply}
+.lesson-card .icon.art{width:clamp(75px,13vw,145px)}
+.wish-card .art{width:clamp(70px,15vh,142px)}
+.mem-card .art{width:min(82%,120px)}
+.envelope-card .art{width:clamp(60px,13vh,130px)}
+.big-btn .art{display:inline-block;vertical-align:middle}
+.decor-art.art{position:absolute;width:44px}
+@media(max-height:640px) and (min-width:800px){.lesson-card .icon.art{width:78px}.wish-card .art{width:clamp(55px,12vh,95px)}.envelope-card .art{width:clamp(50px,10vh,95px)}}
+</style><style>
+.art{background-image:none!important;display:block;position:relative;overflow:hidden;aspect-ratio:1;flex-shrink:0;mix-blend-mode:normal}
+.art .tile-img{display:block;position:static;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.beast-character.art{mix-blend-mode:multiply}
+.big-btn .art{display:inline-block;vertical-align:middle}
+.decor-art.art{position:absolute}
+</style><style>
+/* 視窗優先：大電視、平板、筆電適用 */
+html,body{height:100%;width:100%;margin:0}
+body{height:100vh;height:100dvh;min-height:0}
+header{flex:0 0 auto;min-height:0;padding:clamp(6px,1.15vh,12px) clamp(10px,1.6vw,24px)}
+main{flex:1 1 auto;min-height:0;min-width:0}
+#memory{padding:clamp(8px,1.4vh,15px) clamp(8px,2.2vw,42px);gap:clamp(6px,1.25vh,14px);display:none;min-height:0;overflow:hidden;justify-content:stretch}
+#memory.active{display:flex}
+.memory-toolbar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto}
+#memory .prompt-bar{margin:0;padding:8px 16px;font-size:clamp(1rem,2.1vw,2rem);gap:0;white-space:nowrap}
+.memory-options{display:flex;gap:6px;align-items:center;background:#efe9dc;padding:5px;border-radius:16px}
+.level-btn,.fullscreen-btn{font:inherit;font-size:clamp(.9rem,1.45vw,1.4rem);font-weight:bold;border:0;border-radius:12px;padding:clamp(7px,1vh,13px) clamp(10px,1.2vw,22px);background:#fff;color:#245b48;white-space:nowrap;cursor:pointer}
+.level-btn[aria-pressed="true"]{background:#2d6a4f;color:#fff;box-shadow:0 3px 0 #194b36}
+.memory-counter{font-size:clamp(.9rem,1.7vw,1.55rem);font-weight:700;white-space:nowrap;color:#245b48;background:#e2f1e8;border-radius:14px;padding:8px 12px}
+#memory .memory-grid{width:100%;max-width:none;flex:1 1 0;min-height:0;min-width:0;display:grid;grid-template-columns:repeat(var(--cols-land,4),minmax(0,1fr));grid-template-rows:repeat(var(--rows-land,2),minmax(0,1fr));gap:clamp(7px,1.1vw,20px);align-items:stretch}
+#memory .mem-card{height:100%;width:100%;min-height:0;min-width:0;overflow:hidden;padding:clamp(4px,.65vw,10px);border:4px solid transparent;border-radius:clamp(10px,1.4vw,23px);font-family:inherit;background:#2d6a4f;box-shadow:0 4px 8px #15221933;font-size:clamp(2.1rem,6vw,6rem);font-weight:700;touch-action:manipulation}
+#memory .mem-card.flipped{background:#fff;color:#242c28;border-color:#2d6a4f;gap:1px}
+#memory .mem-card.matched{background:#effaed;border-color:#61a24f}
+#memory .mem-card:disabled{cursor:default;opacity:1}
+#memory .mem-card .art{width:100%;height:100%;max-height:calc(100% - 30px);min-height:0;flex:1 1 auto;aspect-ratio:auto;background:transparent;display:flex;align-items:center;justify-content:center;border-radius:6px}
+#memory .mem-card .art .tile-img{width:100%;height:100%;object-fit:contain}
+#memory .mem-card .label{flex:0 0 auto;font-size:clamp(.8rem,1.6vw,1.85rem);margin:0;line-height:1.12;white-space:nowrap}
+#memory .memory-footer{flex:0 0 auto;width:100%;display:flex;align-items:center;justify-content:center;gap:clamp(6px,1vw,15px)}
+#memory .memory-footer .big-btn{font-size:clamp(1rem,1.7vw,1.5rem);padding:9px 20px;margin:0}
+#memory-feedback{color:#245b48;font-size:clamp(.9rem,1.7vw,1.55rem);font-weight:bold;margin-right:auto}
+.fullscreen-btn{background:#e0e9e4;color:#245b48}
+@media(orientation:portrait){
+#memory .memory-toolbar{flex-wrap:wrap;justify-content:center;gap:6px}
+#memory .prompt-bar{width:100%;justify-content:center;font-size:clamp(1.05rem,3.8vw,1.85rem)}
+#memory .memory-options{flex:1;justify-content:center}
+#memory .memory-grid{grid-template-columns:repeat(var(--cols-port,2),minmax(0,1fr));grid-template-rows:repeat(var(--rows-port,4),minmax(0,1fr));gap:clamp(6px,1.5vw,15px)}
+#memory .mem-card .label{font-size:clamp(.72rem,2.8vw,1.4rem)}
+#memory .mem-card{font-size:clamp(2rem,8vw,5rem)}
+#memory-feedback{font-size:clamp(.75rem,2.5vw,1.3rem)}
+header h1{font-size:clamp(1rem,3vw,1.5rem)}
+}
+@media(max-width:700px) and (orientation:landscape){#memory .prompt-bar{font-size:.95rem;padding:7px}.level-btn,.fullscreen-btn{font-size:.8rem;padding:7px}.memory-counter{font-size:.8rem;padding:6px}.memory-toolbar{gap:5px}.memory-options{padding:3px;gap:2px}#memory .mem-card .label{font-size:.75rem}.memory-footer{gap:5px}}
+@media(max-height:480px) and (orientation:landscape){#memory .mem-card .art{max-height:calc(100% - 18px)}#memory .mem-card .label{font-size:clamp(.65rem,1.4vw,1rem)}#memory .memory-toolbar,#memory .memory-footer{gap:4px}#memory .prompt-bar{padding:5px 8px}.memory-options{padding:3px}.memory-footer .big-btn{padding:5px 14px}}
+</style></head>
+<body>
+<header><h1>裕文國小｜快樂過節去！</h1><div class="nav-btns"><button class="btn-home" onclick="show('home')"> 首頁</button><select id="voice-select" aria-label="選擇國語音色"></select><button class="btn-tts" onclick="speak()"> 語音</button></div></header>
+<main>
+<section id="home" class="screen active"><div class="menu-grid">
+<div class="lesson-card xmas-theme" onclick="show('memory')"><div class="icon art art-tree"><img class="tile-img" src="./images/tree.png" alt=""></div><span class="tag">第 1 節</span><h2>耶誕記憶翻翻樂</h2><p>找一找耶誕節的好朋友</p></div>
+<div class="lesson-card xmas-theme" onclick="show('campus')"><div class="icon art art-school"><img class="tile-img" src="./images/school.png" alt=""></div><span class="tag">第 2 節</span><h2>3D 立體校園妝點</h2><p>一起布置我們的校園</p></div>
+<div class="lesson-card ny-theme" onclick="show('sky')"><div class="icon art art-fireworks"><img class="tile-img" src="./images/fireworks.png" alt=""></div><span class="tag">第 3 節</span><h2>夜空煙火</h2><p>點亮新年的夜空</p></div>
+
+<div class="lesson-card ny-theme" onclick="show('wish')"><div class="icon art art-star"><img class="tile-img" src="./images/star.png" alt=""></div><span class="tag">第 4 節・元旦</span><h2>我的新年小願望</h2><p>選圖卡，大聲念願望</p></div>
+<div class="lesson-card lunar-theme" onclick="show('beast')"><div class="icon art art-beast"><img class="tile-img" src="./images/beast.png" alt=""></div><span class="tag">第 5 節・農曆新年</span><h2>驅趕年獸小勇士</h2><p>敲鼓趕走年獸！</p></div>
+<div class="lesson-card lunar-theme" onclick="show('envelopes')"><div class="icon art art-envelope"><img class="tile-img" src="./images/envelope.png" alt=""></div><span class="tag">第 6 節・農曆新年</span><h2>吉祥話紅包戳戳樂</h2><p>開紅包，收集過年金幣</p></div></div><p class="note"></p></section>
+<section id="memory" class="screen"><div class="memory-toolbar"><div class="prompt-bar">找出一樣的耶誕圖案！</div><div class="memory-options" role="group" aria-label="遊戲難度"><button class="level-btn" data-level="easy" onclick="setMemoryLevel('easy')">簡單</button><button class="level-btn" data-level="medium" onclick="setMemoryLevel('medium')">中等</button><button class="level-btn" data-level="expert" onclick="setMemoryLevel('expert')">超難</button></div><div class="memory-counter" id="memory-counter" aria-live="polite">0 / 4 對</div></div><div class="memory-grid" id="cards"></div><div class="memory-footer"><div id="memory-feedback" role="status">翻開兩張一樣的圖卡</div><button class="big-btn" onclick="resetCards()">再玩一次</button><button class="fullscreen-btn" id="memory-fullscreen" onclick="toggleMemoryFullscreen()">全螢幕</button></div></section>
+<section id="campus" class="screen full-bleed"><div class="scene-container"><div class="campus-hint">點一點，裝飾校園！</div><div class="campus-3d"><div class="building gate" onclick="decorate(this)">校門</div><div class="building school" onclick="decorate(this)">教室</div><div class="building gym" onclick="decorate(this)">活動中心</div><div class="building field" onclick="decorate(this)">操場</div></div></div></section>
+<section id="sky" class="screen">
+<canvas id="firework-canvas" aria-label="夜空煙火動畫"></canvas>
+<video id="fire-video" playsinline muted loop hidden></video><img id="fire-gif" alt="自訂煙火動畫" hidden>
+<div class="sky-toolbar"><div class="prompt-bar">點擊夜空，放出漂亮煙火！</div><label class="sky-control" for="fire-file">載入自己的動畫</label><input id="fire-file" type="file" accept="video/mp4,video/webm,image/gif" hidden><button class="sky-control" onclick="useDefaultFireworks()">使用內建煙火</button></div>
+<button class="big-btn fire-button" onclick="fire(event)">放煙火！</button></section>
+
+<section id="wish" class="screen">
+<h2 class="activity-title"> 我的新年小願望</h2><p class="activity-instruction">選出一張願望圖卡，跟著語音大聲念一次！</p>
+<div class="choice-grid" id="wish-grid"></div>
+<div class="wish-output"><strong id="wish-text" aria-live="polite">我想要……</strong><button class="small-action" id="wish-read" disabled onclick="readWish()"> 再念一次</button><button class="small-action" onclick="resetWish()">重選</button></div>
+</section>
+<section id="beast" class="screen">
+<h2 class="activity-title"> 驅趕年獸小勇士</h2><p class="activity-instruction" id="beast-instruction">按大鼓 10 下，用鼓聲趕走年獸！</p>
+<div class="beast-stage"><span class="lantern" aria-hidden="true"></span><span class="lantern" aria-hidden="true"></span><div class="beast-character art art-beast" id="beast-character" aria-label="卡通年獸"><img class="tile-img" src="./images/beast.png" alt="可愛年獸"></div><div class="burst" id="beast-burst">咚！</div><div class="beast-win" id="beast-win"> 年獸跑走了！<br>小勇士，新年快樂！</div></div>
+<div class="progress-row"><span id="beast-count" aria-live="polite">0 / 10</span><div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="beast-progress"><div class="progress-fill" id="beast-fill"></div></div></div>
+<div class="action-row"><button id="drum-btn" class="big-btn" onclick="drumHit()"><span class="art art-drum" aria-hidden="true"><img class="tile-img" src="./images/drum.png" alt=""></span>敲大鼓</button><button class="small-action" onclick="resetBeast()">再挑戰</button></div>
+</section>
+<section id="envelopes" class="screen">
+<div class="envelope-top"><h2 class="activity-title"> 吉祥話紅包戳戳樂</h2><div class="coin-score" id="coin-score" aria-live="polite"><span class="gold-coin">金</span> 過年金幣：0</div></div><p class="activity-instruction">戳一個紅包，聽吉祥話，收集金幣！</p>
+<div class="envelope-grid" id="envelope-grid"></div>
+<div class="envelope-result"><strong id="envelope-text" aria-live="polite">選一個紅包吧！</strong><button class="small-action" id="blessing-read" disabled onclick="readBlessing()"> 再念一次</button><button class="small-action" onclick="nextRound()">換新紅包</button><button class="small-action" onclick="resetCoins()">金幣歸零</button></div>
+</section></main><script>
+let page='home',first=null,lock=false;
+function show(id){if(page==='sky'&&id!=='sky'){fireVideo.pause();if(frame){cancelAnimationFrame(frame);frame=0}}page=id;document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));if(id==='memory')resetCards();if(id==='sky')initFire()}
+function resetCards(){first=null;lock=false;const pairs=[['santa','聖誕老人'],['tree','聖誕樹'],['gift','禮物'],['bell','鈴鐺']];const a=[...pairs,...pairs].sort(()=>Math.random()-.5);document.getElementById('cards').innerHTML='';a.forEach(([icon,label])=>{let c=document.createElement('div');c.className='mem-card';c.textContent='？';c.onclick=()=>{if(lock||c.classList.contains('flipped'))return;c.classList.add('flipped');c.innerHTML=art(icon)+'<span class="label">'+label+'</span>';if(!first){first={c,icon};return}if(first.icon===icon){first=null;return}let old=first.c;first=null;lock=true;setTimeout(()=>{for(let x of [old,c]){x.classList.remove('flipped');x.textContent='？'}lock=false},850)};document.getElementById('cards').append(c)})}
+function decorate(el){if(el.querySelector('.decor-art'))el.querySelector('.decor-art').remove();else el.insertAdjacentHTML('afterbegin',art('tree','decor-art'))}
+
+function speak(){say(document.querySelector('#'+page+' .activity-instruction, #'+page+' .prompt-bar, #'+page+' .campus-hint')?.textContent||'快樂過節去')}
+
+const wishes=[['health','身體健康','我希望新的一年，身體健康！'],['happy','每天開心','我希望新的一年，每天都開心！'],['study','學會新東西','我希望新的一年，學會新東西！'],['friend','交到好朋友','我希望新的一年，交到好朋友！'],['brave','勇敢試一試','我希望新的一年，勇敢試一試！'],['family','家人平安','我希望新的一年，家人平安！']];
+let selectedWish=null,beastHits=0,coins=0,selectedBlessing='',lastDrum=0,audioContext;
+function say(message){if(!('speechSynthesis' in window))return;const syn=window.speechSynthesis;syn.cancel();const u=new SpeechSynthesisUtterance(message);u.lang='zh-TW';u.rate=.83;let voice=syn.getVoices().find(v=>v.lang.toLowerCase()==='zh-tw');if(voice)u.voice=voice;syn.speak(u)}
+function initWishes(){const box=document.getElementById('wish-grid');if(box.children.length)return;wishes.forEach(([pic,label,phrase],i)=>{let b=document.createElement('button');b.className='wish-card';b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML=art(pic)+'<span class="caption">'+label+'</span>';b.onclick=()=>{selectedWish=phrase;[...box.children].forEach((c,j)=>{c.classList.toggle('selected',i===j);c.setAttribute('aria-pressed',String(i===j))});document.getElementById('wish-text').textContent=phrase;document.getElementById('wish-read').disabled=false;readWish()};box.appendChild(b)})}
+function readWish(){if(selectedWish)say(selectedWish)}
+function resetWish(){selectedWish=null;document.querySelectorAll('.wish-card').forEach(c=>{c.classList.remove('selected');c.setAttribute('aria-pressed','false')});document.getElementById('wish-text').textContent='我想要……';document.getElementById('wish-read').disabled=true}
+function playDrum(){try{audioContext ||= new (window.AudioContext||window.webkitAudioContext)();audioContext.resume();const t=audioContext.currentTime,o=audioContext.createOscillator(),g=audioContext.createGain();o.type='sine';o.frequency.setValueAtTime(175,t);o.frequency.exponentialRampToValueAtTime(62,t+.20);g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g).connect(audioContext.destination);o.start(t);o.stop(t+.33)}catch(e){}}
+function playChime(){try{audioContext ||= new (window.AudioContext||window.webkitAudioContext)();audioContext.resume();[660,880,1100].forEach((f,i)=>{const t=audioContext.currentTime+i*.08,o=audioContext.createOscillator(),g=audioContext.createGain();o.frequency.value=f;g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(audioContext.destination);o.start(t);o.stop(t+.21)})}catch(e){}}
+function renderBeast(){document.getElementById('beast-count').textContent=beastHits+' / 10';document.getElementById('beast-fill').style.width=beastHits*10+'%';document.getElementById('beast-progress').setAttribute('aria-valuenow',beastHits);document.getElementById('beast-character').classList.toggle('gone',beastHits===10);document.getElementById('beast-win').classList.toggle('visible',beastHits===10);document.getElementById('drum-btn').disabled=beastHits===10;document.getElementById('beast-instruction').textContent=beastHits===10?'挑戰成功！':'按大鼓 10 下，用鼓聲趕走年獸！'}
+function drumHit(){if(beastHits>=10||Date.now()-lastDrum<160)return;lastDrum=Date.now();beastHits++;playDrum();let a=document.getElementById('beast-character'),b=document.getElementById('beast-burst');a.classList.remove('jump');b.classList.remove('flash');void b.offsetWidth;a.classList.add('jump');b.classList.add('flash');renderBeast();if(beastHits===10){setTimeout(()=>{if(beastHits===10){playChime();say('年獸跑走了！小勇士，新年快樂！')}},300)}}
+function resetBeast(){beastHits=0;lastDrum=0;renderBeast()}
+document.addEventListener('keydown',e=>{if(page==='beast'&&(e.code==='Space'||e.code==='Enter')&&!e.repeat&&(!['BUTTON','INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)||document.activeElement?.id==='drum-btn')){e.preventDefault();drumHit()}})
+const blessings=[['新年快樂',2],['恭喜發財',3],['身體健康',2],['平平安安',1],['心想事成',3],['大吉大利',2],['萬事如意',3],['天天開心',1]];
+function shuffled(arr){const result=[...arr];for(let i=result.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}return result}
+function renderCoin(){document.getElementById('coin-score').innerHTML='<span class="gold-coin">金</span> 過年金幣：'+coins}
+function nextRound(){selectedBlessing='';document.getElementById('envelope-text').textContent='選一個紅包吧！';document.getElementById('blessing-read').disabled=true;const grid=document.getElementById('envelope-grid');grid.innerHTML='';shuffled(blessings).forEach(([phrase,amount],i)=>{let b=document.createElement('button');b.type='button';b.className='envelope-card';b.setAttribute('aria-label','打開第 '+(i+1)+' 個紅包');b.innerHTML=art('envelope')+'<span class="env-label">戳紅包</span>';b.onclick=()=>{if(b.classList.contains('open'))return;coins+=amount;renderCoin();selectedBlessing=phrase;b.classList.add('open');b.disabled=true;b.innerHTML='<span class="seal"><span class="gold-coin">金</span> +'+amount+'</span><span class="env-label">'+phrase+'</span>';document.getElementById('envelope-text').textContent=phrase+'！ ＋'+amount+' 枚金幣';document.getElementById('blessing-read').disabled=false;playChime();say(phrase+'！');if([...grid.children].every(c=>c.disabled)){document.getElementById('envelope-text').textContent=phrase+'！ 本輪完成，累計 '+coins+' 枚金幣！'}};grid.append(b)})}
+function readBlessing(){if(selectedBlessing)say(selectedBlessing+'！')}
+function resetCoins(){if(!confirm('確定將過年金幣歸零，並重新開始嗎？'))return;coins=0;renderCoin();nextRound()}
+initWishes();renderBeast();renderCoin();nextRound();
+
+const fireCanvas=document.getElementById('firework-canvas'),ctx=fireCanvas.getContext('2d'),fireVideo=document.getElementById('fire-video'),fireGif=document.getElementById('fire-gif');
+let fireworks=[],fireRockets=[],fireMediaUrl=null,fireMediaType='',fw=0,fh=0,frame=0;
+function sizeFire(){const rect=fireCanvas.getBoundingClientRect();fw=rect.width;fh=rect.height;if(!fw||!fh)return;const dpr=Math.min(devicePixelRatio||1,2);fireCanvas.width=Math.round(fw*dpr);fireCanvas.height=Math.round(fh*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+function burstFire(x,y,hue){for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,sp=1.3+Math.random()*6.7;fireworks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,fade:.008+Math.random()*.01,hue:hue+Math.random()*50})}if(fireworks.length>1300)fireworks.splice(0,fireworks.length-1300)}
+function launchFire(x,y){if(!fw||!fh)sizeFire();if(!fw)return;x=x??fw*(.18+Math.random()*.64);y=y??fh*(.18+Math.random()*.30);fireRockets.push({x:fw*.5,y:fh,tx:x,ty:y,hue:Math.random()*360,age:0});playChime()}
+function fire(e){e?.stopPropagation();if(fireMediaType==='video'){fireVideo.currentTime=0;fireVideo.play().catch(()=>{});return}if(fireMediaType==='gif'){const u=fireGif.src;fireGif.src='';fireGif.src=u;return}if(e?.target===fireCanvas){const r=fireCanvas.getBoundingClientRect();launchFire(e.clientX-r.left,Math.max(50,e.clientY-r.top))}else{launchFire();setTimeout(()=>{if(page==='sky'&&!fireMediaType)launchFire()},220)}}
+function animateFire(){if(page!=='sky'){frame=0;return}if(!fireMediaType&&fw&&fh){ctx.fillStyle='rgba(7,11,26,.22)';ctx.fillRect(0,0,fw,fh);ctx.globalCompositeOperation='lighter';fireRockets=fireRockets.filter(r=>{r.age++;let dx=r.tx-r.x,dy=r.ty-r.y;r.x+=dx*.1;r.y+=dy*.1;ctx.fillStyle='hsl('+r.hue+' 100% 70%)';ctx.beginPath();ctx.arc(r.x,r.y,3,0,Math.PI*2);ctx.fill();if(Math.hypot(dx,dy)<13||r.age>55){burstFire(r.tx,r.ty,r.hue);return false}return true});fireworks=fireworks.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.vx*=.985;p.life-=p.fade;if(p.life<=0)return false;ctx.fillStyle='hsla('+p.hue+' 100% 68% / '+p.life+')';ctx.beginPath();ctx.arc(p.x,p.y,1.2+p.life*1.6,0,Math.PI*2);ctx.fill();return true});ctx.globalCompositeOperation='source-over'}frame=requestAnimationFrame(animateFire)}
+function initFire(){requestAnimationFrame(()=>{sizeFire();if(!frame)animateFire();if(fireMediaType==='video')fireVideo.play().catch(()=>{});if(!fireMediaType)launchFire()})}
+fireCanvas.addEventListener('click',fire);fireVideo.addEventListener('click',fire);fireGif.addEventListener('click',fire);
+window.addEventListener('resize',()=>{if(page==='sky')sizeFire()});
+document.getElementById('fire-file').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(fireMediaUrl)URL.revokeObjectURL(fireMediaUrl);fireMediaUrl=URL.createObjectURL(f);fireMediaType=f.type.startsWith('image/')?'gif':'video';fireVideo.hidden=fireMediaType!=='video';fireGif.hidden=fireMediaType!=='gif';if(fireMediaType==='gif'){fireVideo.pause();fireGif.src=fireMediaUrl}else{fireVideo.src=fireMediaUrl;fireVideo.play().catch(()=>{})}});
+function useDefaultFireworks(){if(fireMediaUrl)URL.revokeObjectURL(fireMediaUrl);fireMediaUrl=null;fireMediaType='';fireVideo.pause();fireVideo.removeAttribute('src');fireVideo.hidden=true;fireGif.removeAttribute('src');fireGif.hidden=true;document.getElementById('fire-file').value='';initFire()}
+function art(id,extra=''){return '<span class="art art-'+id+' '+extra+'" aria-hidden="true"><img class="tile-img" src="./images/'+id+'.png" alt="" draggable="false"></span>'}
+function mandarinVoices(){return ('speechSynthesis' in window?speechSynthesis.getVoices():[]).filter(v=>{const l=v.lang.toLowerCase().replaceAll('_','-');return l==='zh'||l.startsWith('zh-tw')||l.startsWith('zh-cn')||l.startsWith('cmn')||l.startsWith('zh-hans')||(l.startsWith('zh-hant')&&!l.includes('hk'))||/mandarin|hsiaochen|yating|yuhan|國語|普通話/i.test(v.name)})}
+function taiwanVoice(v){return /zh[-_]tw|zh[-_]hant[-_]tw|cmn[-_]tw/i.test(v.lang)||/taiwan|hsiaochen|yating|yuhan|台灣|臺灣/i.test(v.name)}
+function loadVoices(){const sel=document.getElementById('voice-select'),previous=sel.value;let voices=mandarinVoices().sort((a,b)=>Number(taiwanVoice(b))-Number(taiwanVoice(a)));sel.innerHTML='';const auto=document.createElement('option');auto.value='';auto.textContent='台灣國語（自動）';sel.append(auto);voices.forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name+(taiwanVoice(v)?'（台灣）':'');sel.append(o)});if([...sel.options].some(o=>o.value===previous))sel.value=previous}
+function say(message){if(!('speechSynthesis' in window)){alert('此瀏覽器不支援國語語音。');return}const voices=mandarinVoices();let v=voices.find(v=>v.voiceURI===document.getElementById('voice-select').value)||voices.find(taiwanVoice)||voices[0];if(!v&&speechSynthesis.getVoices().length){alert('找不到國語語音，請在裝置語音設定中加入台灣國語語音。');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(message);u.lang=v?.lang||'zh-TW';if(v)u.voice=v;u.rate=.83;speechSynthesis.speak(u)}
+loadVoices();if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=loadVoices;
+
+
+
+const memoryPictures=[['santa','聖誕老人'],['tree','聖誕樹'],['gift','禮物'],['bell','鈴鐺'],['snowman','雪人'],['reindeer','馴鹿'],['candy','拐杖糖'],['stocking','聖誕襪']];
+const memoryLevels={easy:{pairs:4,land:[4,2],port:[2,4],hideDelay:1300},medium:{pairs:6,land:[6,2],port:[3,4],hideDelay:1050},expert:{pairs:8,land:[8,2],port:[4,4],hideDelay:850}};
+let memoryLevel='easy',memoryFirst=null,memoryLocked=false,memoryMatched=0,memoryTimer=null,memoryRound=0;
+function setMemoryLevel(level){if(!memoryLevels[level]||level===memoryLevel)return;memoryLevel=level;resetCards()}
+function memoryStatus(msg){document.getElementById('memory-feedback').textContent=msg}
+function updateMemoryCount(){document.getElementById('memory-counter').textContent=memoryMatched+' / '+memoryLevels[memoryLevel].pairs+' 對'}
+function resetCards(){
+  memoryRound++;clearTimeout(memoryTimer);memoryFirst=null;memoryLocked=false;memoryMatched=0;
+  const conf=memoryLevels[memoryLevel],grid=document.getElementById('cards');
+  grid.style.setProperty('--cols-land',conf.land[0]);grid.style.setProperty('--rows-land',conf.land[1]);grid.style.setProperty('--cols-port',conf.port[0]);grid.style.setProperty('--rows-port',conf.port[1]);
+  document.querySelectorAll('.level-btn').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===memoryLevel)));grid.innerHTML='';
+  const selected=memoryPictures.slice(0,conf.pairs),cards=shuffled([...selected,...selected]);
+  cards.forEach(([icon,label],idx)=>{
+    const b=document.createElement('button');b.type='button';b.className='mem-card';b.textContent='？';b.setAttribute('aria-label','翻開第 '+(idx+1)+' 張牌');
+    b.onclick=()=>{
+      if(memoryLocked||b.classList.contains('flipped'))return;
+      b.classList.add('flipped');b.innerHTML=art(icon)+'<span class="label">'+label+'</span>';b.setAttribute('aria-label',label);
+      if(!memoryFirst){memoryFirst={b,icon};memoryStatus('再翻開一張圖卡');return}
+      const prev=memoryFirst;memoryFirst=null;
+      if(prev.icon===icon){
+         [prev.b,b].forEach(x=>{x.classList.add('matched');x.disabled=true});memoryMatched++;updateMemoryCount();playChime();
+         if(memoryMatched===conf.pairs){memoryStatus('成功！全部配對完成！');say('太棒了，全部配對完成！')}
+         else {memoryStatus('配對成功！');say(label)}
+      }else{
+        memoryLocked=true;memoryStatus('再試一次！');const r=memoryRound;
+        memoryTimer=setTimeout(()=>{if(r!==memoryRound)return;[prev.b,b].forEach(x=>{x.classList.remove('flipped');x.textContent='？';x.setAttribute('aria-label','翻開圖卡')});memoryLocked=false;memoryStatus('翻開兩張一樣的圖卡')},conf.hideDelay)
+      }
+    };grid.appendChild(b)
+  });
+  updateMemoryCount();memoryStatus('翻開兩張一樣的圖卡')
+}
+async function toggleMemoryFullscreen(){
+  const b=document.getElementById('memory-fullscreen');
+  try{
+    if(document.fullscreenElement){await document.exitFullscreen();return}
+    if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen()}
+    else if(document.documentElement.webkitRequestFullscreen){document.documentElement.webkitRequestFullscreen()}
+    else {memoryStatus('目前已填滿可用視窗')}
+  }catch(e){memoryStatus('目前已填滿可用視窗')}
+}
+document.addEventListener('fullscreenchange',()=>{document.getElementById('memory-fullscreen').textContent=document.fullscreenElement?'結束全螢幕':'全螢幕'})
+</script></body></html>
