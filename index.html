@@ -402,6 +402,43 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 }
 @media(max-width:700px) and (orientation:landscape){#memory .prompt-bar{font-size:.95rem;padding:7px}.level-btn,.fullscreen-btn{font-size:.8rem;padding:7px}.memory-counter{font-size:.8rem;padding:6px}.memory-toolbar{gap:5px}.memory-options{padding:3px;gap:2px}#memory .mem-card .label{font-size:.75rem}.memory-footer{gap:5px}}
 @media(max-height:480px) and (orientation:landscape){#memory .mem-card .art{max-height:calc(100% - 18px)}#memory .mem-card .label{font-size:clamp(.65rem,1.4vw,1rem)}#memory .memory-toolbar,#memory .memory-footer{gap:4px}#memory .prompt-bar{padding:5px 8px}.memory-options{padding:3px}.memory-footer .big-btn{padding:5px 14px}}
+</style><style>
+/* Red envelope activity: make the board use all available viewport space. */
+#envelopes{padding:clamp(7px,1.3vh,14px) clamp(8px,2.1vw,40px);gap:clamp(5px,1vh,12px);min-height:0;min-width:0;overflow:hidden;justify-content:stretch}
+#envelopes.active{display:flex}
+#envelopes .envelope-top{width:100%;flex:0 0 auto;display:flex;justify-content:center;align-items:center;gap:clamp(8px,1.8vw,25px)}
+#envelopes .activity-title{font-size:clamp(1.2rem,2.7vw,2.6rem);line-height:1.1}
+#envelopes .coin-score{font-size:clamp(1rem,2.2vw,2.1rem);padding:5px clamp(9px,1.4vw,20px);line-height:1.15;white-space:nowrap}
+#envelopes .activity-instruction{font-size:clamp(1rem,2vw,1.8rem);line-height:1.15;flex:0 0 auto}
+#envelopes .envelope-grid{width:100%;max-width:none;max-height:none;flex:1 1 0;min-height:0;min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(6px,1.05vw,20px);align-items:stretch}
+#envelopes .envelope-card{width:100%;height:100%;min-width:0;min-height:0;padding:clamp(5px,.65vw,12px);display:flex;align-items:center;justify-content:center;gap:clamp(2px,.4vh,6px);border-radius:clamp(9px,1.5vw,22px);touch-action:manipulation;overflow:hidden;opacity:1}
+#envelopes .envelope-card .art{width:100%;height:100%;max-width:100%;max-height:calc(100% - 36px);min-height:0;flex:1 1 auto;aspect-ratio:auto;display:flex;align-items:center;justify-content:center;background:transparent;mix-blend-mode:multiply}
+#envelopes .envelope-card .art .tile-img{width:100%;height:100%;object-fit:contain}
+#envelopes .envelope-card .env-label{line-height:1.1;font-family:inherit;font-size:clamp(1.05rem,2.4vw,2.35rem);font-weight:bold;flex:0 0 auto;white-space:nowrap}
+#envelopes .envelope-card.open .seal{font-size:clamp(1.2rem,3vw,3rem);font-weight:bold;line-height:1.12}
+#envelopes .envelope-card.open .env-label{font-size:clamp(1.45rem,3.5vw,3.4rem);white-space:normal;word-break:keep-all;text-align:center}
+#envelopes .envelope-result{width:100%;max-width:none;min-width:0;min-height:0;flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(4px,.65vw,12px);padding:7px clamp(6px,.8vw,14px)}
+#envelopes .envelope-result strong{flex:1 1 230px;min-width:0;font-size:clamp(1rem,2.3vw,2.2rem);line-height:1.17}
+#envelopes .envelope-result button{flex:0 0 auto;font-size:clamp(.85rem,1.45vw,1.4rem);padding:8px clamp(7px,1vw,17px);margin:0}
+#envelopes .envelope-result .fullscreen-btn{background:#e9e0cb;color:#7d302a}
+@media(orientation:portrait){
+ #envelopes .envelope-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+ #envelopes .activity-title{font-size:clamp(1.05rem,3.3vw,2.2rem)}
+ #envelopes .coin-score{font-size:clamp(.9rem,3vw,1.6rem)}
+ #envelopes .activity-instruction{font-size:clamp(.85rem,2.7vw,1.5rem)}
+ #envelopes .envelope-result strong{font-size:clamp(1rem,3.7vw,1.7rem);flex:1 1 100%}
+ #envelopes .envelope-card .env-label{font-size:clamp(.9rem,3vw,1.6rem)}
+ #envelopes .envelope-card.open .env-label{font-size:clamp(1.2rem,4vw,2.1rem)}
+ #envelopes .envelope-card .art{max-height:calc(100% - 23px)}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #envelopes .envelope-card .art{max-height:calc(100% - 19px)}
+ #envelopes .activity-title,#envelopes .coin-score{font-size:1rem}
+ #envelopes .activity-instruction{font-size:.9rem}
+ #envelopes .envelope-card .env-label{font-size:.9rem}
+ #envelopes .envelope-result strong{font-size:1rem}
+ #envelopes .envelope-result button{font-size:.75rem;padding:5px 8px}
+}
 </style></head>
 <body>
 <header><h1>裕文國小｜快樂過節去！</h1><div class="nav-btns"><button class="btn-home" onclick="show('home')"> 首頁</button><select id="voice-select" aria-label="選擇國語音色"></select><button class="btn-tts" onclick="speak()"> 語音</button></div></header>
@@ -436,7 +473,7 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 <section id="envelopes" class="screen">
 <div class="envelope-top"><h2 class="activity-title"> 吉祥話紅包戳戳樂</h2><div class="coin-score" id="coin-score" aria-live="polite"><span class="gold-coin">金</span> 過年金幣：0</div></div><p class="activity-instruction">戳一個紅包，聽吉祥話，收集金幣！</p>
 <div class="envelope-grid" id="envelope-grid"></div>
-<div class="envelope-result"><strong id="envelope-text" aria-live="polite">選一個紅包吧！</strong><button class="small-action" id="blessing-read" disabled onclick="readBlessing()"> 再念一次</button><button class="small-action" onclick="nextRound()">換新紅包</button><button class="small-action" onclick="resetCoins()">金幣歸零</button></div>
+<div class="envelope-result"><strong id="envelope-text" aria-live="polite">選一個紅包吧！</strong><button class="small-action" id="blessing-read" disabled onclick="readBlessing()"> 再念一次</button><button class="small-action" onclick="nextRound()">換新紅包</button><button class="small-action" onclick="resetCoins()">金幣歸零</button><button class="fullscreen-btn" id="envelope-fullscreen" onclick="toggleEnvelopeFullscreen()">全螢幕</button></div>
 </section></main><script>
 let page='home',first=null,lock=false;
 function show(id){if(page==='sky'&&id!=='sky'){fireVideo.pause();if(frame){cancelAnimationFrame(frame);frame=0}}page=id;document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));if(id==='memory')resetCards();if(id==='sky')initFire()}
@@ -527,4 +564,8 @@ async function toggleMemoryFullscreen(){
   }catch(e){memoryStatus('目前已填滿可用視窗')}
 }
 document.addEventListener('fullscreenchange',()=>{document.getElementById('memory-fullscreen').textContent=document.fullscreenElement?'結束全螢幕':'全螢幕'})
+
+function toggleEnvelopeFullscreen(){const element=document.documentElement;try{if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});return}if(document.webkitFullscreenElement&&document.webkitExitFullscreen){document.webkitExitFullscreen();return}if(element.requestFullscreen){element.requestFullscreen().catch(()=>{});return}if(element.webkitRequestFullscreen)element.webkitRequestFullscreen()}catch(e){}}
+function syncEnvelopeFullscreen(){const b=document.getElementById('envelope-fullscreen');b.textContent=(document.fullscreenElement||document.webkitFullscreenElement)?'結束全螢幕':'全螢幕'}
+document.addEventListener('fullscreenchange',syncEnvelopeFullscreen);document.addEventListener('webkitfullscreenchange',syncEnvelopeFullscreen);
 </script></body></html>
