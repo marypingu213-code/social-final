@@ -232,8 +232,6 @@
 .progress-track{height:24px;background:#fbe1c5;border:2px solid #a84b31;border-radius:99px;flex:1;overflow:hidden}
 .progress-fill{width:0;height:100%;background:#c9342d;border-radius:99px;transition:width .2s}
 .action-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
-#drum-btn{font-size:clamp(1.5rem,3.3vw,2.5rem);background:#b91c2e;padding:12px 42px;min-height:70px}
-#drum-btn:disabled{background:#9f837b;cursor:default}
 #envelopes{background:linear-gradient(145deg,#fff7e0,#ffd6b7)}
 .coin-score{background:#fff1b4;border:3px solid #d49b24;border-radius:18px;padding:6px 22px;font-size:clamp(1.2rem,2.7vw,2rem);color:#815511;font-weight:bold}
 .envelope-top{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
@@ -532,8 +530,6 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 #beast .beast-stage{max-height:32vh;min-height:110px}
 #beast .beast-stage .beast-character{width:clamp(110px,18vw,230px)}
 #rh-lane{width:min(96%,1060px);height:clamp(72px,13vh,130px);display:block;border-radius:18px;flex:0 0 auto;touch-action:manipulation}
-#rim-btn{font-size:clamp(1.5rem,3.3vw,2.5rem);background:#1e6bb8;padding:12px 34px;min-height:70px}
-.rh-keys{margin:0;font-size:clamp(.75rem,1.2vw,1rem);color:#8a4a3a}
 #beast .progress-row #rh-score{white-space:nowrap}
 #beast .beast-win{font-size:clamp(1.3rem,3.6vw,2.8rem)}
 #beast .beast-win small{display:block;font-size:.55em;color:#7a3b2a;margin-top:6px}
@@ -552,6 +548,30 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 #wish .wish-output strong{flex:1 1 460px}
 @keyframes suggestIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(orientation:portrait){#wish .suggest-grid{grid-template-columns:1fr}#wish .suggest-card{min-height:52px}}
+</style>
+<style>
+/* 第5節：鼓面（單人／雙人） */
+.rh-pads{display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,60px);width:min(96%,1060px);flex:0 0 auto}
+.rh-pad{display:flex;align-items:center;gap:12px;--pc:#c62835}
+.rh-pname{font-weight:bold;color:#fff;background:var(--pc);border-radius:12px;padding:6px 10px;font-size:clamp(.95rem,1.7vw,1.3rem);writing-mode:horizontal-tb;white-space:nowrap}
+.rh-drum{position:relative;width:clamp(92px,17vh,170px);aspect-ratio:1;flex:0 0 auto}
+.rh-drum button{position:absolute;border:0;padding:0;cursor:pointer;touch-action:manipulation;font-family:inherit;border-radius:50%}
+.rh-drum .rim{inset:0;background:radial-gradient(circle,#7a3b1f 58%,#5a2a12 59% 66%,var(--pc) 67% 100%);box-shadow:0 6px 0 #6a2412,inset 0 0 0 4px #f3c56b}
+.rh-drum .face{inset:17%;background:radial-gradient(circle at 40% 35%,#fff8e6,#f1d6a6 70%,#e2b77a);box-shadow:inset 0 0 0 3px #c48a4a;color:#b91c2e;font-weight:bold;font-size:clamp(1.4rem,4.2vh,2.6rem);font-family:"DFKai-SB","BiauKai","標楷體",serif}
+.rh-drum .face.hit{animation:rhFace .18s ease-out}
+.rh-drum .rim.hit{animation:rhRim .18s ease-out}
+@keyframes rhFace{50%{transform:scale(.9);filter:brightness(1.15)}}
+@keyframes rhRim{50%{box-shadow:0 2px 0 #6a2412,inset 0 0 0 6px #fff,0 0 18px #6cc4ff}}
+.rh-tip{font-size:clamp(.8rem,1.4vw,1.05rem);font-weight:bold;color:#7a3b2a;line-height:1.35}
+.rh-tip b{color:#1e6bb8}
+#beast.duo .beast-stage{max-height:22vh}
+#beast.duo #rh-lane{height:clamp(130px,23vh,230px)}
+#beast.duo .rh-pad:nth-child(3){flex-direction:row-reverse}
+#beast .progress-row #rh-score span{white-space:nowrap}
+#beast .beast-win small{display:block}
+#beast.duo .beast-win{font-size:clamp(1rem,2.6vw,2rem)}
+#beast.duo .beast-win small{font-size:.6em;margin-top:2px}
+@media(orientation:portrait){#beast.duo .rh-pad{flex-direction:column!important;gap:4px}}
 </style>
 </head>
 <body>
@@ -701,12 +721,11 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 </section>
 <section id="beast" class="screen">
 <h2 class="activity-title"> 驅趕年獸小勇士</h2><p class="activity-instruction" id="beast-instruction">跟著旋律敲大鼓，趕走年獸！</p>
-<div class="rhythm-top"><span class="rh-label">歌曲</span><div class="opt-row" id="rh-songs"></div><span class="rh-label">難度</span><div class="opt-row" id="rh-levels"></div><button class="small-action rh-start" id="rh-start" onclick="rhStart()">開始</button></div>
+<div class="rhythm-top"><span class="rh-label">人數</span><div class="opt-row" id="rh-modes"></div><span class="rh-label">歌曲</span><div class="opt-row" id="rh-songs"></div><span class="rh-label">難度</span><div class="opt-row" id="rh-levels"></div><button class="small-action rh-start" id="rh-start" onclick="rhStart()">開始</button></div>
 <div class="beast-stage"><span class="lantern" aria-hidden="true"></span><span class="lantern" aria-hidden="true"></span><div class="beast-character art art-beast" id="beast-character" aria-label="卡通年獸"><img class="tile-img" src="./images/beast.png" alt="可愛年獸"></div><div class="burst" id="beast-burst">咚！</div><div class="beast-win" id="beast-win"></div></div>
 <canvas id="rh-lane" aria-label="節奏鼓譜：音符從右邊移到左邊的圓圈時敲鼓"></canvas>
 <div class="progress-row"><span>年獸體力</span><div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="beast-progress"><div class="progress-fill" id="beast-fill" style="width:100%"></div></div><span id="rh-score" aria-live="polite">分數 0｜連擊 0</span></div>
-<div class="action-row"><button id="drum-btn" class="big-btn" aria-label="咚，敲鼓面"><span class="art art-drum" aria-hidden="true"><img class="tile-img" src="./images/drum.png" alt=""></span>咚（鼓面）</button><button id="rim-btn" class="big-btn" aria-label="喀，敲鼓邊">喀（鼓邊）</button><button class="small-action" onclick="resetBeast()">再挑戰</button></div>
-<p class="rh-keys">鍵盤：F、J、空白鍵＝咚；D、K＝喀</p>
+<div class="rh-pads" id="rh-pads"></div>
 </section>
 <section id="envelopes" class="screen">
 <div class="envelope-top"><h2 class="activity-title"> 吉祥話紅包戳戳樂</h2><div class="coin-score" id="coin-score" aria-live="polite"><span class="gold-coin">金</span> 過年金幣：0</div></div><p class="activity-instruction">戳一個紅包，聽吉祥話，收集金幣！</p>
@@ -772,66 +791,85 @@ const rhSongs={
  gong:{name:'鑼鼓喧天',bpm:[100,118],repeat:1,drums:true}
 };
 const rhLevels={easy:{label:'簡單',ka:false,speed:.26,bpmI:0},hard:{label:'挑戰',ka:true,speed:.32,bpmI:1}};
-let rh={song:'xny',level:'easy',running:false,notes:[],t0:0,nodes:[],hp:1,score:0,combo:0,maxCombo:0,counts:{perfect:0,good:0,miss:0},pops:[],raf:0,end:0,spb:.6};
+const rhModes={solo:{label:'單人',n:1},duo:{label:'雙人競賽',n:2}};
+const rhPlayerInfo=[{name:'1號勇士',short:'1號',color:'#c62835',keys:{don:['KeyF'],ka:['KeyD']}},{name:'2號勇士',short:'2號',color:'#17865f',keys:{don:['KeyJ'],ka:['KeyK']}}];
+let rh={song:'xny',level:'easy',mode:'solo',running:false,chart:[],players:[],t0:0,nodes:[],hp:1,raf:0,end:0,spb:.6};
 const rhLane=document.getElementById('rh-lane'),rhCtx=rhLane.getContext('2d');
 function rhAudio(){audioContext ||= new (window.AudioContext||window.webkitAudioContext)();audioContext.resume();return audioContext}
-function rhBuildChart(){const s=rhSongs[rh.song],L=rhLevels[rh.level],notes=[];
+function rhBuildChart(){const s=rhSongs[rh.song],L=rhLevels[rh.level],notes=[];rh.spb=60/s.bpm[L.bpmI];
  if(s.drums){const A=[[0,'don'],[1,'don'],[2,'don'],[2.5,'ka'],[3,'don']],B=[[0,'don'],[.5,'don'],[1,'ka'],[2,'don'],[3,'ka']],E=[[0,'don'],[1,'don'],[2,'don'],[3,'don']],mel=['5','3','5','6',"1'",'6','5','3','2','3','5','6'];let m=0;
   [A,B,A,B,A,A,B,E].forEach((bar,bi)=>bar.forEach(([b,type])=>notes.push({beat:bi*4+b,type,pitch:mel[m++%mel.length],dur:.5,gong:b===0&&bi%2===0})))}
  else{for(let r=0;r<s.repeat;r++){let beat=r*s.melody.reduce((a,n)=>a+n[1],0);s.melody.forEach(([p,d])=>{notes.push({beat,pitch:p,dur:d,type:beat%1?'ka':'don'});beat+=d})}}
- notes.forEach(n=>{if(!L.ka)n.type='don';n.judged=null});return notes}
+ notes.forEach(n=>{if(!L.ka)n.type='don';n.time=n.beat*rh.spb});return notes}
+function rhNewPlayers(){rh.players=Array.from({length:rhModes[rh.mode].n},()=>({notes:rh.chart.map(n=>({...n,judged:null})),score:0,combo:0,maxCombo:0,counts:{perfect:0,good:0,miss:0},pops:[]}))}
 function rhTone(ac,t,freq,dur,vol,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'triangle';o.frequency.value=freq;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+Math.max(.15,dur*.95));o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.05);rh.nodes.push(o)}
 function rhGong(ac,t){const len=ac.sampleRate*.8,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=buf;f.type='bandpass';f.frequency.value=900;f.Q.value=2;g.gain.value=.35;s.connect(f).connect(g).connect(ac.destination);s.start(t);rh.nodes.push(s)}
 function playRim(){try{const ac=rhAudio(),t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.setValueAtTime(1800,t);o.frequency.exponentialRampToValueAtTime(900,t+.05);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.08);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.09)}catch(e){}}
 function rhStop(){rh.running=false;rh.nodes.forEach(n=>{try{n.stop()}catch(e){}});rh.nodes=[];cancelAnimationFrame(rh.raf);document.getElementById('rh-start').disabled=false}
 function rhStart(){rhStop();stopTeacherAudio();if('speechSynthesis' in window)speechSynthesis.cancel();
- const ac=rhAudio(),s=rhSongs[rh.song],L=rhLevels[rh.level];rh.spb=60/s.bpm[L.bpmI];rh.notes=rhBuildChart();
+ const ac=rhAudio();rh.chart=rhBuildChart();rhNewPlayers();
  const lead=4*rh.spb+.4;rh.t0=ac.currentTime+lead;
  for(let i=0;i<4;i++)rhTone(ac,rh.t0-(4-i)*rh.spb,i===3?1320:880,.08,.12,'square');
- rh.notes.forEach(n=>{n.time=n.beat*rh.spb;rhTone(ac,rh.t0+n.time,RH_PITCH[n.pitch]||392,n.dur*rh.spb,.16);if(n.gong)rhGong(ac,rh.t0+n.time)});
- rh.end=rh.notes[rh.notes.length-1].time+1.2;rh.hp=1;rh.score=0;rh.combo=0;rh.maxCombo=0;rh.counts={perfect:0,good:0,miss:0};rh.pops=[];rh.running=true;
+ rh.chart.forEach(n=>{rhTone(ac,rh.t0+n.time,RH_PITCH[n.pitch]||392,n.dur*rh.spb,.16);if(n.gong)rhGong(ac,rh.t0+n.time)});
+ rh.end=rh.chart[rh.chart.length-1].time+1.2;rh.hp=1;rh.running=true;
  document.getElementById('beast-character').classList.remove('gone');document.getElementById('beast-win').classList.remove('visible');document.getElementById('beast-instruction').textContent='聽拍子：3、2、1，開始敲！';document.getElementById('rh-start').disabled=true;
  rhRenderStatus();rh.raf=requestAnimationFrame(rhLoop)}
 function rhNow(){return audioContext?audioContext.currentTime-rh.t0:0}
 function rhLoop(){if(page!=='beast'){rhStop();return}const now=rhNow();
- rh.notes.forEach(n=>{if(!n.judged&&now-n.time>.17){n.judged='miss';rh.counts.miss++;rh.combo=0;rh.pops.push({text:'沒打到',color:'#8a8f98',t:now})}});
- if(now>-.1&&now<.3)document.getElementById('beast-instruction').textContent='跟著旋律敲大鼓，趕走年獸！';
+ rh.players.forEach(P=>P.notes.forEach(n=>{if(!n.judged&&now-n.time>.17){n.judged='miss';P.counts.miss++;P.combo=0;P.pops.push({text:'沒打到',color:'#c9c2b8',t:now})}}));
+ if(now>-.1&&now<.3)document.getElementById('beast-instruction').textContent=rh.mode==='duo'?'比比看！誰敲得最準，就由誰趕走年獸！':'跟著旋律敲大鼓，趕走年獸！';
  rhDraw(now);rhRenderStatus();if(now>rh.end){rhFinish();return}rh.raf=requestAnimationFrame(rhLoop)}
-function rhHit(type){if(type==='don')playDrum();else playRim();
+function rhAcc(P){return (P.counts.perfect+P.counts.good*.6)/Math.max(1,P.notes.length)}
+function rhHit(type,pi=0){if(pi>=rhModes[rh.mode].n)return;if(type==='don')playDrum();else playRim();
+ const pad=document.querySelectorAll('.rh-drum')[pi];if(pad){const f=pad.querySelector(type==='don'?'.face':'.rim');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit')}
  const a=document.getElementById('beast-character'),b=document.getElementById('beast-burst');b.textContent=type==='don'?'咚！':'喀！';b.style.color=type==='don'?'#c33':'#1e6bb8';a.classList.remove('jump');b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');
- if(!rh.running)return;const now=rhNow();let best=null;rh.notes.forEach(n=>{if(!n.judged&&n.type===type){const d=Math.abs(now-n.time);if(d<=.17&&(!best||d<Math.abs(now-best.time)))best=n}});
- if(!best)return;const d=Math.abs(now-best.time);if(d<=.075){best.judged='perfect';rh.counts.perfect++;rh.score+=100;rh.pops.push({text:'好！',color:'#ffcf3f',t:now})}else{best.judged='good';rh.counts.good++;rh.score+=50;rh.pops.push({text:'可',color:'#fff',t:now})}
- rh.combo++;rh.maxCombo=Math.max(rh.maxCombo,rh.combo);if(rh.combo%10===0)rh.score+=rh.combo*10;a.classList.add('jump');
- const total=rh.notes.length,w=rh.counts.perfect+rh.counts.good*.6;rh.hp=Math.max(0,1-w/(total*.6))}
-function rhRenderStatus(){document.getElementById('beast-fill').style.width=(rh.hp*100).toFixed(1)+'%';document.getElementById('beast-progress').setAttribute('aria-valuenow',Math.round(rh.hp*100));document.getElementById('rh-score').textContent='分數 '+rh.score+'｜連擊 '+rh.combo}
-function rhFinish(){rhStop();rhDraw(rh.end);const total=rh.notes.length,acc=(rh.counts.perfect+rh.counts.good*.6)/total,win=acc>=.6,c=rh.counts;
- const stats='<small>好 '+c.perfect+'　可 '+c.good+'　沒打到 '+c.miss+'　最高連擊 '+rh.maxCombo+'　分數 '+rh.score+'</small>';
- const w=document.getElementById('beast-win');w.innerHTML=(win?'年獸跑走了！<br>小勇士，新年快樂！':'年獸還沒跑走……<br>再挑戰一次！')+stats;w.classList.add('visible');
- document.getElementById('beast-character').classList.toggle('gone',win);document.getElementById('beast-instruction').textContent=win?'挑戰成功！':'再試一次，跟著旋律敲準一點！';
- if(win){rh.hp=0;rhRenderStatus();setTimeout(()=>{if(page==='beast'){playChime();say('年獸跑走了！小勇士，新年快樂！')}},300)}}
-function resetBeast(){rhStop();rh.notes=rhBuildChart();rh.notes.forEach(n=>n.time=n.beat*(60/rhSongs[rh.song].bpm[rhLevels[rh.level].bpmI]));rh.hp=1;rh.score=0;rh.combo=0;rh.pops=[];
- document.getElementById('beast-character').classList.remove('gone');document.getElementById('beast-win').classList.remove('visible');document.getElementById('beast-instruction').textContent='跟著旋律敲大鼓，趕走年獸！';rhRenderStatus();rhSizeLane();rhDraw(-2.5)}
+ if(!rh.running)return;const P=rh.players[pi],now=rhNow();let best=null;P.notes.forEach(n=>{if(!n.judged&&n.type===type){const d=Math.abs(now-n.time);if(d<=.17&&(!best||d<Math.abs(now-best.time)))best=n}});
+ if(!best)return;const d=Math.abs(now-best.time);if(d<=.075){best.judged='perfect';P.counts.perfect++;P.score+=100;P.pops.push({text:'好！',color:'#ffcf3f',t:now})}else{best.judged='good';P.counts.good++;P.score+=50;P.pops.push({text:'可',color:'#fff',t:now})}
+ P.combo++;P.maxCombo=Math.max(P.maxCombo,P.combo);if(P.combo%10===0)P.score+=P.combo*10;a.classList.add('jump');
+ rh.hp=Math.max(0,1-rh.players.reduce((s,Q)=>s+Math.min(1,rhAcc(Q)/.6),0)/rh.players.length)}
+function rhRenderStatus(){document.getElementById('beast-fill').style.width=(rh.hp*100).toFixed(1)+'%';document.getElementById('beast-progress').setAttribute('aria-valuenow',Math.round(rh.hp*100));
+ const el=document.getElementById('rh-score');if(rh.mode==='duo')el.innerHTML=rh.players.map((P,i)=>'<span style="color:'+rhPlayerInfo[i].color+'">'+rhPlayerInfo[i].short+' '+P.score+'分</span>').join('　');else{const P=rh.players[0];el.textContent='分數 '+(P?P.score:0)+'｜連擊 '+(P?P.combo:0)}}
+function rhFinish(){rhStop();rhDraw(rh.end);const w=document.getElementById('beast-win');let win,msg,speech;
+ const stat=(P,i)=>'<small'+(rh.mode==='duo'?' style="color:'+rhPlayerInfo[i].color+'"':'')+'>'+(rh.mode==='duo'?rhPlayerInfo[i].name+'：正確率 '+Math.round(rhAcc(P)*100)+'%　':'')+'好 '+P.counts.perfect+'　可 '+P.counts.good+'　沒打到 '+P.counts.miss+'　最高連擊 '+P.maxCombo+'　分數 '+P.score+'</small>';
+ if(rh.mode==='duo'){const [A,B]=rh.players.map(rhAcc),diff=Math.round(A*100)-Math.round(B*100);win=true;
+  if(diff===0){msg='平手！<br>兩位勇士一起趕走了年獸！';speech='平手！兩位勇士一起趕走了年獸！新年快樂！'}
+  else{const k=diff>0?0:1;msg='<span style="color:'+rhPlayerInfo[k].color+'">'+rhPlayerInfo[k].name+'</span>正確率比較高，<br>趕走了年獸！';speech=rhPlayerInfo[k].name+'趕走了年獸！新年快樂！'}}
+ else{win=rhAcc(rh.players[0])>=.6;msg=win?'年獸跑走了！<br>小勇士，新年快樂！':'年獸還沒跑走……<br>再挑戰一次！';speech='年獸跑走了！小勇士，新年快樂！'}
+ w.innerHTML='<div>'+msg+rh.players.map(stat).join('')+'</div>';w.classList.add('visible');
+ document.getElementById('beast-character').classList.toggle('gone',win);document.getElementById('beast-instruction').textContent=rh.mode==='duo'?'比賽結束！':win?'挑戰成功！':'再試一次，跟著旋律敲準一點！';
+ if(win){rh.hp=0;rhRenderStatus();setTimeout(()=>{if(page==='beast'){playChime();say(speech)}},300)}}
+function rhRenderPads(){const box=document.getElementById('rh-pads'),n=rhModes[rh.mode].n,ka=rhLevels[rh.level].ka;box.innerHTML='';
+ document.getElementById('beast').classList.toggle('duo',n===2);
+ for(let i=0;i<n;i++){const info=rhPlayerInfo[i],d=document.createElement('div');d.className='rh-pad';d.style.setProperty('--pc',info.color);
+  d.innerHTML=(n===2?'<span class="rh-pname">'+info.name+'</span>':'')+'<div class="rh-drum"><button type="button" class="rim" aria-label="'+(n===2?info.name:'')+(ka?'喀，敲鼓邊':'咚')+'"></button><button type="button" class="face" aria-label="'+(n===2?info.name:'')+'咚，敲鼓面">咚</button></div>'+(ka?'<span class="rh-tip">鼓面＝咚<br>鼓邊＝<b>喀</b></span>':'');
+  d.querySelector('.face').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();rhHit('don',i)});
+  d.querySelector('.rim').addEventListener('pointerdown',e=>{e.preventDefault();rhHit(rhLevels[rh.level].ka?'ka':'don',i)});
+  box.append(d);if(i===0&&n===2){const r=document.createElement('button');r.className='small-action';r.textContent='再挑戰';r.onclick=resetBeast;box.append(r)}}
+ if(n===1){const r=document.createElement('button');r.className='small-action';r.textContent='再挑戰';r.onclick=resetBeast;box.append(r)}}
+function resetBeast(){rhStop();rh.chart=rhBuildChart();rhNewPlayers();rh.hp=1;
+ document.getElementById('beast-character').classList.remove('gone');document.getElementById('beast-win').classList.remove('visible');document.getElementById('beast-instruction').textContent=rh.mode==='duo'?'雙人競賽：看誰敲得最準，就由誰趕走年獸！':'跟著旋律敲大鼓，趕走年獸！';rhRenderPads();rhRenderStatus();rhSizeLane();rhDraw(-2.5)}
 function rhSizeLane(){const r=rhLane.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(devicePixelRatio||1,2);rhLane.width=Math.round(r.width*dpr);rhLane.height=Math.round(r.height*dpr);rhCtx.setTransform(dpr,0,0,dpr,0,0)}
-function rhDraw(now){const W=rhLane.width/(Math.min(devicePixelRatio||1,2)),H=rhLane.height/(Math.min(devicePixelRatio||1,2));if(!W)return;const c=rhCtx,hx=Math.max(56,W*.1),cy=H/2,R=Math.min(H*.3,34),sp=W*rhLevels[rh.level].speed;
+function rhDraw(now){const dpr=Math.min(devicePixelRatio||1,2),W=rhLane.width/dpr,H=rhLane.height/dpr;if(!W)return;const c=rhCtx,n=rh.players.length||1,duo=n===2,rowH=H/n,hx=Math.max(duo?84:56,W*.1),R=Math.min(rowH*.3,34),sp=W*rhLevels[rh.level].speed;
  let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#5a1d1d');g.addColorStop(1,'#3a1010');c.fillStyle=g;c.fillRect(0,0,W,H);
- c.fillStyle='#2a0b0b';c.fillRect(0,cy-R*1.25,W,R*2.5);
- if(rh.notes.length){const firstBeat=Math.ceil((now-hx/sp)/rh.spb);for(let b=firstBeat;;b++){const x=hx+(b*rh.spb-now)*sp;if(x>W)break;c.strokeStyle=b%4===0?'rgba(255,220,180,.35)':'rgba(255,220,180,.12)';c.lineWidth=2;c.beginPath();c.moveTo(x,cy-R*1.25);c.lineTo(x,cy+R*1.25);c.stroke()}}
- c.strokeStyle='#ffd9a8';c.lineWidth=4;c.beginPath();c.arc(hx,cy,R*1.12,0,7);c.stroke();c.strokeStyle='rgba(255,217,168,.4)';c.lineWidth=2;c.beginPath();c.arc(hx,cy,R*.8,0,7);c.stroke();
- for(let i=rh.notes.length-1;i>=0;i--){const n=rh.notes[i];if(n.judged==='perfect'||n.judged==='good')continue;const x=hx+(n.time-now)*sp;if(x<-R*2||x>W+R*2)continue;
-  c.globalAlpha=n.judged==='miss'?.35:1;c.fillStyle=n.type==='don'?'#e8412c':'#2e8bd8';c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.arc(x,cy,R,0,7);c.fill();c.stroke();
-  c.fillStyle='#fff';c.font='bold '+Math.round(R*.95)+'px '+RH_FONT;c.textAlign='center';c.textBaseline='middle';c.fillText(n.type==='don'?'咚':'喀',x,cy+1);c.globalAlpha=1}
- rh.pops=rh.pops.filter(p=>now-p.t<.55);rh.pops.slice(-1).forEach(p=>{const k=(now-p.t)/.55;c.globalAlpha=1-k;c.fillStyle=p.color;c.font='bold '+Math.round(H*.26)+'px '+RH_FONT;c.textAlign='center';c.fillText(p.text,hx,cy-R*1.3-k*8);c.globalAlpha=1});
- if(!rh.running&&!rh.notes.some(n=>n.judged)){c.fillStyle='rgba(255,240,220,.9)';c.font='bold '+Math.round(H*.2)+'px '+RH_FONT;c.textAlign='center';c.fillText('按「開始」，音符跑到圓圈時敲鼓！',W*.58,cy)}}
+ rh.players.forEach((P,pi)=>{const cy=rowH*(pi+.5);
+  c.fillStyle='#2a0b0b';c.fillRect(0,cy-R*1.25,W,R*2.5);
+  if(duo){c.fillStyle=rhPlayerInfo[pi].color;c.fillRect(0,cy-R*1.25,6,R*2.5);c.font='bold '+Math.round(Math.min(R*.8,22))+'px '+RH_FONT;c.textAlign='left';c.textBaseline='middle';c.fillStyle='#fff';c.fillText(rhPlayerInfo[pi].short,12,cy)}
+  const firstBeat=Math.ceil((now-hx/sp)/rh.spb);for(let b=firstBeat;;b++){const x=hx+(b*rh.spb-now)*sp;if(x>W)break;if(x<(duo?60:0))continue;c.strokeStyle=b%4===0?'rgba(255,220,180,.35)':'rgba(255,220,180,.12)';c.lineWidth=2;c.beginPath();c.moveTo(x,cy-R*1.25);c.lineTo(x,cy+R*1.25);c.stroke()}
+  c.strokeStyle=duo?rhPlayerInfo[pi].color:'#ffd9a8';c.lineWidth=4;c.beginPath();c.arc(hx,cy,R*1.12,0,7);c.stroke();c.strokeStyle='rgba(255,217,168,.6)';c.lineWidth=2;c.beginPath();c.arc(hx,cy,R*.8,0,7);c.stroke();
+  for(let i=P.notes.length-1;i>=0;i--){const N=P.notes[i];if(N.judged==='perfect'||N.judged==='good')continue;const x=hx+(N.time-now)*sp;if(x<-R*2||x>W+R*2)continue;
+   c.globalAlpha=N.judged==='miss'?.35:1;c.fillStyle=N.type==='don'?'#e8412c':'#2e8bd8';c.strokeStyle='#fff';c.lineWidth=Math.max(2,R*.12);c.beginPath();c.arc(x,cy,R,0,7);c.fill();c.stroke();
+   c.fillStyle='#fff';c.font='bold '+Math.round(R*.95)+'px '+RH_FONT;c.textAlign='center';c.textBaseline='middle';c.fillText(N.type==='don'?'咚':'喀',x,cy+1);c.globalAlpha=1}
+  P.pops=P.pops.filter(p=>now-p.t<.55);P.pops.slice(-1).forEach(p=>{const k=(now-p.t)/.55;c.globalAlpha=1-k;c.fillStyle=p.color;c.font='bold '+Math.round(Math.min(rowH*.3,34))+'px '+RH_FONT;c.textAlign='left';c.textBaseline='middle';c.fillText(p.text,hx+R*1.4,cy-R*.9-k*6);c.globalAlpha=1})});
+ if(!rh.running&&!rh.players.some(P=>P.notes.some(N=>N.judged))){const fs=Math.round(Math.min(H*.2,30)),msg='按「開始」，音符跑到圓圈時敲鼓！';c.font='bold '+fs+'px '+RH_FONT;const tw=c.measureText(msg).width;c.fillStyle='rgba(42,11,11,.88)';c.beginPath();c.roundRect(W*.58-tw/2-16,H/2-fs*.9,tw+32,fs*1.8,12);c.fill();c.fillStyle='rgba(255,240,220,.95)';c.textAlign='center';c.textBaseline='middle';c.fillText(msg,W*.58,H/2)}}
 function rhInit(){
  const mk=(box,items,get,set)=>{const el=document.getElementById(box);Object.entries(items).forEach(([k,v])=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=v.name||v.label;b.dataset.k=k;b.onclick=()=>{if(rh.running)return;set(k);el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(get(x.dataset.k))));resetBeast()};el.append(b)});el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(get(x.dataset.k))))};
- mk('rh-songs',rhSongs,k=>rh.song===k,k=>rh.song=k);mk('rh-levels',rhLevels,k=>rh.level===k,k=>{rh.level=k;document.getElementById('rim-btn').hidden=!rhLevels[k].ka});
- document.getElementById('rim-btn').hidden=!rhLevels[rh.level].ka;
- [['drum-btn','don'],['rim-btn','ka']].forEach(([id,t])=>document.getElementById(id).addEventListener('pointerdown',e=>{e.preventDefault();rhHit(t)}));
- rhLane.addEventListener('pointerdown',e=>{e.preventDefault();rhHit('don')});
- document.addEventListener('keydown',e=>{if(page!=='beast'||e.repeat||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;
-  if(['Space','KeyF','KeyJ','Enter'].includes(e.code)){e.preventDefault();rhHit('don')}else if(['KeyD','KeyK'].includes(e.code)&&rhLevels[rh.level].ka){e.preventDefault();rhHit('ka')}});
+ mk('rh-modes',rhModes,k=>rh.mode===k,k=>rh.mode=k);mk('rh-songs',rhSongs,k=>rh.song===k,k=>rh.song=k);mk('rh-levels',rhLevels,k=>rh.level===k,k=>rh.level=k);
+ rhLane.addEventListener('pointerdown',e=>{e.preventDefault();const r=rhLane.getBoundingClientRect();rhHit('don',rh.mode==='duo'&&e.clientY-r.top>r.height/2?1:0)});
+ document.addEventListener('keydown',e=>{if(page!=='beast'||e.repeat||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;const ka=rhLevels[rh.level].ka;
+  if(rh.mode==='duo'){rhPlayerInfo.forEach((info,i)=>{if(info.keys.don.includes(e.code)){e.preventDefault();rhHit('don',i)}else if(ka&&info.keys.ka.includes(e.code)){e.preventDefault();rhHit('ka',i)}});return}
+  if(['Space','KeyF','KeyJ','Enter'].includes(e.code)){e.preventDefault();rhHit('don')}else if(['KeyD','KeyK'].includes(e.code)&&ka){e.preventDefault();rhHit('ka')}});
  window.addEventListener('resize',()=>{if(page==='beast'){rhSizeLane();if(!rh.running)rhDraw(-2.5)}});
- new MutationObserver(()=>{if(page==='beast'&&!rh.running)requestAnimationFrame(()=>resetBeast())}).observe(document.getElementById('beast'),{attributes:true,attributeFilter:['class']});
+ let wasActive=false;new MutationObserver(()=>{const act=document.getElementById('beast').classList.contains('active');if(act&&!wasActive&&!rh.running)requestAnimationFrame(()=>resetBeast());wasActive=act}).observe(document.getElementById('beast'),{attributes:true,attributeFilter:['class']});
  resetBeast()}
 const blessings=[['新年快樂',2],['恭喜發財',3],['身體健康',2],['平平安安',1],['心想事成',3],['大吉大利',2],['萬事如意',3],['天天開心',1]];
 function shuffled(arr){const result=[...arr];for(let i=result.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}return result}
