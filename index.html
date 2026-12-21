@@ -607,6 +607,31 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 #envelopes .envelope-grid.sentence .envelope-card.open .env-label{padding:0 clamp(30px,3vw,50px)}
 @media(orientation:portrait){#envelopes .envelope-grid.oneline .envelope-card.open .env-label{font-size:clamp(.9rem,4.6vw,2rem)}}
 </style>
+<style>
+/* 第5節：年獸去背融入背景，舞台改為單一底色 */
+#beast .beast-stage{background:radial-gradient(ellipse at 50% 45%,#fffdf6 0%,#fff6e4 55%,#fdebd0 100%)}
+#beast .beast-stage .beast-character{aspect-ratio:auto;height:auto;filter:none;background:none;display:flex;justify-content:center}
+#beast .beast-img{display:block;width:auto;max-width:100%;height:auto;max-height:27vh;object-fit:contain;filter:drop-shadow(0 6px 4px rgba(105,53,29,.22));pointer-events:none;user-select:none}
+#beast.duo .beast-img{max-height:18vh}
+</style>
+<style>
+/* 第5節：鼓面紅（咚）、鼓邊藍（喀），和音符顏色一致 */
+#beast .rh-drum{width:clamp(110px,20vh,190px)}
+#beast .rh-drum .rim{background:radial-gradient(circle,#8a4a22 0 54%,#6b3415 55% 60%,#c9874a 61% 100%);box-shadow:0 6px 0 #6a3a1a,inset 0 0 0 3px rgba(255,255,255,.35)}
+#beast .rh-drum.has-ka .rim{background:radial-gradient(circle,#1c4f86 0 60%,#2e8bd8 61% 100%);box-shadow:0 6px 0 #1a4a80,inset 0 0 0 4px #9fd0ff}
+#beast .rh-drum .face{inset:16%;background:radial-gradient(circle at 40% 35%,#ff7a62,#e8412c 60%,#b9271a);box-shadow:inset 0 0 0 4px #fff,0 0 0 3px #7a1a10;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);font-size:clamp(1.6rem,5vh,3rem)}
+#beast .rh-drum.has-ka .face{inset:24%}
+#beast .rh-drum .rim span{position:absolute;color:#fff;font:bold clamp(.8rem,2.2vh,1.25rem) "DFKai-SB","BiauKai","標楷體",serif;text-shadow:0 1px 0 rgba(0,0,0,.35);pointer-events:none;line-height:1}
+#beast .rh-drum .ka-t{top:5%;left:50%;transform:translateX(-50%)}
+#beast .rh-drum .ka-b{bottom:5%;left:50%;transform:translateX(-50%)}
+#beast .rh-drum .ka-l{left:6%;top:50%;transform:translateY(-50%)}
+#beast .rh-drum .ka-r{right:6%;top:50%;transform:translateY(-50%)}
+#beast .rh-drum .rim.hit{animation:rhRimB .2s ease-out}
+@keyframes rhRimB{50%{filter:brightness(1.35);box-shadow:0 2px 0 #1a4a80,inset 0 0 0 6px #fff,0 0 20px #6cc4ff}}
+#beast .rh-pname{background:var(--pc)}
+#beast .rh-pad .rh-drum{outline:4px solid var(--pc);outline-offset:4px;border-radius:50%}
+#beast:not(.duo) .rh-pad .rh-drum{outline:none}
+</style>
 </head>
 <body>
 <header><h1>裕文國小｜快樂過節去！</h1><div class="nav-btns"><button class="btn-home" onclick="show('home')"> 首頁</button><select id="voice-select" aria-label="選擇國語音色"><option value="teacher" selected>老師的聲音（預設）</option></select><button class="btn-tts" onclick="speak()"> 語音</button></div></header>
@@ -756,7 +781,7 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 <section id="beast" class="screen">
 <h2 class="activity-title"> 驅趕年獸小勇士</h2><p class="activity-instruction" id="beast-instruction">跟著旋律敲大鼓，趕走年獸！</p>
 <div class="rhythm-top"><span class="rh-label">人數</span><div class="opt-row" id="rh-modes"></div><span class="rh-label">歌曲</span><div class="opt-row" id="rh-songs"></div><span class="rh-label">難度</span><div class="opt-row" id="rh-levels"></div><button class="small-action rh-start" id="rh-start" onclick="rhStart()">開始</button></div>
-<div class="beast-stage"><span class="lantern" aria-hidden="true"></span><span class="lantern" aria-hidden="true"></span><div class="beast-character art art-beast" id="beast-character" aria-label="卡通年獸"><img class="tile-img" src="./images/beast.png" alt="可愛年獸"></div><div class="burst" id="beast-burst">咚！</div><div class="beast-win" id="beast-win"></div></div>
+<div class="beast-stage"><span class="lantern" aria-hidden="true"></span><span class="lantern" aria-hidden="true"></span><div class="beast-character" id="beast-character"><img class="beast-img" src="./images/beast-cut.png" alt="可愛年獸"></div><div class="burst" id="beast-burst">咚！</div><div class="beast-win" id="beast-win"></div></div>
 <canvas id="rh-lane" aria-label="節奏鼓譜：音符從右邊移到左邊的圓圈時敲鼓"></canvas>
 <div class="progress-row"><span>年獸體力</span><div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="beast-progress"><div class="progress-fill" id="beast-fill" style="width:100%"></div></div><span id="rh-score" aria-live="polite">分數 0｜連擊 0</span></div>
 <div class="rh-pads" id="rh-pads"></div>
@@ -875,7 +900,7 @@ function rhFinish(){rhStop();rhDraw(rh.end);const w=document.getElementById('bea
 function rhRenderPads(){const box=document.getElementById('rh-pads'),n=rhModes[rh.mode].n,ka=rhLevels[rh.level].ka;box.innerHTML='';
  document.getElementById('beast').classList.toggle('duo',n===2);
  for(let i=0;i<n;i++){const info=rhPlayerInfo[i],d=document.createElement('div');d.className='rh-pad';d.style.setProperty('--pc',info.color);
-  d.innerHTML=(n===2?'<span class="rh-pname">'+info.name+'</span>':'')+'<div class="rh-drum"><button type="button" class="rim" aria-label="'+(n===2?info.name:'')+(ka?'喀，敲鼓邊':'咚')+'"></button><button type="button" class="face" aria-label="'+(n===2?info.name:'')+'咚，敲鼓面">咚</button></div>'+(ka?'<span class="rh-tip">鼓面＝咚<br>鼓邊＝<b>喀</b></span>':'');
+  d.innerHTML=(n===2?'<span class="rh-pname">'+info.name+'</span>':'')+'<div class="rh-drum'+(ka?' has-ka':'')+'"><button type="button" class="rim" aria-label="'+(n===2?info.name:'')+(ka?'喀，敲鼓邊':'咚')+'">'+(ka?'<span class="ka-t">喀</span><span class="ka-b">喀</span><span class="ka-l">喀</span><span class="ka-r">喀</span>':'')+'</button><button type="button" class="face" aria-label="'+(n===2?info.name:'')+'咚，敲鼓面">咚</button></div>';
   d.querySelector('.face').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();rhHit('don',i)});
   d.querySelector('.rim').addEventListener('pointerdown',e=>{e.preventDefault();rhHit(rhLevels[rh.level].ka?'ka':'don',i)});
   box.append(d);if(i===0&&n===2){const r=document.createElement('button');r.className='small-action';r.textContent='再挑戰';r.onclick=resetBeast;box.append(r)}}
