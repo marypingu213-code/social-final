@@ -504,6 +504,39 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 .sky-media{flex:0 0 auto;display:flex;gap:6px;flex-wrap:wrap;border-top:2px dashed #dbe3ee;padding-top:6px}
 .sky-media .sky-control{padding:6px 10px;font:700 clamp(.75rem,1.1vw,1rem) "Microsoft JhengHei",sans-serif;border:0;border-radius:10px;cursor:pointer;color:#18213d;background:#fff2c5}
 @media(orientation:portrait){#sky.active{flex-direction:column}.sky-panel{flex:0 0 auto;max-height:44vh}.pat-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.classic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style><style>
+/* ============ 第4節：願望建議＋第5節：節奏鼓 ============ */
+#wish .choice-grid[hidden],.suggest-panel[hidden]{display:none}
+.suggest-panel{width:min(96%,1080px);flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(6px,1.2vh,14px)}
+.suggest-head{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid #adc8de;border-radius:18px;padding:6px 12px}
+.suggest-head .art{width:clamp(48px,9vh,90px)}
+.suggest-title{flex:1;display:flex;flex-direction:column}
+.suggest-title strong{font-size:clamp(1.2rem,2.6vw,2.1rem);color:#17865f}
+.suggest-title span{font-weight:bold;font-size:clamp(.9rem,1.7vw,1.35rem)}
+.suggest-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,18px)}
+.suggest-card{font:inherit;font-weight:bold;font-size:clamp(1.05rem,2.3vw,2rem);line-height:1.35;color:var(--text);background:#fff;border:4px solid #adc8de;border-radius:24px;box-shadow:0 5px 0 #bdd4e4;cursor:pointer;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;touch-action:manipulation}
+.suggest-card .num{display:grid;place-items:center;width:1.8em;height:1.8em;border-radius:50%;background:#e2f1e8;color:#17865f;font-size:.8em}
+.suggest-card.selected{border-color:#17865f;background:#eafbef;box-shadow:0 5px 0 #17865f}
+#wish .wish-output{flex-wrap:wrap}
+#wish .wish-output strong{flex:1 1 320px}
+.wish-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.wish-done{background:#17865f}
+.wish-output.cheer{animation:wishCheer .6s ease 2;border-color:#17865f;background:#eafbef}
+@keyframes wishCheer{50%{transform:scale(1.03)}}
+@media(orientation:portrait){.suggest-grid{grid-template-columns:1fr}}
+.rhythm-top{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;width:min(96%,1060px)}
+.rh-label{font-weight:bold;font-size:clamp(.9rem,1.6vw,1.3rem)}
+#beast .opt{border-color:#e7b98e;background:#fff8ec;color:#761b25}
+#beast .opt[aria-pressed="true"]{border-color:#b91c2e;background:#ffe1d6}
+.rh-start{background:#b91c2e;font-size:clamp(1rem,1.8vw,1.4rem)}
+#beast .beast-stage{max-height:32vh;min-height:110px}
+#beast .beast-stage .beast-character{width:clamp(110px,18vw,230px)}
+#rh-lane{width:min(96%,1060px);height:clamp(72px,13vh,130px);display:block;border-radius:18px;flex:0 0 auto;touch-action:manipulation}
+#rim-btn{font-size:clamp(1.5rem,3.3vw,2.5rem);background:#1e6bb8;padding:12px 34px;min-height:70px}
+.rh-keys{margin:0;font-size:clamp(.75rem,1.2vw,1rem);color:#8a4a3a}
+#beast .progress-row #rh-score{white-space:nowrap}
+#beast .beast-win{font-size:clamp(1.3rem,3.6vw,2.8rem)}
+#beast .beast-win small{display:block;font-size:.55em;color:#7a3b2a;margin-top:6px}
 </style></head>
 <body>
 <header><h1>裕文國小｜快樂過節去！</h1><div class="nav-btns"><button class="btn-home" onclick="show('home')"> 首頁</button><select id="voice-select" aria-label="選擇國語音色"><option value="teacher" selected>老師的聲音（預設）</option></select><button class="btn-tts" onclick="speak()"> 語音</button></div></header>
@@ -513,8 +546,8 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 <div class="lesson-card xmas-theme" onclick="show('campus')"><div class="icon art art-school"><img class="tile-img" src="./images/school.png" alt=""></div><span class="tag">第 2 節</span><h2>3D 立體校園妝點</h2><p>點平面圖，布置立體大樓</p></div>
 <div class="lesson-card ny-theme" onclick="show('sky')"><div class="icon art art-fireworks"><img class="tile-img" src="./images/fireworks.png" alt=""></div><span class="tag">第 3 節</span><h2>夜空煙火</h2><p>101 煙火＋無人機排字秀</p></div>
 
-<div class="lesson-card ny-theme" onclick="show('wish')"><div class="icon art art-star"><img class="tile-img" src="./images/star.png" alt=""></div><span class="tag">第 4 節・元旦</span><h2>我的新年小願望</h2><p>選圖卡，大聲念願望</p></div>
-<div class="lesson-card lunar-theme" onclick="show('beast')"><div class="icon art art-beast"><img class="tile-img" src="./images/beast.png" alt=""></div><span class="tag">第 5 節・農曆新年</span><h2>驅趕年獸小勇士</h2><p>敲鼓趕走年獸！</p></div>
+<div class="lesson-card ny-theme" onclick="show('wish')"><div class="icon art art-star"><img class="tile-img" src="./images/star.png" alt=""></div><span class="tag">第 4 節・元旦</span><h2>我的新年小願望</h2><p>選願望，說出我的計畫</p></div>
+<div class="lesson-card lunar-theme" onclick="show('beast')"><div class="icon art art-beast"><img class="tile-img" src="./images/beast.png" alt=""></div><span class="tag">第 5 節・農曆新年</span><h2>驅趕年獸小勇士</h2><p>跟著旋律敲鼓趕年獸！</p></div>
 <div class="lesson-card lunar-theme" onclick="show('envelopes')"><div class="icon art art-envelope"><img class="tile-img" src="./images/envelope.png" alt=""></div><span class="tag">第 6 節・農曆新年</span><h2>吉祥話紅包戳戳樂</h2><p>開紅包，收集過年金幣</p></div></div><p class="note"></p></section>
 <section id="memory" class="screen"><div class="memory-toolbar"><div class="prompt-bar">找出一樣的耶誕圖案！</div><div class="memory-options" role="group" aria-label="遊戲難度"><button class="level-btn" data-level="easy" onclick="setMemoryLevel('easy')">簡單</button><button class="level-btn" data-level="medium" onclick="setMemoryLevel('medium')">中等</button><button class="level-btn" data-level="expert" onclick="setMemoryLevel('expert')">超難</button></div><div class="memory-counter" id="memory-counter" aria-live="polite">0 / 4 對</div></div><div class="memory-grid" id="cards"></div><div class="memory-footer"><div id="memory-feedback" role="status">翻開兩張一樣的圖卡</div><button class="big-btn" onclick="resetCards()">再玩一次</button><button class="big-btn tree-go" onclick="show('xmastree')">布置耶誕樹</button><button class="fullscreen-btn" id="memory-fullscreen" onclick="toggleMemoryFullscreen()">全螢幕</button></div></section>
 <section id="xmastree" class="screen">
@@ -643,15 +676,22 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 </section>
 
 <section id="wish" class="screen">
-<h2 class="activity-title"> 我的新年小願望</h2><p class="activity-instruction">選出一張願望圖卡，跟著語音大聲念一次！</p>
+<h2 class="activity-title"> 我的新年小願望</h2><p class="activity-instruction" id="wish-instruction">選出一張願望圖卡，跟著語音大聲念一次！</p>
 <div class="choice-grid" id="wish-grid"></div>
-<div class="wish-output"><strong id="wish-text" aria-live="polite">我想要……</strong><button class="small-action" id="wish-read" disabled onclick="readWish()"> 再念一次</button><button class="small-action" onclick="resetWish()">重選</button></div>
+<div class="suggest-panel" id="wish-suggest" hidden>
+<div class="suggest-head"><span id="wish-pic"></span><div class="suggest-title"><strong id="wish-cat">身體健康</strong><span>選一個你想做到的事：</span></div><button class="small-action" onclick="backToCategories()">回到六大類</button></div>
+<div class="suggest-grid" id="suggest-grid"></div>
+</div>
+<div class="wish-output" id="wish-output"><strong id="wish-text" aria-live="polite">我想要……</strong><div class="wish-actions"><button class="small-action" id="wish-read" disabled onclick="readWish()">聽一次</button><button class="small-action" id="wish-rec" hidden disabled onclick="toggleWishRecord()">錄下我的聲音</button><button class="small-action" id="wish-play" hidden disabled onclick="playWishRecord()">聽我的聲音</button><button class="small-action wish-done" id="wish-done" disabled onclick="wishSpoken()">我說好了！</button><button class="small-action" onclick="resetWish()">重選</button></div></div>
 </section>
 <section id="beast" class="screen">
-<h2 class="activity-title"> 驅趕年獸小勇士</h2><p class="activity-instruction" id="beast-instruction">按大鼓 10 下，用鼓聲趕走年獸！</p>
-<div class="beast-stage"><span class="lantern" aria-hidden="true"></span><span class="lantern" aria-hidden="true"></span><div class="beast-character art art-beast" id="beast-character" aria-label="卡通年獸"><img class="tile-img" src="./images/beast.png" alt="可愛年獸"></div><div class="burst" id="beast-burst">咚！</div><div class="beast-win" id="beast-win"> 年獸跑走了！<br>小勇士，新年快樂！</div></div>
-<div class="progress-row"><span id="beast-count" aria-live="polite">0 / 10</span><div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="beast-progress"><div class="progress-fill" id="beast-fill"></div></div></div>
-<div class="action-row"><button id="drum-btn" class="big-btn" onclick="drumHit()"><span class="art art-drum" aria-hidden="true"><img class="tile-img" src="./images/drum.png" alt=""></span>敲大鼓</button><button class="small-action" onclick="resetBeast()">再挑戰</button></div>
+<h2 class="activity-title"> 驅趕年獸小勇士</h2><p class="activity-instruction" id="beast-instruction">跟著旋律敲大鼓，趕走年獸！</p>
+<div class="rhythm-top"><span class="rh-label">歌曲</span><div class="opt-row" id="rh-songs"></div><span class="rh-label">難度</span><div class="opt-row" id="rh-levels"></div><button class="small-action rh-start" id="rh-start" onclick="rhStart()">開始</button></div>
+<div class="beast-stage"><span class="lantern" aria-hidden="true"></span><span class="lantern" aria-hidden="true"></span><div class="beast-character art art-beast" id="beast-character" aria-label="卡通年獸"><img class="tile-img" src="./images/beast.png" alt="可愛年獸"></div><div class="burst" id="beast-burst">咚！</div><div class="beast-win" id="beast-win"></div></div>
+<canvas id="rh-lane" aria-label="節奏鼓譜：音符從右邊移到左邊的圓圈時敲鼓"></canvas>
+<div class="progress-row"><span>年獸體力</span><div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="beast-progress"><div class="progress-fill" id="beast-fill" style="width:100%"></div></div><span id="rh-score" aria-live="polite">分數 0｜連擊 0</span></div>
+<div class="action-row"><button id="drum-btn" class="big-btn" aria-label="咚，敲鼓面"><span class="art art-drum" aria-hidden="true"><img class="tile-img" src="./images/drum.png" alt=""></span>咚（鼓面）</button><button id="rim-btn" class="big-btn" aria-label="喀，敲鼓邊">喀（鼓邊）</button><button class="small-action" onclick="resetBeast()">再挑戰</button></div>
+<p class="rh-keys">鍵盤：F、J、空白鍵＝咚；D、K＝喀</p>
 </section>
 <section id="envelopes" class="screen">
 <div class="envelope-top"><h2 class="activity-title"> 吉祥話紅包戳戳樂</h2><div class="coin-score" id="coin-score" aria-live="polite"><span class="gold-coin">金</span> 過年金幣：0</div></div><p class="activity-instruction">戳一個紅包，聽吉祥話，收集金幣！</p>
@@ -667,22 +707,124 @@ function speak(){say(document.querySelector('#'+page+' .activity-instruction, #'
 const wishes=[['health','身體健康','我希望新的一年，身體健康！'],['happy','每天開心','我希望新的一年，每天都開心！'],['study','學會新東西','我希望新的一年，學會新東西！'],['friend','交到好朋友','我希望新的一年，交到好朋友！'],['brave','勇敢試一試','我希望新的一年，勇敢試一試！'],['family','家人平安','我希望新的一年，家人平安！']];
 let selectedWish=null,beastHits=0,coins=0,selectedBlessing='',lastDrum=0,audioContext;
 function say(message){if(!('speechSynthesis' in window))return;const syn=window.speechSynthesis;syn.cancel();const u=new SpeechSynthesisUtterance(message);u.lang='zh-TW';u.rate=.83;let voice=syn.getVoices().find(v=>v.lang.toLowerCase()==='zh-tw');if(voice)u.voice=voice;syn.speak(u)}
-function initWishes(){const box=document.getElementById('wish-grid');if(box.children.length)return;wishes.forEach(([pic,label,phrase],i)=>{let b=document.createElement('button');b.className='wish-card';b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML=art(pic)+'<span class="caption">'+label+'</span>';b.onclick=()=>{selectedWish=phrase;[...box.children].forEach((c,j)=>{c.classList.toggle('selected',i===j);c.setAttribute('aria-pressed',String(i===j))});document.getElementById('wish-text').textContent=phrase;document.getElementById('wish-read').disabled=false;readWish()};box.appendChild(b)})}
-function readWish(){if(selectedWish)say(selectedWish)}
-function resetWish(){selectedWish=null;document.querySelectorAll('.wish-card').forEach(c=>{c.classList.remove('selected');c.setAttribute('aria-pressed','false')});document.getElementById('wish-text').textContent='我想要……';document.getElementById('wish-read').disabled=true}
 function playDrum(){try{audioContext ||= new (window.AudioContext||window.webkitAudioContext)();audioContext.resume();const t=audioContext.currentTime,o=audioContext.createOscillator(),g=audioContext.createGain();o.type='sine';o.frequency.setValueAtTime(175,t);o.frequency.exponentialRampToValueAtTime(62,t+.20);g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g).connect(audioContext.destination);o.start(t);o.stop(t+.33)}catch(e){}}
 function playChime(){try{audioContext ||= new (window.AudioContext||window.webkitAudioContext)();audioContext.resume();[660,880,1100].forEach((f,i)=>{const t=audioContext.currentTime+i*.08,o=audioContext.createOscillator(),g=audioContext.createGain();o.frequency.value=f;g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(audioContext.destination);o.start(t);o.stop(t+.21)})}catch(e){}}
-function renderBeast(){document.getElementById('beast-count').textContent=beastHits+' / 10';document.getElementById('beast-fill').style.width=beastHits*10+'%';document.getElementById('beast-progress').setAttribute('aria-valuenow',beastHits);document.getElementById('beast-character').classList.toggle('gone',beastHits===10);document.getElementById('beast-win').classList.toggle('visible',beastHits===10);document.getElementById('drum-btn').disabled=beastHits===10;document.getElementById('beast-instruction').textContent=beastHits===10?'挑戰成功！':'按大鼓 10 下，用鼓聲趕走年獸！'}
-function drumHit(){if(beastHits>=10||Date.now()-lastDrum<160)return;lastDrum=Date.now();beastHits++;playDrum();let a=document.getElementById('beast-character'),b=document.getElementById('beast-burst');a.classList.remove('jump');b.classList.remove('flash');void b.offsetWidth;a.classList.add('jump');b.classList.add('flash');renderBeast();if(beastHits===10){setTimeout(()=>{if(beastHits===10){playChime();say('年獸跑走了！小勇士，新年快樂！')}},300)}}
-function resetBeast(){beastHits=0;lastDrum=0;renderBeast()}
-document.addEventListener('keydown',e=>{if(page==='beast'&&(e.code==='Space'||e.code==='Enter')&&!e.repeat&&(!['BUTTON','INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)||document.activeElement?.id==='drum-btn')){e.preventDefault();drumHit()}})
+/* ---------- 第4節：六大類願望 → 3 個建議 → 自己說出來 ---------- */
+const wishIdeas={
+ health:['我要每天早睡早起','我要多吃蔬菜和水果','我要每天運動三十分鐘'],
+ happy:['我要每天笑一笑','我要常常說謝謝、讚美別人','不開心的時候，我會說出來'],
+ study:['我要學會游泳','我要每天看一本好書','我要學會騎腳踏車'],
+ friend:['我要主動跟同學打招呼','我要和朋友一起分享','我要當一個會幫忙的好朋友'],
+ brave:['我要勇敢上台發表','我要勇敢嘗試新的食物','做錯事，我會勇敢說對不起'],
+ family:['我要幫忙做家事','我要每天跟家人說我愛你','我要遵守交通安全']
+};
+let wishCat=null,wishRec=null,wishChunks=[],wishAudioUrl=null;
+function wishSetInstruction(t){document.getElementById('wish-instruction').textContent=t}
+function initWishes(){const box=document.getElementById('wish-grid');if(box.children.length)return;
+ wishes.forEach(([pic,label,phrase])=>{const b=document.createElement('button');b.className='wish-card';b.type='button';b.innerHTML=art(pic)+'<span class="caption">'+label+'</span>';b.onclick=()=>openWishCategory(pic,label,phrase);box.appendChild(b)});
+ const canRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);document.getElementById('wish-rec').hidden=!canRec;document.getElementById('wish-play').hidden=!canRec}
+function openWishCategory(pic,label,phrase){wishCat={pic,label,phrase};selectedWish=null;
+ document.getElementById('wish-grid').hidden=true;document.getElementById('wish-suggest').hidden=false;
+ document.getElementById('wish-pic').innerHTML=art(pic);document.getElementById('wish-cat').textContent=label;
+ const g=document.getElementById('suggest-grid');g.innerHTML='';
+ wishIdeas[pic].forEach((idea,i)=>{const b=document.createElement('button');b.type='button';b.className='suggest-card';b.setAttribute('aria-pressed','false');b.innerHTML='<span class="num">'+(i+1)+'</span><span>'+idea+'</span>';b.onclick=()=>pickWishIdea(idea,b);g.append(b)});
+ document.getElementById('wish-text').textContent=phrase;wishSetInstruction('選一個你想做到的事，再自己大聲說出來！');wishButtons(false);say(phrase)}
+function pickWishIdea(idea,btn){document.querySelectorAll('.suggest-card').forEach(c=>{c.classList.toggle('selected',c===btn);c.setAttribute('aria-pressed',String(c===btn))});
+ selectedWish=wishCat.phrase+idea+'。';document.getElementById('wish-text').textContent=selectedWish;document.getElementById('wish-output').classList.remove('cheer');
+ wishSetInstruction('換你囉！看著句子，大聲說出你的願望！');wishButtons(true);playChime()}
+function wishButtons(on){['wish-read','wish-done','wish-rec'].forEach(id=>document.getElementById(id).disabled=!on);document.getElementById('wish-play').disabled=!(on&&wishAudioUrl)}
+function readWish(){if(selectedWish)say(selectedWish)}
+function wishSpoken(){if(!selectedWish)return;const o=document.getElementById('wish-output');o.classList.remove('cheer');void o.offsetWidth;o.classList.add('cheer');playChime();wishSetInstruction('說得真棒！你的新年願望一定會實現！')}
+function backToCategories(){wishStopRecord();document.getElementById('wish-grid').hidden=false;document.getElementById('wish-suggest').hidden=true;resetWishText()}
+function resetWishText(){selectedWish=null;wishCat=null;document.getElementById('wish-text').textContent='我想要……';document.getElementById('wish-output').classList.remove('cheer');wishSetInstruction('選出一張願望圖卡，跟著語音大聲念一次！');wishButtons(false)}
+function resetWish(){backToCategories()}
+async function toggleWishRecord(){const btn=document.getElementById('wish-rec');
+ if(wishRec&&wishRec.state==='recording'){wishRec.stop();return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});wishRec=new MediaRecorder(st);wishChunks=[];
+  wishRec.ondataavailable=e=>{if(e.data.size)wishChunks.push(e.data)};
+  wishRec.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(wishAudioUrl)URL.revokeObjectURL(wishAudioUrl);wishAudioUrl=URL.createObjectURL(new Blob(wishChunks,{type:wishRec.mimeType||'audio/webm'}));btn.textContent='重新錄音';document.getElementById('wish-play').disabled=false;wishSetInstruction('錄好了！按「聽我的聲音」聽聽看。')};
+  wishRec.start();btn.textContent='停止錄音';wishSetInstruction('錄音中……請大聲說出你的願望！')}
+ catch(err){wishSetInstruction('這台裝置不能錄音，直接大聲說出來就可以囉！')}}
+function wishStopRecord(){if(wishRec&&wishRec.state==='recording')wishRec.stop()}
+function playWishRecord(){if(wishAudioUrl){stopTeacherAudio();new Audio(wishAudioUrl).play().catch(()=>{})}}
+
+/* ---------- 第5節：跟著旋律敲大鼓（節奏遊戲） ---------- */
+const RH_FONT='"DFKai-SB","BiauKai","標楷體","Microsoft JhengHei",sans-serif';
+const RH_PITCH={'5_':196,'6_':220,'7_':246.94,'1':261.63,'2':293.66,'3':329.63,'4':349.23,'5':392,'6':440,'7':493.88,"1'":523.25,"2'":587.33};
+const rhSongs={
+ xny:{name:'新年好',bpm:[92,108],repeat:2,melody:[['1',.5],['1',.5],['1',1],['5_',1],['3',.5],['3',.5],['3',1],['1',1],['1',.5],['3',.5],['5',1],['5',1],['4',.5],['3',.5],['2',2],['2',.5],['3',.5],['4',1],['4',1],['3',.5],['2',.5],['3',1],['1',1],['1',.5],['3',.5],['2',1],['5_',1],['7_',.5],['2',.5],['1',2]]},
+ jasmine:{name:'茉莉花',bpm:[76,90],repeat:1,melody:[['3',1],['3',.5],['5',.5],['6',.5],["1'",.5],["1'",.5],['6',.5],['5',1],['5',.5],['6',.5],['5',2],['3',1],['3',.5],['5',.5],['6',.5],["1'",.5],["1'",.5],['6',.5],['5',1],['5',.5],['6',.5],['5',2],['5',1],['5',1],['5',1],['3',.5],['5',.5],['6',1],['6',1],['5',2],['3',1],['2',.5],['3',.5],['5',1],['3',.5],['2',.5],['1',1],['1',.5],['2',.5],['1',2]]},
+ gong:{name:'鑼鼓喧天',bpm:[100,118],repeat:1,drums:true}
+};
+const rhLevels={easy:{label:'簡單',ka:false,speed:.26,bpmI:0},hard:{label:'挑戰',ka:true,speed:.32,bpmI:1}};
+let rh={song:'xny',level:'easy',running:false,notes:[],t0:0,nodes:[],hp:1,score:0,combo:0,maxCombo:0,counts:{perfect:0,good:0,miss:0},pops:[],raf:0,end:0,spb:.6};
+const rhLane=document.getElementById('rh-lane'),rhCtx=rhLane.getContext('2d');
+function rhAudio(){audioContext ||= new (window.AudioContext||window.webkitAudioContext)();audioContext.resume();return audioContext}
+function rhBuildChart(){const s=rhSongs[rh.song],L=rhLevels[rh.level],notes=[];
+ if(s.drums){const A=[[0,'don'],[1,'don'],[2,'don'],[2.5,'ka'],[3,'don']],B=[[0,'don'],[.5,'don'],[1,'ka'],[2,'don'],[3,'ka']],E=[[0,'don'],[1,'don'],[2,'don'],[3,'don']],mel=['5','3','5','6',"1'",'6','5','3','2','3','5','6'];let m=0;
+  [A,B,A,B,A,A,B,E].forEach((bar,bi)=>bar.forEach(([b,type])=>notes.push({beat:bi*4+b,type,pitch:mel[m++%mel.length],dur:.5,gong:b===0&&bi%2===0})))}
+ else{for(let r=0;r<s.repeat;r++){let beat=r*s.melody.reduce((a,n)=>a+n[1],0);s.melody.forEach(([p,d])=>{notes.push({beat,pitch:p,dur:d,type:beat%1?'ka':'don'});beat+=d})}}
+ notes.forEach(n=>{if(!L.ka)n.type='don';n.judged=null});return notes}
+function rhTone(ac,t,freq,dur,vol,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'triangle';o.frequency.value=freq;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+Math.max(.15,dur*.95));o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.05);rh.nodes.push(o)}
+function rhGong(ac,t){const len=ac.sampleRate*.8,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=buf;f.type='bandpass';f.frequency.value=900;f.Q.value=2;g.gain.value=.35;s.connect(f).connect(g).connect(ac.destination);s.start(t);rh.nodes.push(s)}
+function playRim(){try{const ac=rhAudio(),t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.setValueAtTime(1800,t);o.frequency.exponentialRampToValueAtTime(900,t+.05);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.08);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.09)}catch(e){}}
+function rhStop(){rh.running=false;rh.nodes.forEach(n=>{try{n.stop()}catch(e){}});rh.nodes=[];cancelAnimationFrame(rh.raf);document.getElementById('rh-start').disabled=false}
+function rhStart(){rhStop();stopTeacherAudio();if('speechSynthesis' in window)speechSynthesis.cancel();
+ const ac=rhAudio(),s=rhSongs[rh.song],L=rhLevels[rh.level];rh.spb=60/s.bpm[L.bpmI];rh.notes=rhBuildChart();
+ const lead=4*rh.spb+.4;rh.t0=ac.currentTime+lead;
+ for(let i=0;i<4;i++)rhTone(ac,rh.t0-(4-i)*rh.spb,i===3?1320:880,.08,.12,'square');
+ rh.notes.forEach(n=>{n.time=n.beat*rh.spb;rhTone(ac,rh.t0+n.time,RH_PITCH[n.pitch]||392,n.dur*rh.spb,.16);if(n.gong)rhGong(ac,rh.t0+n.time)});
+ rh.end=rh.notes[rh.notes.length-1].time+1.2;rh.hp=1;rh.score=0;rh.combo=0;rh.maxCombo=0;rh.counts={perfect:0,good:0,miss:0};rh.pops=[];rh.running=true;
+ document.getElementById('beast-character').classList.remove('gone');document.getElementById('beast-win').classList.remove('visible');document.getElementById('beast-instruction').textContent='聽拍子：3、2、1，開始敲！';document.getElementById('rh-start').disabled=true;
+ rhRenderStatus();rh.raf=requestAnimationFrame(rhLoop)}
+function rhNow(){return audioContext?audioContext.currentTime-rh.t0:0}
+function rhLoop(){if(page!=='beast'){rhStop();return}const now=rhNow();
+ rh.notes.forEach(n=>{if(!n.judged&&now-n.time>.17){n.judged='miss';rh.counts.miss++;rh.combo=0;rh.pops.push({text:'沒打到',color:'#8a8f98',t:now})}});
+ if(now>-.1&&now<.3)document.getElementById('beast-instruction').textContent='跟著旋律敲大鼓，趕走年獸！';
+ rhDraw(now);rhRenderStatus();if(now>rh.end){rhFinish();return}rh.raf=requestAnimationFrame(rhLoop)}
+function rhHit(type){if(type==='don')playDrum();else playRim();
+ const a=document.getElementById('beast-character'),b=document.getElementById('beast-burst');b.textContent=type==='don'?'咚！':'喀！';b.style.color=type==='don'?'#c33':'#1e6bb8';a.classList.remove('jump');b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');
+ if(!rh.running)return;const now=rhNow();let best=null;rh.notes.forEach(n=>{if(!n.judged&&n.type===type){const d=Math.abs(now-n.time);if(d<=.17&&(!best||d<Math.abs(now-best.time)))best=n}});
+ if(!best)return;const d=Math.abs(now-best.time);if(d<=.075){best.judged='perfect';rh.counts.perfect++;rh.score+=100;rh.pops.push({text:'好！',color:'#ffcf3f',t:now})}else{best.judged='good';rh.counts.good++;rh.score+=50;rh.pops.push({text:'可',color:'#fff',t:now})}
+ rh.combo++;rh.maxCombo=Math.max(rh.maxCombo,rh.combo);if(rh.combo%10===0)rh.score+=rh.combo*10;a.classList.add('jump');
+ const total=rh.notes.length,w=rh.counts.perfect+rh.counts.good*.6;rh.hp=Math.max(0,1-w/(total*.6))}
+function rhRenderStatus(){document.getElementById('beast-fill').style.width=(rh.hp*100).toFixed(1)+'%';document.getElementById('beast-progress').setAttribute('aria-valuenow',Math.round(rh.hp*100));document.getElementById('rh-score').textContent='分數 '+rh.score+'｜連擊 '+rh.combo}
+function rhFinish(){rhStop();rhDraw(rh.end);const total=rh.notes.length,acc=(rh.counts.perfect+rh.counts.good*.6)/total,win=acc>=.6,c=rh.counts;
+ const stats='<small>好 '+c.perfect+'　可 '+c.good+'　沒打到 '+c.miss+'　最高連擊 '+rh.maxCombo+'　分數 '+rh.score+'</small>';
+ const w=document.getElementById('beast-win');w.innerHTML=(win?'年獸跑走了！<br>小勇士，新年快樂！':'年獸還沒跑走……<br>再挑戰一次！')+stats;w.classList.add('visible');
+ document.getElementById('beast-character').classList.toggle('gone',win);document.getElementById('beast-instruction').textContent=win?'挑戰成功！':'再試一次，跟著旋律敲準一點！';
+ if(win){rh.hp=0;rhRenderStatus();setTimeout(()=>{if(page==='beast'){playChime();say('年獸跑走了！小勇士，新年快樂！')}},300)}}
+function resetBeast(){rhStop();rh.notes=rhBuildChart();rh.notes.forEach(n=>n.time=n.beat*(60/rhSongs[rh.song].bpm[rhLevels[rh.level].bpmI]));rh.hp=1;rh.score=0;rh.combo=0;rh.pops=[];
+ document.getElementById('beast-character').classList.remove('gone');document.getElementById('beast-win').classList.remove('visible');document.getElementById('beast-instruction').textContent='跟著旋律敲大鼓，趕走年獸！';rhRenderStatus();rhSizeLane();rhDraw(-2.5)}
+function rhSizeLane(){const r=rhLane.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(devicePixelRatio||1,2);rhLane.width=Math.round(r.width*dpr);rhLane.height=Math.round(r.height*dpr);rhCtx.setTransform(dpr,0,0,dpr,0,0)}
+function rhDraw(now){const W=rhLane.width/(Math.min(devicePixelRatio||1,2)),H=rhLane.height/(Math.min(devicePixelRatio||1,2));if(!W)return;const c=rhCtx,hx=Math.max(56,W*.1),cy=H/2,R=Math.min(H*.3,34),sp=W*rhLevels[rh.level].speed;
+ let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#5a1d1d');g.addColorStop(1,'#3a1010');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle='#2a0b0b';c.fillRect(0,cy-R*1.25,W,R*2.5);
+ if(rh.notes.length){const firstBeat=Math.ceil((now-hx/sp)/rh.spb);for(let b=firstBeat;;b++){const x=hx+(b*rh.spb-now)*sp;if(x>W)break;c.strokeStyle=b%4===0?'rgba(255,220,180,.35)':'rgba(255,220,180,.12)';c.lineWidth=2;c.beginPath();c.moveTo(x,cy-R*1.25);c.lineTo(x,cy+R*1.25);c.stroke()}}
+ c.strokeStyle='#ffd9a8';c.lineWidth=4;c.beginPath();c.arc(hx,cy,R*1.12,0,7);c.stroke();c.strokeStyle='rgba(255,217,168,.4)';c.lineWidth=2;c.beginPath();c.arc(hx,cy,R*.8,0,7);c.stroke();
+ for(let i=rh.notes.length-1;i>=0;i--){const n=rh.notes[i];if(n.judged==='perfect'||n.judged==='good')continue;const x=hx+(n.time-now)*sp;if(x<-R*2||x>W+R*2)continue;
+  c.globalAlpha=n.judged==='miss'?.35:1;c.fillStyle=n.type==='don'?'#e8412c':'#2e8bd8';c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.arc(x,cy,R,0,7);c.fill();c.stroke();
+  c.fillStyle='#fff';c.font='bold '+Math.round(R*.95)+'px '+RH_FONT;c.textAlign='center';c.textBaseline='middle';c.fillText(n.type==='don'?'咚':'喀',x,cy+1);c.globalAlpha=1}
+ rh.pops=rh.pops.filter(p=>now-p.t<.55);rh.pops.slice(-1).forEach(p=>{const k=(now-p.t)/.55;c.globalAlpha=1-k;c.fillStyle=p.color;c.font='bold '+Math.round(H*.26)+'px '+RH_FONT;c.textAlign='center';c.fillText(p.text,hx,cy-R*1.3-k*8);c.globalAlpha=1});
+ if(!rh.running&&!rh.notes.some(n=>n.judged)){c.fillStyle='rgba(255,240,220,.9)';c.font='bold '+Math.round(H*.2)+'px '+RH_FONT;c.textAlign='center';c.fillText('按「開始」，音符跑到圓圈時敲鼓！',W*.58,cy)}}
+function rhInit(){
+ const mk=(box,items,get,set)=>{const el=document.getElementById(box);Object.entries(items).forEach(([k,v])=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=v.name||v.label;b.dataset.k=k;b.onclick=()=>{if(rh.running)return;set(k);el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(get(x.dataset.k))));resetBeast()};el.append(b)});el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(get(x.dataset.k))))};
+ mk('rh-songs',rhSongs,k=>rh.song===k,k=>rh.song=k);mk('rh-levels',rhLevels,k=>rh.level===k,k=>{rh.level=k;document.getElementById('rim-btn').hidden=!rhLevels[k].ka});
+ document.getElementById('rim-btn').hidden=!rhLevels[rh.level].ka;
+ [['drum-btn','don'],['rim-btn','ka']].forEach(([id,t])=>document.getElementById(id).addEventListener('pointerdown',e=>{e.preventDefault();rhHit(t)}));
+ rhLane.addEventListener('pointerdown',e=>{e.preventDefault();rhHit('don')});
+ document.addEventListener('keydown',e=>{if(page!=='beast'||e.repeat||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;
+  if(['Space','KeyF','KeyJ','Enter'].includes(e.code)){e.preventDefault();rhHit('don')}else if(['KeyD','KeyK'].includes(e.code)&&rhLevels[rh.level].ka){e.preventDefault();rhHit('ka')}});
+ window.addEventListener('resize',()=>{if(page==='beast'){rhSizeLane();if(!rh.running)rhDraw(-2.5)}});
+ new MutationObserver(()=>{if(page==='beast'&&!rh.running)requestAnimationFrame(()=>resetBeast())}).observe(document.getElementById('beast'),{attributes:true,attributeFilter:['class']});
+ resetBeast()}
 const blessings=[['新年快樂',2],['恭喜發財',3],['身體健康',2],['平平安安',1],['心想事成',3],['大吉大利',2],['萬事如意',3],['天天開心',1]];
 function shuffled(arr){const result=[...arr];for(let i=result.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}return result}
 function renderCoin(){document.getElementById('coin-score').innerHTML='<span class="gold-coin">金</span> 過年金幣：'+coins}
 function nextRound(){selectedBlessing='';document.getElementById('envelope-text').textContent='選一個紅包吧！';document.getElementById('blessing-read').disabled=true;const grid=document.getElementById('envelope-grid');grid.innerHTML='';shuffled(blessings).forEach(([phrase,amount],i)=>{let b=document.createElement('button');b.type='button';b.className='envelope-card';b.setAttribute('aria-label','打開第 '+(i+1)+' 個紅包');b.innerHTML=art('envelope')+'<span class="env-label">戳紅包</span>';b.onclick=()=>{if(b.classList.contains('open'))return;coins+=amount;renderCoin();selectedBlessing=phrase;b.classList.add('open');b.disabled=true;b.innerHTML='<span class="seal"><span class="gold-coin">金</span> +'+amount+'</span><span class="env-label">'+phrase+'</span>';document.getElementById('envelope-text').textContent=phrase+'！ ＋'+amount+' 枚金幣';document.getElementById('blessing-read').disabled=false;playChime();say(phrase+'！');if([...grid.children].every(c=>c.disabled)){document.getElementById('envelope-text').textContent=phrase+'！ 本輪完成，累計 '+coins+' 枚金幣！'}};grid.append(b)})}
 function readBlessing(){if(selectedBlessing)say(selectedBlessing+'！')}
 function resetCoins(){if(!confirm('確定將過年金幣歸零，並重新開始嗎？'))return;coins=0;renderCoin();nextRound()}
-initWishes();renderBeast();renderCoin();nextRound();
+initWishes();rhInit();renderCoin();nextRound();
 
 /* ============ 第3節：台北101夜空・無人機排字・煙火 ============ */
 const fireVideo=document.getElementById('fire-video'),fireGif=document.getElementById('fire-gif');
