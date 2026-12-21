@@ -590,11 +590,22 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 #envelopes .opt[aria-pressed="true"]{border-color:#b91c2e;background:#ffe1d6}
 #envelopes .envelope-card.open .seal .bill{font-size:1em}
 #envelopes .envelope-grid.sentence .envelope-card.open .env-label{font-size:clamp(1rem,1.9vw,1.9rem);line-height:1.3}
-#envelopes .envelope-grid.sentence .envelope-card.open:not(.paid){border-color:#17865f;box-shadow:0 5px 0 #17865f;background:#effbf2}
 #envelopes .envelope-result strong b{color:#a51f29}
 .env-say{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .env-say[hidden]{display:none}
 .env-who{font-size:clamp(1rem,1.7vw,1.5rem)!important;padding:6px 14px!important}
+</style>
+<style>
+/* 第6節：紅包右下角「+」由老師加入總額；吉祥話一行 */
+#envelopes .env-slot{position:relative;min-width:0;min-height:0}
+#envelopes .env-plus{position:absolute;right:clamp(6px,.8vw,12px);bottom:clamp(8px,1.1vw,16px);width:clamp(40px,4.2vw,64px);aspect-ratio:1;border-radius:50%;border:3px solid #fff;background:#e07a1f;color:#fff;font:bold clamp(1.6rem,2.8vw,2.6rem)/1 Arial,sans-serif;cursor:pointer;box-shadow:0 3px 0 #a0520f;display:grid;place-items:center;padding:0;touch-action:manipulation}
+#envelopes .env-plus[hidden]{display:none}
+#envelopes .env-plus:disabled{background:#c9b9a4;box-shadow:none;cursor:default}
+#envelopes .env-slot.paid .env-plus{background:#17865f;box-shadow:0 3px 0 #0f5d42;font-size:clamp(1.3rem,2.2vw,2rem)}
+#envelopes .env-slot:not(.paid) .envelope-card.open{border-color:#e07a1f;box-shadow:0 5px 0 #e07a1f}
+#envelopes .envelope-grid.oneline .envelope-card.open .env-label{white-space:nowrap;word-break:keep-all;font-size:clamp(1rem,2.35vw,3rem)}
+#envelopes .envelope-grid.sentence .envelope-card.open .env-label{padding:0 clamp(30px,3vw,50px)}
+@media(orientation:portrait){#envelopes .envelope-grid.oneline .envelope-card.open .env-label{font-size:clamp(.9rem,4.6vw,2rem)}}
 </style>
 </head>
 <body>
@@ -753,7 +764,7 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 <section id="envelopes" class="screen">
 <div class="envelope-top"><h2 class="activity-title"> 吉祥話紅包戳戳樂</h2><div class="coin-score" id="coin-score" aria-live="polite">紅包總額：0 元</div><div class="opt-row env-levels" id="env-levels" aria-label="難度"></div></div><p class="activity-instruction">戳一個紅包，說吉祥話，收集壓歲錢！</p>
 <div class="envelope-grid" id="envelope-grid"></div>
-<div class="envelope-result"><strong id="envelope-text" aria-live="polite">選一個紅包吧！</strong><div id="env-say" class="env-say" hidden><div class="opt-row" id="env-who"></div><button class="small-action wish-done" id="env-done" onclick="envSaid()">我說好了！</button></div><button class="small-action" id="blessing-read" disabled onclick="readBlessing()"> 再念一次</button><button class="small-action" onclick="nextRound()">換新紅包</button><button class="small-action" onclick="resetCoins()">總額歸零</button><button class="fullscreen-btn" id="envelope-fullscreen" onclick="toggleEnvelopeFullscreen()">全螢幕</button></div>
+<div class="envelope-result"><strong id="envelope-text" aria-live="polite">選一個紅包吧！</strong><div id="env-say" class="env-say" hidden><div class="opt-row" id="env-who"></div></div><button class="small-action" id="blessing-read" disabled onclick="readBlessing()">聽一次</button><button class="small-action" onclick="nextRound()">換新紅包</button><button class="small-action" onclick="resetCoins()">總額歸零</button><button class="fullscreen-btn" id="envelope-fullscreen" onclick="toggleEnvelopeFullscreen()">全螢幕</button></div>
 </section></main><script>
 let page='home',first=null,lock=false;
 function show(id){if(page==='sky'&&id!=='sky'){fireVideo.pause();if(frame){cancelAnimationFrame(frame);frame=0}}page=id;document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));if(id==='memory')resetCards();if(id==='sky')initFire()}
@@ -896,7 +907,7 @@ function rhInit(){
  resetBeast()}
 const envLevels={
  basic:{label:'基礎版',sub:'100～200元',items:[['新年快樂',100],['平安健康',100],['笑口常開',100],['身體健康',100],['大吉大利',200],['好運旺來',200],['恭喜發財',200],['萬事如意',200]]},
- adv:{label:'進階版',sub:'200～500元',items:[['羊年行大運',500],['好運旺旺來',200],['年年有餘、步步高升',500],['心想事成、萬事如意',500],['學業進步、天天向上',500],['新春愉快、笑口常開',200],['吉祥如意、福氣滿滿',200],['闔家平安、身體健康',500]]},
+ adv:{label:'進階版',sub:'200～500元',items:[['羊年行大運',500],['好運旺旺來',200],['年年有餘步步高升',500],['心想事成萬事如意',500],['學業進步天天向上',500],['新春愉快笑口常開',200],['吉祥如意福氣滿滿',200],['闔家平安身體健康',500]]},
  sentence:{label:'挑戰版（句型）',sub:'500～1000元',say:true,items:[['祝{阿公|阿嬤|老師}身體健康、天天開心！',1000],['羊年到，祝你喜氣洋洋、好運多多！',500],['謝謝你陪我，祝你新年快樂！',500],['祝{爸爸|媽媽|同學}新的一年心想事成！',1000],['謝謝你照顧我，祝你身體健康、萬事如意！',1000],['新的一年，祝我們全家平安、快快樂樂！',500],['祝{哥哥|姊姊|朋友}學業進步、好運旺旺來！',1000],['新年到，祝你笑口常開、大吉大利！',500]]}
 };
 let envLevel='basic',envCur=null;
@@ -906,28 +917,25 @@ function renderCoin(){document.getElementById('coin-score').innerHTML='<span cla
 function envFill(t,who){return t.replace(/\{([^}]+)\}/,who?who:'（　　）')}
 function envSetText(html){document.getElementById('envelope-text').innerHTML=html}
 function envRenderLevels(){const box=document.getElementById('env-levels');box.innerHTML='';Object.entries(envLevels).forEach(([k,L])=>{const b=document.createElement('button');b.type='button';b.className='opt env-lv';b.setAttribute('aria-pressed',String(k===envLevel));b.innerHTML=L.label+'<small>'+L.sub+'</small>';b.onclick=()=>{envLevel=k;envRenderLevels();nextRound()};box.append(b)})}
-function envPay(card,amt){coins+=amt;renderCoin();const s=document.getElementById('coin-score');s.classList.remove('bump');void s.offsetWidth;s.classList.add('bump');playChime();card.classList.add('paid');const grid=document.getElementById('envelope-grid');
- if([...grid.children].every(c=>c.classList.contains('paid'))){setTimeout(()=>envSetText('本輪完成！紅包總額 <b>'+coins.toLocaleString()+' 元</b>，按「換新紅包」再玩一次！'),envLevels[envLevel].say?900:1200)}}
-function nextRound(){selectedBlessing='';envCur=null;const L=envLevels[envLevel];envSetText(L.say?'戳一個紅包，選好要祝福的人，大聲說出來才拿得到紅包！':'選一個紅包吧！');document.getElementById('blessing-read').disabled=true;document.getElementById('env-say').hidden=true;
- const grid=document.getElementById('envelope-grid');grid.innerHTML='';grid.classList.toggle('sentence',!!L.say);
- shuffled(L.items).forEach(([text,amount],i)=>{let b=document.createElement('button');b.type='button';b.className='envelope-card';b.setAttribute('aria-label','打開第 '+(i+1)+' 個紅包');b.innerHTML=art('envelope')+'<span class="env-label">戳紅包</span>';
-  b.onclick=()=>{if(b.classList.contains('open'))return;if(envCur&&!envCur.paid){envSetText('先把這一句說完，才能開下一個紅包喔！');say('先把這一句說完，才能開下一個紅包喔！');return}
-   b.classList.add('open');b.disabled=true;const m=text.match(/\{([^}]+)\}/),opts=m?m[1].split('|'):null;
-   envCur={text,amount,card:b,opts,who:null,paid:false};
-   b.innerHTML='<span class="seal">'+billChip(amount)+'</span><span class="env-label">'+envFill(text,null)+'</span>';
-   document.getElementById('blessing-read').disabled=false;
-   if(!L.say){selectedBlessing=text;envCur.paid=true;envSetText(text+'！　'+billChip(amount));say(text+'！');envPay(b,amount);return}
-   envShowSay()};
-  grid.append(b)})}
-function envShowSay(){const c=envCur,box=document.getElementById('env-say'),chips=document.getElementById('env-who');box.hidden=false;chips.innerHTML='';
- if(c.opts){c.opts.forEach(w=>{const k=document.createElement('button');k.type='button';k.className='opt env-who';k.textContent=w;k.setAttribute('aria-pressed',String(c.who===w));k.onclick=()=>{c.who=w;envShowSay()};chips.append(k)})}
- chips.hidden=!c.opts;const full=envFill(c.text,c.who);selectedBlessing=c.opts&&!c.who?'':full;
- c.card.querySelector('.env-label').textContent=full;
- envSetText(c.opts&&!c.who?'先選要祝福誰：'+envFill(c.text,null):full);
- document.getElementById('env-done').disabled=!!(c.opts&&!c.who);document.getElementById('blessing-read').disabled=!selectedBlessing;
- if(selectedBlessing)say(selectedBlessing)}
-function envSaid(){const c=envCur;if(!c||c.paid||(c.opts&&!c.who))return;c.paid=true;document.getElementById('env-say').hidden=true;
- envSetText('說得真好！'+envFill(c.text,c.who)+'　'+billChip(c.amount));envPay(c.card,c.amount)}
+function envPay(e){if(e.paid||(e.opts&&!e.who))return;e.paid=true;coins+=e.amount;renderCoin();const s=document.getElementById('coin-score');s.classList.remove('bump');void s.offsetWidth;s.classList.add('bump');playChime();
+ e.slot.classList.add('paid');e.plus.textContent='✓';e.plus.disabled=true;e.plus.setAttribute('aria-label','已加入紅包總額');
+ if(envCur===e)document.getElementById('env-say').hidden=true;
+ envSetText('念得真好！'+envFill(e.text,e.who)+'　'+billChip(e.amount));
+ const grid=document.getElementById('envelope-grid');if([...grid.children].every(c=>c.classList.contains('paid')))setTimeout(()=>envSetText('本輪完成！紅包總額 <b>'+coins.toLocaleString()+' 元</b>，按「換新紅包」再玩一次！'),1100)}
+function nextRound(){selectedBlessing='';envCur=null;const L=envLevels[envLevel];envSetText(L.say?'戳一個紅包，選好要祝福的人，再大聲念出來！':'戳一個紅包，大聲念出吉祥話！');document.getElementById('blessing-read').disabled=true;document.getElementById('env-say').hidden=true;
+ const grid=document.getElementById('envelope-grid');grid.innerHTML='';grid.classList.toggle('sentence',!!L.say);grid.classList.toggle('oneline',envLevel==='adv');
+ shuffled(L.items).forEach(([text,amount],i)=>{const slot=document.createElement('div');slot.className='env-slot';
+  const b=document.createElement('button');b.type='button';b.className='envelope-card';b.setAttribute('aria-label','打開第 '+(i+1)+' 個紅包');b.innerHTML=art('envelope')+'<span class="env-label">戳紅包</span>';
+  const plus=document.createElement('button');plus.type='button';plus.className='env-plus';plus.textContent='+';plus.hidden=true;plus.setAttribute('aria-label','老師按：把 '+amount+' 元加入紅包總額');
+  const m=text.match(/\{([^}]+)\}/),e={text,amount,slot,card:b,plus,opts:m?m[1].split('|'):null,who:null,paid:false};
+  b.onclick=()=>{if(b.classList.contains('open'))return;if(L.say&&envCur&&!envCur.paid){envSetText('先把這一句念完，老師按「+」後，才能開下一個紅包喔！');return}
+   b.classList.add('open');b.disabled=true;envCur=e;plus.hidden=false;
+   b.innerHTML='<span class="seal">'+billChip(amount)+'</span><span class="env-label">'+envFill(text,null)+'</span>';playChime();envShow(e)};
+  plus.onclick=()=>envPay(e);slot.append(b,plus);grid.append(slot)})}
+function envShow(e){const box=document.getElementById('env-say'),chips=document.getElementById('env-who');chips.innerHTML='';box.hidden=!e.opts||e.paid;
+ if(e.opts)e.opts.forEach(w=>{const k=document.createElement('button');k.type='button';k.className='opt env-who';k.textContent=w;k.setAttribute('aria-pressed',String(e.who===w));k.onclick=()=>{e.who=w;envShow(e)};chips.append(k)});
+ const need=e.opts&&!e.who,full=envFill(e.text,e.who);selectedBlessing=need?'':full;e.card.querySelector('.env-label').textContent=full;e.plus.disabled=!!need||e.paid;
+ envSetText(need?'先選要祝福誰：'+envFill(e.text,null):'大聲念出來：'+full);document.getElementById('blessing-read').disabled=!selectedBlessing}
 function readBlessing(){if(selectedBlessing)say(selectedBlessing)}
 function resetCoins(){if(!confirm('確定將紅包總額歸零，並重新開始嗎？'))return;coins=0;renderCoin();nextRound()}
 initWishes();rhInit();envRenderLevels();renderCoin();nextRound();
