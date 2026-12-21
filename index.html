@@ -537,7 +537,23 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 #beast .progress-row #rh-score{white-space:nowrap}
 #beast .beast-win{font-size:clamp(1.3rem,3.6vw,2.8rem)}
 #beast .beast-win small{display:block;font-size:.55em;color:#7a3b2a;margin-top:6px}
-</style></head>
+</style><style>
+/* 第4節：六大類與 3 個建議同一畫面 */
+#wish.has-cat .choice-grid{flex:0 1 auto;max-height:42vh;grid-auto-rows:1fr}
+#wish.has-cat .wish-card{min-height:0;padding:4px;flex-direction:row;gap:10px}
+#wish.has-cat .wish-card .art{width:clamp(44px,11vh,110px)}
+#wish .suggest-panel{flex:0 0 auto}
+#wish .suggest-grid{flex:0 0 auto;grid-template-columns:repeat(3,minmax(0,1fr))}
+#wish .suggest-card{flex-direction:row;padding:10px 12px;font-size:clamp(1rem,2vw,1.7rem);min-height:clamp(64px,13vh,130px);text-align:left;animation:suggestIn .35s ease both}
+#wish .suggest-card:nth-child(2){animation-delay:.08s}#wish .suggest-card:nth-child(3){animation-delay:.16s}
+#wish .suggest-card .num{flex:0 0 auto}
+#wish .suggest-card:not(.selected){border-color:#f4c27a;background:#fffaf0;box-shadow:0 5px 0 #f0d29c}
+#wish .suggest-card:not(.selected) .num{background:#fde7c2;color:#b5651d}
+#wish .wish-output strong{flex:1 1 460px}
+@keyframes suggestIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(orientation:portrait){#wish .suggest-grid{grid-template-columns:1fr}#wish .suggest-card{min-height:52px}}
+</style>
+</head>
 <body>
 <header><h1>裕文國小｜快樂過節去！</h1><div class="nav-btns"><button class="btn-home" onclick="show('home')"> 首頁</button><select id="voice-select" aria-label="選擇國語音色"><option value="teacher" selected>老師的聲音（預設）</option></select><button class="btn-tts" onclick="speak()"> 語音</button></div></header>
 <main>
@@ -679,8 +695,7 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 <h2 class="activity-title"> 我的新年小願望</h2><p class="activity-instruction" id="wish-instruction">選出一張願望圖卡，跟著語音大聲念一次！</p>
 <div class="choice-grid" id="wish-grid"></div>
 <div class="suggest-panel" id="wish-suggest" hidden>
-<div class="suggest-head"><span id="wish-pic"></span><div class="suggest-title"><strong id="wish-cat">身體健康</strong><span>選一個你想做到的事：</span></div><button class="small-action" onclick="backToCategories()">回到六大類</button></div>
-<div class="suggest-grid" id="suggest-grid"></div>
+<div class="suggest-grid" id="suggest-grid" aria-label="三個建議"></div>
 </div>
 <div class="wish-output" id="wish-output"><strong id="wish-text" aria-live="polite">我想要……</strong><div class="wish-actions"><button class="small-action" id="wish-read" disabled onclick="readWish()">聽一次</button><button class="small-action" id="wish-rec" hidden disabled onclick="toggleWishRecord()">錄下我的聲音</button><button class="small-action" id="wish-play" hidden disabled onclick="playWishRecord()">聽我的聲音</button><button class="small-action wish-done" id="wish-done" disabled onclick="wishSpoken()">我說好了！</button><button class="small-action" onclick="resetWish()">重選</button></div></div>
 </section>
@@ -721,11 +736,11 @@ const wishIdeas={
 let wishCat=null,wishRec=null,wishChunks=[],wishAudioUrl=null;
 function wishSetInstruction(t){document.getElementById('wish-instruction').textContent=t}
 function initWishes(){const box=document.getElementById('wish-grid');if(box.children.length)return;
- wishes.forEach(([pic,label,phrase])=>{const b=document.createElement('button');b.className='wish-card';b.type='button';b.innerHTML=art(pic)+'<span class="caption">'+label+'</span>';b.onclick=()=>openWishCategory(pic,label,phrase);box.appendChild(b)});
+ wishes.forEach(([pic,label,phrase])=>{const b=document.createElement('button');b.className='wish-card';b.type='button';b.innerHTML=art(pic)+'<span class="caption">'+label+'</span>';b.setAttribute('aria-pressed','false');b.onclick=()=>openWishCategory(pic,label,phrase,b);box.appendChild(b)});
  const canRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);document.getElementById('wish-rec').hidden=!canRec;document.getElementById('wish-play').hidden=!canRec}
-function openWishCategory(pic,label,phrase){wishCat={pic,label,phrase};selectedWish=null;
- document.getElementById('wish-grid').hidden=true;document.getElementById('wish-suggest').hidden=false;
- document.getElementById('wish-pic').innerHTML=art(pic);document.getElementById('wish-cat').textContent=label;
+function openWishCategory(pic,label,phrase,card){wishStopRecord();wishCat={pic,label,phrase};selectedWish=null;
+ document.querySelectorAll('#wish-grid .wish-card').forEach(c=>{c.classList.toggle('selected',c===card);c.setAttribute('aria-pressed',String(c===card))});
+ document.getElementById('wish').classList.add('has-cat');document.getElementById('wish-suggest').hidden=false;
  const g=document.getElementById('suggest-grid');g.innerHTML='';
  wishIdeas[pic].forEach((idea,i)=>{const b=document.createElement('button');b.type='button';b.className='suggest-card';b.setAttribute('aria-pressed','false');b.innerHTML='<span class="num">'+(i+1)+'</span><span>'+idea+'</span>';b.onclick=()=>pickWishIdea(idea,b);g.append(b)});
  document.getElementById('wish-text').textContent=phrase;wishSetInstruction('選一個你想做到的事，再自己大聲說出來！');wishButtons(false);say(phrase)}
@@ -735,7 +750,7 @@ function pickWishIdea(idea,btn){document.querySelectorAll('.suggest-card').forEa
 function wishButtons(on){['wish-read','wish-done','wish-rec'].forEach(id=>document.getElementById(id).disabled=!on);document.getElementById('wish-play').disabled=!(on&&wishAudioUrl)}
 function readWish(){if(selectedWish)say(selectedWish)}
 function wishSpoken(){if(!selectedWish)return;const o=document.getElementById('wish-output');o.classList.remove('cheer');void o.offsetWidth;o.classList.add('cheer');playChime();wishSetInstruction('說得真棒！你的新年願望一定會實現！')}
-function backToCategories(){wishStopRecord();document.getElementById('wish-grid').hidden=false;document.getElementById('wish-suggest').hidden=true;resetWishText()}
+function backToCategories(){wishStopRecord();document.getElementById('wish').classList.remove('has-cat');document.getElementById('wish-suggest').hidden=true;document.querySelectorAll('#wish-grid .wish-card').forEach(c=>{c.classList.remove('selected');c.setAttribute('aria-pressed','false')});resetWishText()}
 function resetWishText(){selectedWish=null;wishCat=null;document.getElementById('wish-text').textContent='我想要……';document.getElementById('wish-output').classList.remove('cheer');wishSetInstruction('選出一張願望圖卡，跟著語音大聲念一次！');wishButtons(false)}
 function resetWish(){backToCategories()}
 async function toggleWishRecord(){const btn=document.getElementById('wish-rec');
