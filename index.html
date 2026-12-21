@@ -632,6 +632,13 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 #beast .rh-pad .rh-drum{outline:4px solid var(--pc);outline-offset:4px;border-radius:50%}
 #beast:not(.duo) .rh-pad .rh-drum{outline:none}
 </style>
+<style>
+/* 第4節：3 個建議由上往下排列 */
+#wish .suggest-grid{grid-template-columns:1fr;gap:clamp(5px,.9vh,10px)}
+#wish .suggest-card{min-height:clamp(42px,7.5vh,78px);padding:4px 16px;justify-content:flex-start;font-size:clamp(1.15rem,3.4vh,2.1rem);flex-direction:row;gap:12px}
+#wish.has-cat .choice-grid{max-height:34vh}
+#wish.has-cat .wish-card .art{width:clamp(40px,9vh,96px)}
+</style>
 </head>
 <body>
 <header><h1>裕文國小｜快樂過節去！</h1><div class="nav-btns"><button class="btn-home" onclick="show('home')"> 首頁</button><select id="voice-select" aria-label="選擇國語音色"><option value="teacher" selected>老師的聲音（預設）</option></select><button class="btn-tts" onclick="speak()"> 語音</button></div></header>
