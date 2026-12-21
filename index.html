@@ -900,7 +900,7 @@ function rhFinish(){rhStop();rhDraw(rh.end);const w=document.getElementById('bea
 function rhRenderPads(){const box=document.getElementById('rh-pads'),n=rhModes[rh.mode].n,ka=rhLevels[rh.level].ka;box.innerHTML='';
  document.getElementById('beast').classList.toggle('duo',n===2);
  for(let i=0;i<n;i++){const info=rhPlayerInfo[i],d=document.createElement('div');d.className='rh-pad';d.style.setProperty('--pc',info.color);
-  d.innerHTML=(n===2?'<span class="rh-pname">'+info.name+'</span>':'')+'<div class="rh-drum'+(ka?' has-ka':'')+'"><button type="button" class="rim" aria-label="'+(n===2?info.name:'')+(ka?'喀，敲鼓邊':'咚')+'">'+(ka?'<span class="ka-t">喀</span><span class="ka-b">喀</span><span class="ka-l">喀</span><span class="ka-r">喀</span>':'')+'</button><button type="button" class="face" aria-label="'+(n===2?info.name:'')+'咚，敲鼓面">咚</button></div>';
+  d.innerHTML=(n===2?'<span class="rh-pname">'+info.name+'</span>':'')+'<div class="rh-drum'+(ka?' has-ka':'')+'"><button type="button" class="rim" aria-label="'+(n===2?info.name:'')+(ka?'喀，敲鼓邊':'咚')+'">'+'</button><button type="button" class="face" aria-label="'+(n===2?info.name:'')+'咚，敲鼓面"></button></div>';
   d.querySelector('.face').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();rhHit('don',i)});
   d.querySelector('.rim').addEventListener('pointerdown',e=>{e.preventDefault();rhHit(rhLevels[rh.level].ka?'ka':'don',i)});
   box.append(d);if(i===0&&n===2){const r=document.createElement('button');r.className='small-action';r.textContent='再挑戰';r.onclick=resetBeast;box.append(r)}}
@@ -917,7 +917,7 @@ function rhDraw(now){const dpr=Math.min(devicePixelRatio||1,2),W=rhLane.width/dp
   c.strokeStyle=duo?rhPlayerInfo[pi].color:'#ffd9a8';c.lineWidth=4;c.beginPath();c.arc(hx,cy,R*1.12,0,7);c.stroke();c.strokeStyle='rgba(255,217,168,.6)';c.lineWidth=2;c.beginPath();c.arc(hx,cy,R*.8,0,7);c.stroke();
   for(let i=P.notes.length-1;i>=0;i--){const N=P.notes[i];if(N.judged==='perfect'||N.judged==='good')continue;const x=hx+(N.time-now)*sp;if(x<-R*2||x>W+R*2)continue;
    c.globalAlpha=N.judged==='miss'?.35:1;c.fillStyle=N.type==='don'?'#e8412c':'#2e8bd8';c.strokeStyle='#fff';c.lineWidth=Math.max(2,R*.12);c.beginPath();c.arc(x,cy,R,0,7);c.fill();c.stroke();
-   c.fillStyle='#fff';c.font='bold '+Math.round(R*.95)+'px '+RH_FONT;c.textAlign='center';c.textBaseline='middle';c.fillText(N.type==='don'?'咚':'喀',x,cy+1);c.globalAlpha=1}
+   c.globalAlpha=1}
   P.pops=P.pops.filter(p=>now-p.t<.55);P.pops.slice(-1).forEach(p=>{const k=(now-p.t)/.55;c.globalAlpha=1-k;c.fillStyle=p.color;c.font='bold '+Math.round(Math.min(rowH*.3,34))+'px '+RH_FONT;c.textAlign='left';c.textBaseline='middle';c.fillText(p.text,hx+R*1.4,cy-R*.9-k*6);c.globalAlpha=1})});
  if(!rh.running&&!rh.players.some(P=>P.notes.some(N=>N.judged))){const fs=Math.round(Math.min(H*.2,30)),msg='按「開始」，音符跑到圓圈時敲鼓！';c.font='bold '+fs+'px '+RH_FONT;const tw=c.measureText(msg).width;c.fillStyle='rgba(42,11,11,.88)';c.beginPath();c.roundRect(W*.58-tw/2-16,H/2-fs*.9,tw+32,fs*1.8,12);c.fill();c.fillStyle='rgba(255,240,220,.95)';c.textAlign='center';c.textBaseline='middle';c.fillText(msg,W*.58,H/2)}}
 function rhInit(){
