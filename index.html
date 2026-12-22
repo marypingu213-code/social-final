@@ -1608,13 +1608,13 @@ const cpExtras={
    else{s+=cpR(0,arc,W,Hh-arc,'pinkw')+cpR(0,Hh-oh,W*.75,oh,'recess')+cpR(0,arc+10,W,6,'granite')+cpR(0,Hh-6,W,6,'base')}
    return s},'roof')});
   // 西側圓弧塔
-  const r=D/2,cx=-L/2-1.5;
+  const r=D/2,cx=-L/2;
   parts.push({c:[cx-r*.6,0],faces:exArc(cx,0,r,Math.PI/2,Math.PI*1.5,9,0,H+.6,(W,Hh,i)=>{let s=cpR(0,0,W,Hh,'tile');for(let k=1;k<=3;k++){const y=Hh-k*F;s+=cpR(0,y-8,W,14,'granite')}
     s+=cpR(0,0,W,CP_PAR*1.1,'granite');if(i%2===0)for(let k=0;k<3;k++){const top=Hh-(k+1)*F;s+=cpR(W*.25,top+F*.24,W*.5,F*.5,'granite')+cpR(W*.31,top+F*.3,W*.38,F*.4,'win')}else s+=cpR(W*.38,CP_PAR*1.1,W*.24,Hh-CP_PAR*1.1-6,'granite');return s+cpR(0,Hh-6,W,6,'base')},'roof')});
-  // 東側鐘塔（深藍色尖屋頂）
-  const tx=L/2+2.5,tw=3.6,th=H+5;
-  parts.push({c:[tx+1,0],faces:exBox(tx-tw,-tw,tx+tw,tw,0,th,(W,Hh,id)=>{let s=cpR(0,0,W,Hh,'tile');for(let k=1;k<=3;k++){const y=Hh-k*F;s+=cpR(0,y-6,W,12,'granite')}
-    s+=cpR(0,0,W,16,'granite')+cpR(W*.36,Hh-3*F+F*.2,W*.28,2*F,'win')+'<circle cx="'+(W/2)+'" cy="'+(F*.85)+'" r="'+(W*.2)+'" class="granite"/><circle cx="'+(W/2)+'" cy="'+(F*.85)+'" r="'+(W*.15)+'" class="win"/>';return s+cpR(0,Hh-6,W,6,'base')},null).concat(exPyramid(tx,0,tw+.7,th,th+3.4,'slate'))});
+  // 東側鐘塔：立在頂樓屋頂上（深藍色尖屋頂）
+  const tx=L/2-4.8,tw=3.8,t0=H,th=H+7;
+  parts.push({onTop:true,c:[tx,0],faces:exBox(tx-tw,-tw,tx+tw,tw,t0,th,(W,Hh)=>{let s=cpR(0,0,W,Hh,'tile')+cpR(0,0,W,16,'granite')+cpR(0,Hh*.52,W,10,'granite');
+    s+='<circle cx="'+(W/2)+'" cy="'+(Hh*.3)+'" r="'+(W*.2)+'" class="granite"/><circle cx="'+(W/2)+'" cy="'+(Hh*.3)+'" r="'+(W*.15)+'" class="win"/>'+cpR(W*.38,Hh*.6,W*.24,Hh*.34,'win');return s+cpR(0,Hh-6,W,6,'granite')},null).concat(exPyramid(tx,0,tw+.7,th,th+3.2,'slate'))});
   return parts},
  C(b){const D=b.D,H=b.H,F=CP_FL,parts=[],r=5.5,y0=-D/2,faces=[];
   // 正面中央半圓陽台（二、三樓）與頂部弧形雨遮
@@ -1677,7 +1677,7 @@ function cpRender(){
 }
 function cpRenderExtras(c,s){if(!cpB.ex||!cpB.ex.length)return;const back=document.getElementById('cp-ex-back'),front=document.getElementById('cp-ex-front'),dep=p=>(p[0]*s+p[1]*c)*CP_CP-p[2]*CP_SP;
  cpB.ex.forEach(pt=>{pt.faces.forEach(fc=>{let v;if(fc.kind==='wall'){v=fc.n[0]*s+fc.n[1]*c<-1e-6;if(v)fc.el.setAttribute('transform',cpMat(fc.O,fc.U,[0,0,-1]))}else{v=-(fc.n3[0]*s+fc.n3[1]*c)*CP_CP+fc.n3[2]*CP_SP>1e-6;if(v)fc.el.setAttribute('d','M'+fc.pts.map(q=>cpPt(q).map(n=>n.toFixed(1)).join(' ')).join('L')+'Z')}fc.el.style.display=v?'':'none'});
-  pt.faces.slice().sort((a,b)=>dep(b.c)-dep(a.c)).forEach(fc=>pt.el.append(fc.el));(cpRayHitsBuilding(pt.c[0],pt.c[1])?back:front).append(pt.el)})}
+  pt.faces.slice().sort((a,b)=>dep(b.c)-dep(a.c)).forEach(fc=>pt.el.append(fc.el));(!pt.onTop&&cpRayHitsBuilding(pt.c[0],pt.c[1])?back:front).append(pt.el)})}
 function cpMakeEl(d){const it=cpAllItems[d.item],g=document.createElementNS(SVGNS,'g');g.setAttribute('class','placed');g.append(cpUse(d.item));d.el=g;
  if(cpWallItems[d.item]){cpSvg.querySelector('#cp-walls>[data-face="'+d.surface+'"] .decos').append(g);cpPlaceWall(d)}return g}
 function cpPlaceWall(d){d.el.setAttribute('transform','translate('+d.u.toFixed(1)+' '+d.v.toFixed(1)+') scale('+d.s.toFixed(3)+')')}
