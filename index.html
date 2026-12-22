@@ -1435,10 +1435,10 @@ initTreeScene();
 
 /* ============ 第2節：校園平面圖＋可旋轉的立體大樓 ============ */
 const cpBuildings={
- A:{name:'藍天樓',letter:'A',color:'#2f9fc7',ink:'#fff',L:72,D:14,bays:12,info:['3F：自然教室、多功能教室、電腦教室、音樂教室','2F：資源班、輔導室、教務處、校長室、會議室','1F：健康中心、學務處、總務處、圖書館、視聽教室']},
+ A:{name:'藍天樓',letter:'A',front:'bluesky',color:'#2f9fc7',ink:'#fff',L:72,D:14,bays:12,info:['3F：自然教室、多功能教室、電腦教室、音樂教室','2F：資源班、輔導室、教務處、校長室、會議室','1F：健康中心、學務處、總務處、圖書館、視聽教室']},
  B:{name:'智慧樓',letter:'B',color:'#f3d400',ink:'#3b3200',L:34,D:16,bays:4,info:['3F：405、406 教室','2F：402、403、404 教室','1F：101、201、401 教室']},
- C:{name:'樂學樓',letter:'C',color:'#7cb342',ink:'#fff',L:48,D:16,bays:7,info:['3F：504～506 教室','2F：203～205、501～503 教室、穿堂','1F：202 教室、穿堂']},
- D:{name:'彩虹樓',letter:'D',color:'url(#cpRainbow)',chip:'linear-gradient(90deg,#e53935,#fb8c00,#fdd835,#43a047,#1e88e5,#8e24aa)',ink:'#fff',L:62,D:12,bays:8,info:['3F：601～607 教室','2F：301～306 教室、教師研究室','1F：102～107 教室、玄關']},
+ C:{name:'樂學樓',letter:'C',front:'lexue',color:'#7cb342',ink:'#fff',L:48,D:16,bays:7,info:['3F：504～506 教室','2F：203～205、501～503 教室、穿堂','1F：202 教室、穿堂']},
+ D:{name:'彩虹樓',letter:'D',front:'rainbow',color:'url(#cpRainbow)',chip:'linear-gradient(90deg,#e53935,#fb8c00,#fdd835,#43a047,#1e88e5,#8e24aa)',ink:'#fff',L:62,D:12,bays:8,info:['3F：601～607 教室','2F：301～306 教室、教師研究室','1F：102～107 教室、玄關']},
  E:{name:'綜合大樓',sub:'夢想館',letter:'E',color:'#8e7cc3',ink:'#fff',L:24,D:30,bays:3,court:true,info:['夢想館：三樓球場','206～208、307 教室','音樂教室、東側平台']}
 };
 Object.values(cpBuildings).forEach(b=>{b.floors=3;b.H=3*3.6+1.2;b.decos=[]});
@@ -1528,6 +1528,7 @@ function cpFaceDefs(b){const L=b.L,D=b.D,H=b.H,GL=L+2*CP_M,GD=D+2*CP_M,T=1.6;ret
 function cpR(x,y,w,h,cls,extra){return '<rect x="'+(+x).toFixed(1)+'" y="'+(+y).toFixed(1)+'" width="'+(+w).toFixed(1)+'" height="'+(+h).toFixed(1)+'" class="'+cls+'" '+(extra||'')+'/>'}
 function cpFacade(f,b){
  const W=f.len*CPS,H=b.H*CPS,n=b.floors;let s='';
+ if(f.id==='S'&&b.front&&cpFronts[b.front])return cpFronts[b.front](W,H,b);
  const slabs=()=>{let t='';for(let i=1;i<=n;i++){const y=H-i*CP_FL;t+=cpR(0,y-4,W,9,'conc')}return t+cpR(0,0,W,6,'conc')+cpR(0,H-5,W,5,'base')};
  if(f.type==='corridor'){
   const bays=b.bays,bw=W/bays;s+=cpR(0,0,W,H,'recess');
@@ -1536,6 +1537,7 @@ function cpFacade(f,b){
   s+=cpR(0,0,W,CP_PAR+6,'wall');
   for(let j=0;j<=bays;j++){const x=Math.min(W-7,Math.max(7,j*bw));s+=cpR(x-7,0,14,H,'col')+cpR(x-2,CP_PAR+8,4,H-CP_PAR-14,'mosaic')}
   s+=slabs();
+  if(f.noSign)return s;
   const sw=Math.min(W*.6,250);s+='<rect x="'+(W/2-sw/2).toFixed(1)+'" y="2" width="'+sw.toFixed(1)+'" height="'+(CP_PAR+26)+'" rx="4" fill="'+b.color+'" stroke="#fff" stroke-width="2"/><text x="'+(W/2).toFixed(1)+'" y="'+((CP_PAR+30)/2).toFixed(1)+'" font-size="'+Math.min(32,sw/5.2).toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-weight="bold" fill="'+b.ink+'" font-family="DFKai-SB,BiauKai,Microsoft JhengHei,sans-serif">'+b.name+' '+b.letter+'</text>';
  }else if(f.type==='window'){
   const bays=b.bays,bw=W/bays;s+=cpR(0,0,W,H,'wall');
@@ -1550,6 +1552,75 @@ function cpFacade(f,b){
  }
  return s
 }
+/* ---------- 各棟外觀：正面樣式與立體附加結構 ---------- */
+function cpSign(W,b,cx){const sw=Math.min(W*.6,250);cx=cx===undefined?W/2:cx;return '<rect x="'+(cx-sw/2).toFixed(1)+'" y="2" width="'+sw.toFixed(1)+'" height="'+(CP_PAR+26)+'" rx="4" fill="'+b.color+'" stroke="#fff" stroke-width="2"/><text x="'+cx.toFixed(1)+'" y="'+((CP_PAR+30)/2).toFixed(1)+'" font-size="'+Math.min(32,sw/5.2).toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-weight="bold" fill="'+b.ink+'" font-family="DFKai-SB,BiauKai,Microsoft JhengHei,sans-serif">'+b.name+' '+b.letter+'</text>'}
+function cpBands(W,H,n,cls,h){let t='';for(let i=1;i<=n;i++){const y=H-i*CP_FL;t+=cpR(0,y-h/2,W,h,cls)}return t}
+const cpFronts={
+ // 藍天樓：米色磁磚、灰色水平帶、內凹方窗
+ bluesky(W,H,b){const n=b.floors,bays=b.bays,bw=W/bays;let s=cpR(0,0,W,H,'tile');
+  for(let i=0;i<n;i++){const top=H-(i+1)*CP_FL;for(let j=0;j<bays;j++){const x=j*bw;if(i===0&&(j===bays/2-1||j===bays/2))continue;s+=cpR(x+bw*.2,top+CP_FL*.24,bw*.6,CP_FL*.5,'granite')+cpR(x+bw*.26,top+CP_FL*.3,bw*.48,CP_FL*.42,'win')+cpR(x+bw*.49,top+CP_FL*.3,bw*.02,CP_FL*.42,'granite')}}
+  for(let j=0;j<=bays;j+=3){const x=Math.min(W-6,Math.max(6,j*bw));s+=cpR(x-6,CP_PAR,12,H-CP_PAR,'granite')}
+  s+=cpBands(W,H,n-1,'granite',12)+cpR(0,0,W,CP_PAR,'granite')+cpR(0,CP_PAR-5,W,3,'tile')+cpR(0,H-6,W,6,'base');return s},
+ // 樂學樓：灰色清水模框架、米色磁磚欄板、藍綠馬賽克柱、一樓穿堂
+ lexue(W,H,b){const n=b.floors,bays=b.bays,bw=W/bays,mid=Math.floor(bays/2);let s=cpR(0,0,W,H,'recess');
+  for(let i=0;i<n;i++){const top=H-(i+1)*CP_FL;for(let j=0;j<bays;j++){const x=j*bw;
+   if(i===0&&j===mid){s+=cpR(x+bw*.08,top+CP_FL*.12,bw*.84,CP_FL*.88,'door')+cpR(x+bw*.38,top+CP_FL*.42,bw*.24,CP_FL*.58,'far')+cpR(x+bw*.38,H-8,bw*.24,8,'apron');continue}
+   s+=cpR(x+bw*.12,top+CP_FL*.24,bw*.5,CP_FL*.42,'win')+cpR(x+bw*.68,top+CP_FL*.2,bw*.18,CP_FL*.8,'door');if(i===0)s+=cpR(x+bw*.08,top+CP_FL*.68,bw*.84,CP_FL*.32,'brick')}}
+  for(let i=1;i<=n;i++){const y=H-i*CP_FL;s+=cpR(0,y-30,W,22,'tile')+cpR(0,y-8,W,12,'granite');
+   for(let j=0;j<bays;j++)if(j!==mid&&(j%3!==1))s+=cpR(j*bw+bw*.18,y-44,bw*.64,14,'railf','fill="url(#cpRail)"')+cpR(j*bw+bw*.18,y-46,bw*.64,3,'rail')}
+  s+=cpR(0,0,W,CP_PAR+6,'tile')+cpR(0,CP_PAR,W,10,'granite');
+  for(let j=0;j<=bays;j++){const x=Math.min(W-9,Math.max(9,j*bw));s+=cpR(x-9,0,18,H,'granite')+cpR(x-2.5,CP_PAR+14,5,H-CP_PAR-26,'mosaic')}
+  s+=cpR(0,H-6,W,6,'base')+cpSign(W,b,W*.2);return s},
+ // 彩虹樓：走廊綠欄杆，加上大方框、圓形鏤空造型牆與小色塊
+ rainbow(W,H,b){let s=cpFacade({type:'corridor',len:W/CPS,noSign:true},b);
+  const F=CP_FL,top=CP_PAR*.4,pH=F*2.3,pnl=(x,w,cls,hole)=>'<path class="'+cls+'" fill-rule="evenodd" d="M'+x+' '+top+'h'+w+'v'+pH+'h'+(-w)+'Z'+hole(x,w)+'"/>';
+  const circ=(cx,cy,r)=>'M'+(cx-r)+' '+cy+'a'+r+' '+r+' 0 1 0 '+(2*r)+' 0a'+r+' '+r+' 0 1 0 '+(-2*r)+' 0Z',sq=(x,y,w,h)=>'M'+x+' '+y+'v'+h+'h'+w+'v'+(-h)+'Z';
+  const w1=W*.12,w2=W*.15;
+  s+=pnl(W*.06,w1,'pnlb',(x,w)=>circ(x+w*.6,top+pH*.5,w*.27))+pnl(W*.31,w1,'pnlw',(x,w)=>sq(x+w*.18,top+pH*.42,w*.62,pH*.4))+pnl(W*.65,w2,'pnlb',(x,w)=>circ(x+w*.45,top+pH*.42,w*.3));
+  s+=cpR(W*.02,top+F*1.12,W*.04,F*.42,'pnlb')+cpR(W*.51,top+F*1.12,W*.07,F*.5,'pnll');
+  [[.03,.36],[.2,.42],[.5,.36],[.62,1.1],[.8,.36],[.86,1.1],[.25,1.1]].forEach(([fx,fy])=>s+=cpR(W*fx,top+F*fy,W*.05,F*.3,'pnlt'));
+  [[.16,.72],[.43,1.0],[.585,.42],[.62,.5],[.755,.48],[.77,1.3]].forEach(([fx,fy],i)=>s+=i===2?'<rect class="pnly" x="'+(W*fx-7)+'" y="'+(top+F*fy-7)+'" width="14" height="14" transform="rotate(45 '+(W*fx)+' '+(top+F*fy)+')"/>':'<circle class="pnly" cx="'+(W*fx)+'" cy="'+(top+F*fy)+'" r="'+(i%2?10:7)+'"/>');
+  return s+cpSign(W,b)}
+};
+/* 立體附加結構（塔、門樓、半圓陽台） */
+function exWall(p0,p1,ztop,h,draw){const dx=p1[0]-p0[0],dy=p1[1]-p0[1],len=Math.hypot(dx,dy),U=[dx/len,dy/len,0];return{kind:'wall',O:[p0[0],p0[1],ztop],U,len,h,n:[U[1],-U[0]],draw,c:[(p0[0]+p1[0])/2,(p0[1]+p1[1])/2,ztop-h/2]}}
+function exPoly(pts,cls){const a=pts[0],b=pts[1],c=pts[2],u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];if(n[2]<0)n=n.map(x=>-x);const m=Math.hypot(...n);
+ return{kind:'poly',pts,n3:n.map(x=>x/m),cls,c:[0,1,2].map(k=>pts.reduce((s,p)=>s+p[k],0)/pts.length)}}
+function exBox(x0,y0,x1,y1,z0,z1,draw,topCls,skip){const P=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],ids=['S','E','N','W'],f=[];
+ for(let i=0;i<4;i++)if(!(skip||'').includes(ids[i]))f.push(exWall(P[i],P[(i+1)%4],z1,z1-z0,(W,H)=>draw(W,H,ids[i])));
+ if(topCls)f.push(exPoly(P.map(p=>[p[0],p[1],z1]),topCls));return f}
+function exArc(cx,cy,r,a0,a1,seg,z0,z1,draw,topCls){const f=[],pt=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+ for(let i=0;i<seg;i++){const p0=pt(a0+(a1-a0)*i/seg),p1=pt(a0+(a1-a0)*(i+1)/seg);f.push(exWall(p0,p1,z1,z1-z0,(W,H)=>draw(W,H,i,seg)))}
+ if(topCls){const pts=[];for(let i=0;i<=seg;i++){const p=pt(a0+(a1-a0)*i/seg);pts.push([p[0],p[1],z1])}f.push(exPoly(pts,topCls))}return f}
+function exPyramid(cx,cy,h,z0,apex,cls){const P=[[cx-h,cy-h],[cx+h,cy-h],[cx+h,cy+h],[cx-h,cy+h]],A=[cx,cy,apex];return P.map((p,i)=>exPoly([[p[0],p[1],z0],[P[(i+1)%4][0],P[(i+1)%4][1],z0],A],cls))}
+const cpExtras={
+ A(b){const L=b.L,D=b.D,H=b.H,F=CP_FL,parts=[];
+  // 門樓（粉色弧形大門）
+  const pw=18,pd=5,ph=H,arc=1.4*CPS;
+  parts.push({c:[0,-D/2-pd/2],faces:exBox(-pw/2,-D/2-pd,pw/2,-D/2,0,ph,(W,Hh,id)=>{
+   const op=2.3*CPS,oh=F*1.3;let s='';
+   if(id==='S'){s+='<path class="pinkw" d="M0 '+arc+'Q'+(W/2)+' '+(-arc)+' '+W+' '+arc+'V'+Hh+'H0Z"/>'+'<path d="M0 '+(arc+10)+'Q'+(W/2)+' '+(-arc+10)+' '+W+' '+(arc+10)+'M0 '+(arc+26)+'Q'+(W/2)+' '+(-arc+26)+' '+W+' '+(arc+26)+'" class="granite-s" fill="none" stroke-width="6"/>';
+    s+=cpR(op,Hh-oh,W-2*op,oh,'recess')+cpR(op,Hh-oh,W-2*op,14,'pinkd')+cpR(W*.32,Hh-oh-30,W*.36,20,'led')+'<text x="'+(W/2)+'" y="'+(Hh-oh-20)+'" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#ff5a4a" font-weight="bold" font-family="Microsoft JhengHei,sans-serif" class="glow">歡迎光臨裕文國小</text>';
+    s+='<text x="'+(W/2)+'" y="'+(Hh-oh-74)+'" font-size="'+Math.min(34,W/11).toFixed(1)+'" text-anchor="middle" dominant-baseline="central" fill="#b8892a" stroke="#7a5a14" stroke-width=".8" font-weight="bold" font-family="DFKai-SB,BiauKai,標楷體,serif">臺南市立裕文國民小學</text>';
+    s+=cpR(op-8,Hh-oh,8,oh,'pinkd')+cpR(W-op,Hh-oh,8,oh,'pinkd')+cpR(0,Hh-6,W,6,'base');
+    // 中間的圓柱
+    s+=cpR(W/2-10,Hh-oh+14,20,oh-14,'tile')}
+   else{s+=cpR(0,arc,W,Hh-arc,'pinkw')+cpR(0,Hh-oh,W*.75,oh,'recess')+cpR(0,arc+10,W,6,'granite')+cpR(0,Hh-6,W,6,'base')}
+   return s},'roof')});
+  // 西側圓弧塔
+  const r=D/2,cx=-L/2-1.5;
+  parts.push({c:[cx-r*.6,0],faces:exArc(cx,0,r,Math.PI/2,Math.PI*1.5,9,0,H+.6,(W,Hh,i)=>{let s=cpR(0,0,W,Hh,'tile');for(let k=1;k<=3;k++){const y=Hh-k*F;s+=cpR(0,y-8,W,14,'granite')}
+    s+=cpR(0,0,W,CP_PAR*1.1,'granite');if(i%2===0)for(let k=0;k<3;k++){const top=Hh-(k+1)*F;s+=cpR(W*.25,top+F*.24,W*.5,F*.5,'granite')+cpR(W*.31,top+F*.3,W*.38,F*.4,'win')}else s+=cpR(W*.38,CP_PAR*1.1,W*.24,Hh-CP_PAR*1.1-6,'granite');return s+cpR(0,Hh-6,W,6,'base')},'roof')});
+  // 東側鐘塔（深藍色尖屋頂）
+  const tx=L/2+2.5,tw=3.6,th=H+5;
+  parts.push({c:[tx+1,0],faces:exBox(tx-tw,-tw,tx+tw,tw,0,th,(W,Hh,id)=>{let s=cpR(0,0,W,Hh,'tile');for(let k=1;k<=3;k++){const y=Hh-k*F;s+=cpR(0,y-6,W,12,'granite')}
+    s+=cpR(0,0,W,16,'granite')+cpR(W*.36,Hh-3*F+F*.2,W*.28,2*F,'win')+'<circle cx="'+(W/2)+'" cy="'+(F*.85)+'" r="'+(W*.2)+'" class="granite"/><circle cx="'+(W/2)+'" cy="'+(F*.85)+'" r="'+(W*.15)+'" class="win"/>';return s+cpR(0,Hh-6,W,6,'base')},null).concat(exPyramid(tx,0,tw+.7,th,th+3.4,'slate'))});
+  return parts},
+ C(b){const D=b.D,H=b.H,F=CP_FL,parts=[],r=5.5,y0=-D/2,faces=[];
+  // 正面中央半圓陽台（二、三樓）與頂部弧形雨遮
+  [[3.6-.4,3.6+1.2],[7.2-.4,7.2+1.2],[H-1,H]].forEach(([z0,z1],lv)=>{faces.push(...exArc(0,y0,r,Math.PI,Math.PI*2,8,z0,z1,(W,Hh)=>lv===2?cpR(0,0,W,Hh,'granite')+cpR(0,Hh*.55,W,3,'base'):cpR(0,0,W,Hh*.6,'tile')+cpR(0,Hh*.6,W,Hh*.4,'granite'),lv===2?'roof':null))});
+  parts.push({c:[0,y0-r*.6],faces});return parts},
+};
 function cpRoof(b){const W=b.L*CPS,D=b.D*CPS;let s=cpR(0,0,W,D,'roof')+cpR(0,0,W,D,'conc','fill-opacity="0" stroke="#8c939a" stroke-width="10" style="fill:none"');
  if(b.court){s+=cpR(W*.1,D*.1,W*.8,D*.8,'court')+'<g fill="none" stroke="#fff" stroke-width="3"><rect x="'+(W*.16)+'" y="'+(D*.15)+'" width="'+(W*.68)+'" height="'+(D*.7)+'"/><path d="M'+(W*.16)+' '+(D*.5)+'H'+(W*.84)+'"/><circle cx="'+(W*.5)+'" cy="'+(D*.5)+'" r="'+(W*.12)+'"/></g>'+cpR(W*.1,D*.1,W*.8,D*.8,'fence','fill="none" stroke-width="5" stroke-dasharray="4 6"')}
  else{for(let i=0;i<Math.max(2,Math.floor(b.L/14));i++)s+=cpR(W*(.1+i*.8/Math.max(2,Math.floor(b.L/14))),D*.3,34,26,'ac')}
@@ -1557,8 +1628,8 @@ function cpRoof(b){const W=b.L*CPS,D=b.D*CPS;let s=cpR(0,0,W,D,'roof')+cpR(0,0,W
 function cpGround(g,b){const W=g.w*CPS,D=g.d*CPS,m=CP_M*CPS,ap=2.5*CPS;return cpR(0,0,W,D,'lawn')+'<path d="M0 '+(D-m*.45)+'H'+W+'" class="pathway" stroke-width="'+(CPS*2.4)+'"/>'+cpR(m-ap,m-ap,W-2*m+2*ap,D-2*m+2*ap,'apron','rx="12"')+cpR(m,m,W-2*m,D-2*m,'shadow')}
 function cpDefs(){return '<defs><style>'+
  '.sky-night,.moon{display:none}.night .sky-day,.night .sun{display:none}.night .sky-night,.night .moon{display:inline}'+
- '.wall{fill:#eee4cd}.conc{fill:#bcc1c6}.base{fill:#8a8f94}.col{fill:#cfd3d7}.recess{fill:#5f6873}.win{fill:#3f5a6b}.door{fill:#2f3b44}.rail{fill:#2f8f8f}.railbar{fill:#2f8f8f}.mosaic{fill:#5fb3b9}.glass{fill:#4f8f99}.roof{fill:#a9afb5}.ac{fill:#8a9097}.court{fill:#4f9a6a}.fence{stroke:#2f8f8f}.lawn{fill:#8cc56b}.apron{fill:#d8d0c0}.shadow{fill:#00000026}.soil{fill:#9c6b3f}.grass-edge{fill:#6aa84f}.pathway{stroke:#e6dcc6;fill:none}.foliage{fill:#4caf50}.foliage2{fill:#388e3c}.trunk{fill:#7a5230}'+
- '.night .wall{fill:#4d4f63}.night .conc{fill:#3d4252}.night .base{fill:#2b2f3a}.night .col{fill:#4a4f60}.night .recess{fill:#1c2130}.night .win{fill:#ffd36e}.night .door{fill:#e0b85a}.night .rail,.night .railbar{fill:#3d7076}.night .mosaic{fill:#3b6e74}.night .glass{fill:#ffe39a}.night .roof{fill:#3b4050}.night .ac{fill:#2e3340}.night .court{fill:#2b5a3e}.night .lawn{fill:#2a4a33}.night .apron{fill:#4a4a52}.night .soil{fill:#4a3320}.night .grass-edge{fill:#23402b}.night .pathway{stroke:#55524c}.night .foliage{fill:#1f4d2c}.night .foliage2{fill:#173d22}.night .trunk{fill:#3a2818}'+
+ '.wall{fill:#eee4cd}.conc{fill:#bcc1c6}.base{fill:#8a8f94}.col{fill:#cfd3d7}.recess{fill:#5f6873}.win{fill:#3f5a6b}.door{fill:#2f3b44}.rail{fill:#2f8f8f}.railbar{fill:#2f8f8f}.mosaic{fill:#5fb3b9}.glass{fill:#4f8f99}.roof{fill:#a9afb5}.ac{fill:#8a9097}.court{fill:#4f9a6a}.fence{stroke:#2f8f8f}.lawn{fill:#8cc56b}.tile{fill:#e7dcc6}.granite{fill:#8e9195}.granite-s{stroke:#8e9195}.pinkw{fill:#dfa592}.pinkd{fill:#c98571}.slate{fill:#2f4d6e}.led{fill:#3a0a0a}.brick{fill:#a8553f}.far{fill:#7fb26a}.pnlb{fill:#9aa7ba}.pnlw{fill:#eff0f2}.pnll{fill:#aeb0d6}.pnlt{fill:#d4ab86}.pnly{fill:#f2c94c}.bA .wall{fill:#e6dccb}.bA .col{fill:#9a9da1}.bC .wall{fill:#e9dec3}.bC .col{fill:#a3a5a4}.bC .conc{fill:#9fa2a1}.bD .wall{fill:#e8dbc2}.bD .rail,.bD .railbar{fill:#2d5c52}.bD .mosaic{fill:#6fb3c4}.apron{fill:#d8d0c0}.shadow{fill:#00000026}.soil{fill:#9c6b3f}.grass-edge{fill:#6aa84f}.pathway{stroke:#e6dcc6;fill:none}.foliage{fill:#4caf50}.foliage2{fill:#388e3c}.trunk{fill:#7a5230}'+
+ '.night .wall{fill:#4d4f63}.night .conc{fill:#3d4252}.night .base{fill:#2b2f3a}.night .col{fill:#4a4f60}.night .recess{fill:#1c2130}.night .win{fill:#ffd36e}.night .door{fill:#e0b85a}.night .rail,.night .railbar{fill:#3d7076}.night .mosaic{fill:#3b6e74}.night .glass{fill:#ffe39a}.night .roof{fill:#3b4050}.night .ac{fill:#2e3340}.night .court{fill:#2b5a3e}.night .lawn{fill:#2a4a33}.night .tile{fill:#55536a}.night .granite{fill:#353a48}.night .granite-s{stroke:#353a48}.night .pinkw{fill:#6b4a52}.night .pinkd{fill:#563a42}.night .slate{fill:#1d2638}.night .brick{fill:#4a2a26}.night .far{fill:#1f3a28}.night .pnlb{fill:#3e4660}.night .pnlw{fill:#5a5c6e}.night .pnll{fill:#4b4a6e}.night .pnlt{fill:#5e4a44}.night .pnly{fill:#d9b23f}.night .apron{fill:#4a4a52}.night .soil{fill:#4a3320}.night .grass-edge{fill:#23402b}.night .pathway{stroke:#55524c}.night .foliage{fill:#1f4d2c}.night .foliage2{fill:#173d22}.night .trunk{fill:#3a2818}'+
  '.night .glow{filter:url(#cpGlow)}.bulb{animation:cpTw 1.3s ease-in-out infinite alternate}@keyframes cpTw{from{opacity:1}to{opacity:.4}}'+
  '.placed{cursor:grab}.sel-ring{fill:none;stroke:#ff6b00;stroke-width:3;stroke-dasharray:9 6;pointer-events:none}'+
  '</style>'+
@@ -1577,11 +1648,13 @@ function cpSky(){let stars='';for(let i=0;i<70;i++)stars+='<circle cx="'+(Math.r
 function cpBuildScene(){
  const b=cpB,f=cpFaceDefs(b);cpB.faces=f;
  const GL=f.ground.w,GD=f.ground.d,G=Math.hypot(GL,GD);
- cpK0=Math.min(1500/G,820/(G*CP_SP+b.H*CP_CP));cpK=cpK0*cpZoom;cpCY=450+b.H*CP_CP*cpK*.5;
+ cpB.ex=cpExtras[cpId]?cpExtras[cpId](b):[];const topH=Math.max(b.H,...cpB.ex.flatMap(p=>p.faces.map(fc=>fc.kind==='wall'?fc.O[2]:Math.max(...fc.pts.map(q=>q[2])))));
+ cpK0=Math.min(1500/G,820/(G*CP_SP+topH*CP_CP));cpK=cpK0*cpZoom;cpCY=450+(b.H*.5+(topH-b.H)*.15)*CP_CP*cpK;
  let s=cpDefs()+cpSky()+'<g id="cp-slab">'+f.slab.map((x,i)=>'<g data-slab="'+i+'">'+cpR(0,0,x.len*CPS,x.h*CPS,'soil')+cpR(0,0,x.len*CPS,8,'grass-edge')+'</g>').join('')+'</g>';
- s+='<g id="cp-ground" data-face="ground">'+cpGround(f.ground,b)+'<g class="decos"></g></g><g id="cp-bb-back"></g><g id="cp-walls">'+f.walls.map(w=>'<g data-face="'+w.id+'">'+cpFacade(w,b)+'<g class="decos"></g></g>').join('')+'</g>';
- s+='<g id="cp-roof" data-face="roof">'+cpRoof(b)+'<g class="decos"></g></g><g id="cp-bb-roof"></g><g id="cp-bb-front"></g>';
- cpSvg.innerHTML=s;cpSvg.classList.toggle('night',cpNight);
+ s+='<g id="cp-ground" data-face="ground">'+cpGround(f.ground,b)+'<g class="decos"></g></g><g id="cp-bb-back"></g><g id="cp-ex-back"></g><g id="cp-walls">'+f.walls.map(w=>'<g data-face="'+w.id+'">'+cpFacade(w,b)+'<g class="decos"></g></g>').join('')+'</g>';
+ s+='<g id="cp-roof" data-face="roof">'+cpRoof(b)+'<g class="decos"></g></g><g id="cp-bb-roof"></g><g id="cp-ex-front"></g><g id="cp-bb-front"></g>';
+ cpSvg.innerHTML=s;cpSvg.classList.toggle('night',cpNight);['bA','bB','bC','bD','bE'].forEach(c=>cpSvg.classList.remove(c));cpSvg.classList.add('b'+cpId);
+ cpB.ex.forEach(pt=>{pt.el=document.createElementNS(SVGNS,'g');pt.el.setAttribute('class','cp-part');pt.faces.forEach(fc=>{if(fc.kind==='wall'){fc.el=document.createElementNS(SVGNS,'g');fc.el.innerHTML=fc.draw(fc.len*CPS,fc.h*CPS)}else{fc.el=document.createElementNS(SVGNS,'path');fc.el.setAttribute('class',fc.cls)}pt.el.append(fc.el)})});
  // 景觀樹（兩側）
  cpB.scenery=[[-b.L/2-6,b.D/2+4],[b.L/2+6,-b.D/2-3]].map(([x,y])=>{const g=document.createElementNS(SVGNS,'g');g.setAttribute('class','scenery');g.append(cpUse('scn-tree'));return{el:g,surface:'ground',wx:x,wy:y,s:1}});
  b.decos.forEach(d=>cpMakeEl(d));
@@ -1599,8 +1672,12 @@ function cpRender(){
  const back=document.getElementById('cp-bb-back'),front=document.getElementById('cp-bb-front'),roof=document.getElementById('cp-bb-roof');
  const bbs=cpB.scenery.concat(cpB.decos.filter(d=>d.surface==='ground'||d.surface==='roof')).map(d=>{const w=d.wx!==undefined?[d.wx,d.wy,0]:cpSurfaceWorld(d);return{d,w,depth:w[0]*s+w[1]*c}}).sort((a,b)=>b.depth-a.depth);
  bbs.forEach(({d,w})=>{const p=cpPt(w);d.el.setAttribute('transform','translate('+p[0].toFixed(1)+' '+p[1].toFixed(1)+') scale('+(cpK/CPS*d.s).toFixed(4)+')');(d.surface==='roof'?roof:(cpRayHitsBuilding(w[0],w[1])?back:front)).append(d.el)});
+ cpRenderExtras(c,s);
  document.getElementById('cp-yaw').value=Math.round(((cpYaw*180/Math.PI)%360+360)%360)
 }
+function cpRenderExtras(c,s){if(!cpB.ex||!cpB.ex.length)return;const back=document.getElementById('cp-ex-back'),front=document.getElementById('cp-ex-front'),dep=p=>(p[0]*s+p[1]*c)*CP_CP-p[2]*CP_SP;
+ cpB.ex.forEach(pt=>{pt.faces.forEach(fc=>{let v;if(fc.kind==='wall'){v=fc.n[0]*s+fc.n[1]*c<-1e-6;if(v)fc.el.setAttribute('transform',cpMat(fc.O,fc.U,[0,0,-1]))}else{v=-(fc.n3[0]*s+fc.n3[1]*c)*CP_CP+fc.n3[2]*CP_SP>1e-6;if(v)fc.el.setAttribute('d','M'+fc.pts.map(q=>cpPt(q).map(n=>n.toFixed(1)).join(' ')).join('L')+'Z')}fc.el.style.display=v?'':'none'});
+  pt.faces.slice().sort((a,b)=>dep(b.c)-dep(a.c)).forEach(fc=>pt.el.append(fc.el));(cpRayHitsBuilding(pt.c[0],pt.c[1])?back:front).append(pt.el)})}
 function cpMakeEl(d){const it=cpAllItems[d.item],g=document.createElementNS(SVGNS,'g');g.setAttribute('class','placed');g.append(cpUse(d.item));d.el=g;
  if(cpWallItems[d.item]){cpSvg.querySelector('#cp-walls>[data-face="'+d.surface+'"] .decos').append(g);cpPlaceWall(d)}return g}
 function cpPlaceWall(d){d.el.setAttribute('transform','translate('+d.u.toFixed(1)+' '+d.v.toFixed(1)+') scale('+d.s.toFixed(3)+')')}
