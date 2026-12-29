@@ -656,7 +656,28 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 #xmastree .tree-footer .big-btn{background:#768966}
 @media(orientation:portrait){#xmastree .ornament-panel{flex-basis:auto;max-height:36vh}#xmastree .ornament-grid{grid-template-columns:repeat(5,minmax(0,1fr))}#xmastree .orn-btn img{height:clamp(30px,5.8vh,65px)}}
 @media(max-height:560px) and (orientation:landscape){#xmastree .orn-btn img{height:32px}#xmastree .orn-btn{font-size:.68rem}}
-</style></head>
+</style><style>
+/* 第3節：自訂煙火順序 */
+.cf-actions{gap:8px;align-items:center}
+.cf-add{background:#2a9d8f}
+.fw-seq-box{border-top:2px dashed #dbe3ee;margin-top:8px;padding-top:6px;display:flex;flex-direction:column;gap:6px}
+.fw-seq{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:28vh;overflow:auto}
+.fw-seq li{display:flex;align-items:center;gap:6px;background:#f4f7fc;border:2px solid #dbe3ee;border-radius:10px;padding:3px 6px;font-weight:bold;font-size:clamp(.8rem,1.15vw,1rem)}
+.fw-seq li.empty{color:#7a8699;font-weight:normal;justify-content:center;text-align:center}
+.fw-seq li b{display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:#1d3557;color:#fff;font-size:.85em;flex:0 0 auto}
+.fw-seq li.now{border-color:#f4a261;background:#fff3dc;box-shadow:0 0 10px #ffd166}
+.fw-seq li.done{opacity:.55}
+.fw-seq .fw-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fw-seq small{color:#5b6b80;white-space:nowrap}
+.fw-dots{display:flex;gap:2px;flex:0 0 auto}
+.fw-dots i{width:10px;height:10px;border-radius:50%;display:block;border:1px solid #0002}
+.fw-dots i.rb{width:22px;border-radius:6px;background:linear-gradient(90deg,#ff4b4b,#ffa62b,#ffd23f,#5ee06a,#3ec1ff,#b085ff,#ff8ae2)}
+.fw-ops{display:flex;gap:2px;flex:0 0 auto}
+.fw-ops button{border:0;background:#dfe7f2;color:#1d3557;border-radius:6px;width:1.8em;height:1.8em;cursor:pointer;font-size:.8em;padding:0}
+.fw-ops button:hover{background:#c8d6ea}
+.fw-queue{left:auto;right:10px;bottom:auto;top:10px;justify-content:flex-end;max-width:60%}
+</style>
+</head>
 <body>
 <header><h1>裕文國小｜快樂過節去！</h1><div class="nav-btns"><button class="btn-home" onclick="show('home')"> 首頁</button><select id="voice-select" aria-label="選擇國語音色"><option value="teacher" selected>老師的聲音（預設）</option></select><button class="btn-tts" onclick="speak()"> 語音</button></div></header>
 <main>
@@ -709,7 +730,7 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 <canvas id="firework-canvas" aria-label="台北101夜空：無人機與煙火"></canvas>
 <video id="fire-video" playsinline muted loop hidden></video><img id="fire-gif" alt="自訂煙火動畫" hidden>
 <div class="prompt-bar sky-prompt">點擊夜空，放出漂亮煙火！</div>
-<div class="drone-queue" id="drone-queue" aria-live="polite"></div>
+<div class="drone-queue" id="drone-queue" aria-live="polite"></div><div class="drone-queue fw-queue" id="fw-queue" aria-live="polite"></div>
 </div>
 <div class="sky-panel">
 <div class="sky-tabs" role="tablist"><button class="sky-tab" role="tab" aria-selected="true" data-pane="pane-drone">無人機排字</button><button class="sky-tab" role="tab" aria-selected="false" data-pane="pane-classic">經典煙火</button><button class="sky-tab" role="tab" aria-selected="false" data-pane="pane-custom">自訂煙火</button></div>
@@ -731,7 +752,10 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 <label class="sky-range">大小<input id="cf-size" type="range" min="1" max="3" step="0.5" value="2"></label>
 <label class="sky-range">一次幾發<input id="cf-count" type="range" min="1" max="5" step="1" value="1"><span id="cf-count-v">1</span></label>
 <div class="sky-sub">從哪裡發射</div><div class="opt-row" id="cf-from"></div>
-<button class="big-btn" onclick="fireCustom()">發射！</button>
+<div class="sky-row cf-actions"><button class="big-btn" onclick="fireCustom()">發射！</button><button class="small-action cf-add" onclick="fwAdd()">＋ 加入順序</button></div>
+<div class="fw-seq-box"><div class="sky-sub">煙火順序 <small id="fw-seq-n"></small></div><ol class="fw-seq" id="fw-seq"></ol>
+<label class="sky-range">間隔<input id="fw-gap" type="range" min="1" max="5" step="0.5" value="2"><span id="fw-gap-v">2 秒</span></label>
+<div class="sky-row"><button class="small-action" id="fw-play" onclick="fwPlay()">▶ 播放順序</button><button class="small-action" id="fw-stop" onclick="fwStop()" hidden>停止</button><button class="small-action" onclick="fwClear()">清空順序</button></div></div>
 </div>
 <div class="sky-media"><label class="sky-control" for="fire-file">載入自己的動畫</label><input id="fire-file" type="file" accept="video/mp4,video/webm,image/gif" hidden><button class="sky-control" onclick="useDefaultFireworks()">回到 101 夜空</button></div>
 </div>
@@ -1086,6 +1110,27 @@ const skCustom={shape:'sphere',colors:['red','gold','blue'],size:2,count:1,from:
 const skShapes=[['sphere','球形'],['ring','環形'],['heart','愛心'],['star','星星'],['willow','柳樹'],['chrys','菊花'],['palm','棕櫚'],['smile','笑臉'],['text','文字']];
 function fireCustom(x,y){const n=skCustom.count;for(let i=0;i<n;i++)skLater(i*260,()=>{let tx,ty;if(x!==undefined){tx=x+(i?rnd(-skW*.12,skW*.12):0);ty=y+(i?rnd(-skH*.08,skH*.08):0)}else[tx,ty]=skRandomTarget();
  skLaunch({shape:skCustom.shape,size:skCustom.size,colors:skCustom.colors.map(k=>SK_COLORS[k]),text:document.getElementById('cf-text').value.trim()||'裕文'},tx,Math.min(ty,skH*.7),skCustom.from)})}
+
+/* 自訂煙火：加入順序、連續播放 */
+let fwSeq=[],fwRun={on:false,idx:-1,token:0},fwGap=2;
+const skShapeName=Object.fromEntries(skShapes);
+function fwSnap(){return{shape:skCustom.shape,colors:skCustom.colors.slice(),size:skCustom.size,count:skCustom.count,from:skCustom.from,text:document.getElementById('cf-text').value.trim()||'裕文'}}
+function fwFire(it){for(let i=0;i<it.count;i++)skLater(i*260,()=>{const [tx,ty]=skRandomTarget();skLaunch({shape:it.shape,size:it.size,colors:it.colors.map(k=>SK_COLORS[k]),text:it.text},tx,Math.min(ty,skH*.7),it.from)})}
+function fwLabel(it){return (it.shape==='text'?'「'+it.text.replace(/[<>&"]/g,'')+'」':skShapeName[it.shape])+(it.count>1?' ×'+it.count:'')}
+function fwDots(it){return '<span class="fw-dots">'+(it.colors.length===8?'<i class="rb"></i>':it.colors.map(k=>'<i style="background:'+SK_COLORS[k]+'"></i>').join(''))+'</span>'}
+function fwAdd(){if(fwSeq.length>=12){cpStatusSky('順序最多 12 個喔！');return}fwSeq.push(fwSnap());fwRender();playChime();cpStatusSky('加入第 '+fwSeq.length+' 個煙火！')}
+function fwRemove(i){if(fwRun.on)return;fwSeq.splice(i,1);fwRender()}
+function fwMove(i,d){if(fwRun.on)return;const j=i+d;if(j<0||j>=fwSeq.length)return;[fwSeq[i],fwSeq[j]]=[fwSeq[j],fwSeq[i]];fwRender()}
+function fwRender(){const ol=document.getElementById('fw-seq');document.getElementById('fw-seq-n').textContent=fwSeq.length?'（'+fwSeq.length+' 個）':'';
+ ol.innerHTML=fwSeq.length?fwSeq.map((it,i)=>'<li class="'+(fwRun.on&&i===fwRun.idx?'now':fwRun.on&&i<fwRun.idx?'done':'')+'"><b>'+(i+1)+'</b>'+fwDots(it)+'<span class="fw-name">'+fwLabel(it)+'</span><small>'+(it.from==='101'?'101':'地面')+'・'+({1:'小',1.5:'中小',2:'中',2.5:'中大',3:'大'}[it.size]||'')+'</small><span class="fw-ops"><button type="button" aria-label="往前" onclick="fwMove('+i+',-1)">▲</button><button type="button" aria-label="往後" onclick="fwMove('+i+',1)">▼</button><button type="button" aria-label="刪除" onclick="fwRemove('+i+')">✕</button></span></li>').join(''):'<li class="empty">設定好形狀、顏色、大小、數量、地點，按「＋ 加入順序」</li>';
+ document.getElementById('fw-play').disabled=!fwSeq.length||fwRun.on;document.querySelector('.cf-add').disabled=fwSeq.length>=12;document.getElementById('fw-stop').hidden=!fwRun.on;
+ const q=document.getElementById('fw-queue');q.innerHTML=fwRun.on?'<span class="dq-title">煙火順序</span>'+fwSeq.map((it,i)=>'<span class="dq-chip'+(i===fwRun.idx?' now':i<fwRun.idx?' done':'')+'">'+(i+1)+'. '+fwLabel(it)+'</span>').join(''):''}
+function fwPlay(){if(!fwSeq.length||fwRun.on||fireMediaType)return;const token=++fwRun.token;fwRun.on=true;fwRun.idx=-1;
+ const step=k=>{if(fwRun.token!==token)return;if(k>=fwSeq.length){skLater(2500,()=>{if(fwRun.token===token){fwRun.on=false;fwRun.idx=-1;fwRender();cpStatusSky('煙火秀結束！可以再播放一次。')}});return}
+  fwRun.idx=k;fwRender();fwFire(fwSeq[k]);skLater(fwGap*1000,()=>step(k+1))};
+ cpStatusSky('煙火秀開始！');step(0)}
+function fwStop(){fwRun.token++;fwRun.on=false;fwRun.idx=-1;fwRender()}
+function fwClear(){fwStop();fwSeq=[];fwRender()}
 function skInitPanel(){
  document.querySelectorAll('.sky-tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.sky-tab').forEach(o=>o.setAttribute('aria-selected',String(o===t)));document.querySelectorAll('.sky-pane').forEach(p=>p.hidden=p.id!==t.dataset.pane)});
  const pg=document.getElementById('pat-grid');Object.entries(skPatterns).forEach(([k,p])=>{const b=document.createElement('button');b.type='button';b.className='pat-btn';const cv=document.createElement('canvas');cv.width=160;cv.height=80;const x=cv.getContext('2d');skSample(k,SK_N).forEach(q=>{x.fillStyle=q.c;x.beginPath();x.arc(q.u*160,q.v*80,1.6,0,7);x.fill()});b.append(cv);b.insertAdjacentHTML('beforeend','<span>'+p.label+'</span>');b.onclick=()=>droneAdd({key:k,label:p.label});pg.append(b)});
@@ -1097,6 +1142,7 @@ function skInitPanel(){
  opt('cf-from',[['ground','地面'],['101','101 大樓']],v=>skCustom.from===v,v=>skCustom.from=v);
  document.getElementById('cf-size').oninput=e=>skCustom.size=+e.target.value;
  document.getElementById('cf-count').oninput=e=>{skCustom.count=+e.target.value;document.getElementById('cf-count-v').textContent=e.target.value};
+ document.getElementById('fw-gap').oninput=e=>{fwGap=+e.target.value;document.getElementById('fw-gap-v').textContent=e.target.value+' 秒'};fwRender();
 }
 
 /* ---------- 主迴圈與尺寸 ---------- */
