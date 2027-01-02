@@ -677,6 +677,12 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 .fw-ops button:hover{background:#c8d6ea}
 .fw-queue{left:auto;right:10px;bottom:auto;top:10px;justify-content:flex-end;max-width:60%}
 </style>
+<style>
+/* 第5節：micro:bit 連線按鈕 */
+#beast .mb-btn{border-color:#7fb3e6;background:#eef6ff;color:#1d4f86}
+#beast .mb-btn.on{border-color:#17865f;background:#e6f7ee;color:#0f6a49}
+#beast .mb-btn.on::before{content:'';display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#1fbf75;margin-right:5px;box-shadow:0 0 6px #1fbf75}
+</style>
 </head>
 <body>
 <header><h1>裕文國小｜快樂過節去！</h1><div class="nav-btns"><button class="btn-home" onclick="show('home')"> 首頁</button><select id="voice-select" aria-label="選擇國語音色"><option value="teacher" selected>老師的聲音（預設）</option></select><button class="btn-tts" onclick="speak()"> 語音</button></div></header>
@@ -771,7 +777,7 @@ header h1{font-size:clamp(1rem,3vw,1.5rem)}
 </section>
 <section id="beast" class="screen">
 <h2 class="activity-title"> 驅趕年獸小勇士</h2><p class="activity-instruction" id="beast-instruction">跟著旋律敲大鼓，趕走年獸！</p>
-<div class="rhythm-top"><span class="rh-label">人數</span><div class="opt-row" id="rh-modes"></div><span class="rh-label">歌曲</span><div class="opt-row" id="rh-songs"></div><span class="rh-label">難度</span><div class="opt-row" id="rh-levels"></div><button class="small-action rh-start" id="rh-start" onclick="rhStart()">開始</button></div>
+<div class="rhythm-top"><span class="rh-label">人數</span><div class="opt-row" id="rh-modes"></div><span class="rh-label">歌曲</span><div class="opt-row" id="rh-songs"></div><span class="rh-label">難度</span><div class="opt-row" id="rh-levels"></div><button class="small-action rh-start" id="rh-start" onclick="rhStart()">開始</button><button type="button" class="opt mb-btn" id="mb-connect">連接 micro:bit</button></div>
 <div class="beast-stage"><span class="lantern" aria-hidden="true"></span><span class="lantern" aria-hidden="true"></span><div class="beast-character" id="beast-character"><img class="beast-img" src="./images/beast-cut.png" alt="可愛年獸"></div><div class="burst" id="beast-burst">咚！</div><div class="beast-win" id="beast-win"></div></div>
 <canvas id="rh-lane" aria-label="節奏鼓譜：音符從右邊移到左邊的圓圈時敲鼓"></canvas>
 <div class="progress-row"><span>年獸體力</span><div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="beast-progress"><div class="progress-fill" id="beast-fill" style="width:100%"></div></div><span id="rh-score" aria-live="polite">分數 0｜連擊 0</span></div>
@@ -911,6 +917,21 @@ function rhDraw(now){const dpr=Math.min(devicePixelRatio||1,2),W=rhLane.width/dp
    c.globalAlpha=1}
   P.pops=P.pops.filter(p=>now-p.t<.55);P.pops.slice(-1).forEach(p=>{const k=(now-p.t)/.55;c.globalAlpha=1-k;c.fillStyle=p.color;c.font='bold '+Math.round(Math.min(rowH*.3,34))+'px '+RH_FONT;c.textAlign='left';c.textBaseline='middle';c.fillText(p.text,hx+R*1.4,cy-R*.9-k*6);c.globalAlpha=1})});
  if(!rh.running&&!rh.players.some(P=>P.notes.some(N=>N.judged))){const fs=Math.round(Math.min(H*.2,30)),msg='按「開始」，音符跑到圓圈時敲鼓！';c.font='bold '+fs+'px '+RH_FONT;const tw=c.measureText(msg).width;c.fillStyle='rgba(42,11,11,.88)';c.beginPath();c.roundRect(W*.58-tw/2-16,H/2-fs*.9,tw+32,fs*1.8,12);c.fill();c.fillStyle='rgba(255,240,220,.95)';c.textAlign='center';c.textBaseline='middle';c.fillText(msg,W*.58,H/2)}}
+
+/* micro:bit 鼓棒：V2 插在電腦上當接收器，用 Web Serial 讀取「P11」這類訊號（第1碼＝幾號勇士，第2碼＝1咚／2喀） */
+const mb={port:null,on:false};
+function mbSetStatus(t,ok){const b=document.getElementById('mb-connect');b.textContent=t;b.classList.toggle('on',!!ok)}
+function mbHandleLine(line){const m=String(line).trim().match(/^P?([12])([12])$/);if(!m||page!=='beast')return;let pi=+m[1]-1,type=m[2]==='1'?'don':'ka';if(!rhLevels[rh.level].ka)type='don';if(rh.mode!=='duo')pi=0;rhHit(type,pi)}
+async function mbOpen(port){try{await port.open({baudRate:115200})}catch(e){if(!/already open/i.test(String(e))){mbSetStatus('連接失敗，按這裡再試');return}}
+ mb.port=port;mb.on=true;mbSetStatus('micro:bit 已連接',true);
+ const dec=new TextDecoderStream();port.readable.pipeTo(dec.writable).catch(()=>{});const reader=dec.readable.getReader();let buf='';
+ try{while(true){const {value,done}=await reader.read();if(done)break;buf+=value;let i;while((i=buf.indexOf('\n'))>=0){mbHandleLine(buf.slice(0,i));buf=buf.slice(i+1)}}}catch(e){}
+ mb.on=false;mbSetStatus('micro:bit 中斷了，按這裡重新連接')}
+async function mbConnect(){if(!('serial' in navigator)){alert('這個瀏覽器不能連接 micro:bit，請改用電腦版的 Chrome 或 Edge 開啟網頁。');return}if(mb.on)return;
+ try{const port=await navigator.serial.requestPort({filters:[{usbVendorId:0x0d28}]});mbOpen(port)}catch(e){}}
+function mbInit(){const b=document.getElementById('mb-connect');b.onclick=mbConnect;if(!('serial' in navigator)){b.title='請用電腦版 Chrome 或 Edge';return}
+ navigator.serial.getPorts().then(ps=>{if(ps[0]&&!mb.on)mbOpen(ps[0])}).catch(()=>{});
+ navigator.serial.addEventListener('disconnect',()=>{mb.on=false;mbSetStatus('micro:bit 中斷了，按這裡重新連接')})}
 function rhInit(){
  const mk=(box,items,get,set)=>{const el=document.getElementById(box);Object.entries(items).forEach(([k,v])=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=v.name||v.label;b.dataset.k=k;b.onclick=()=>{if(rh.running)return;set(k);el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(get(x.dataset.k))));resetBeast()};el.append(b)});el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(get(x.dataset.k))))};
  mk('rh-modes',rhModes,k=>rh.mode===k,k=>rh.mode=k);mk('rh-songs',rhSongs,k=>rh.song===k,k=>rh.song=k);mk('rh-levels',rhLevels,k=>rh.level===k,k=>rh.level=k);
@@ -920,7 +941,7 @@ function rhInit(){
   if(['Space','KeyF','KeyJ','Enter'].includes(e.code)){e.preventDefault();rhHit('don')}else if(['KeyD','KeyK'].includes(e.code)&&ka){e.preventDefault();rhHit('ka')}});
  window.addEventListener('resize',()=>{if(page==='beast'){rhSizeLane();if(!rh.running)rhDraw(-2.5)}});
  let wasActive=false;new MutationObserver(()=>{const act=document.getElementById('beast').classList.contains('active');if(act&&!wasActive&&!rh.running)requestAnimationFrame(()=>resetBeast());wasActive=act}).observe(document.getElementById('beast'),{attributes:true,attributeFilter:['class']});
- resetBeast()}
+ resetBeast();mbInit()}
 const envLevels={
  basic:{label:'基礎版',sub:'100～200元',items:[['新年快樂',100],['平安健康',100],['笑口常開',100],['身體健康',100],['大吉大利',200],['好運旺來',200],['恭喜發財',200],['萬事如意',200]]},
  adv:{label:'進階版',sub:'200～500元',items:[['羊年行大運',500],['好運旺旺來',200],['年年有餘步步高升',500],['心想事成萬事如意',500],['學業進步天天向上',500],['新春愉快笑口常開',200],['吉祥如意福氣滿滿',200],['闔家平安身體健康',500]]},
