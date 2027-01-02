@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>micro:bit 鼓棒測試</title>
+<style>
+body{margin:0;font-family:"Microsoft JhengHei","PingFang TC",sans-serif;background:#fff8e8;color:#3a2a20}
+header{background:#1d3557;color:#fff;padding:12px 20px;font-size:1.4rem;font-weight:bold}
+main{max-width:1000px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+button{font:inherit;font-weight:bold;border:0;border-radius:12px;padding:10px 18px;cursor:pointer}
+#connect{background:#1d4f86;color:#fff;font-size:1.2rem}
+#connect.on{background:#17865f}
+#status{font-weight:bold;font-size:1.1rem}
+.warn{background:#ffe1d6;border:2px solid #e07a5f;border-radius:12px;padding:10px 14px;display:none}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.player{background:#fff;border:3px solid #e3c9a8;border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.player h2{margin:0;font-size:1.3rem}
+.pads{display:flex;gap:16px}
+.pad{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.3rem;font-weight:bold;opacity:.35;transition:opacity .25s,transform .1s;text-align:center;line-height:1.3}
+.pad.don{background:radial-gradient(circle at 40% 35%,#ff7a62,#e8412c 60%,#b9271a)}
+.pad.ka{background:radial-gradient(circle,#1c4f86 0 45%,#2e8bd8 46%)}
+.pad.hit{opacity:1;transform:scale(1.08);transition:none}
+.pad small{display:block;font-size:.8rem;font-weight:normal}
+.count{font-size:1.1rem}
+.box{background:#fff;border:2px solid #e3c9a8;border-radius:14px;padding:10px 14px}
+#log{font-family:Consolas,monospace;font-size:.95rem;height:180px;overflow:auto;white-space:pre;background:#1e1e1e;color:#b5f5b5;border-radius:10px;padding:8px}
+.tips li{margin:4px 0}
+kbd{background:#eee;border:1px solid #ccc;border-radius:4px;padding:0 5px}
+</style>
+</head>
+<body>
+<header>micro:bit 鼓棒測試（驅趕年獸小勇士）</header>
+<main>
+<div class="warn" id="warn">這個瀏覽器不能連接 micro:bit。請改用<b>電腦版的 Chrome 或 Edge</b> 開啟這個檔案。</div>
+<div class="bar">
+ <button id="connect">連接 micro:bit</button>
+ <span id="status">尚未連接</span>
+ <label><input type="checkbox" id="sound" checked> 敲到時發出聲音</label>
+ <button id="reset" style="background:#eee">歸零</button>
+</div>
+<div class="grid">
+ <div class="player"><h2 style="color:#c62835">1號勇士</h2><div class="pads"><div class="pad don" id="p11">咚<small>設定成「咚」的板子</small></div><div class="pad ka" id="p12">喀<small>設定成「喀」的板子</small></div></div><div class="count">咚 <b id="c11">0</b> 次　喀 <b id="c12">0</b> 次</div></div>
+ <div class="player"><h2 style="color:#17865f">2號勇士</h2><div class="pads"><div class="pad don" id="p21">咚<small>設定成「咚」的板子</small></div><div class="pad ka" id="p22">喀<small>設定成「喀」的板子</small></div></div><div class="count">咚 <b id="c21">0</b> 次　喀 <b id="c22">0</b> 次</div></div>
+</div>
+<div class="box"><b>收到的原始訊號</b>（時間／訊號／和上一個相隔幾毫秒）<div id="log"></div></div>
+<div class="box tips"><b>測試步驟</b>
+<ol>
+ <li>V2 接收器燒好 <code>v2-receiver.js</code>，用 USB 線插在電腦上，LED 會出現打勾。</li>
+ <li>按上面的「連接 micro:bit」，在清單選 micro:bit，按「連線」。</li>
+ <li>先按 <b>V2 上的 A、B 鍵</b>：1號的「咚」「喀」會亮 → 代表 USB 連線正常。</li>
+ <li>每塊 V1 燒好對應的程式（1號咚、1號喀、2號咚、2號喀）。</li>
+ <li>按 <b>每一顆大按鈕</b>：對應的圓圈會亮 → 代表接線、無線電和燒錄的程式都正確。</li>
+</ol>
+沒有 micro:bit 也可以先用鍵盤試這個畫面：1號 <kbd>F</kbd>＝咚、<kbd>D</kbd>＝喀；2號 <kbd>J</kbd>＝咚、<kbd>K</kbd>＝喀。
+</div>
+</main>
+<script>
+const counts={11:0,12:0,21:0,22:0};let last=0,ac=null,connected=false;
+const $=id=>document.getElementById(id);
+function beep(kind){if(!$('sound').checked)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+ if(kind===1){o.type='sine';o.frequency.setValueAtTime(175,t);o.frequency.exponentialRampToValueAtTime(62,t+.2);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.3)}
+ else{o.type='square';o.frequency.setValueAtTime(1800,t);o.frequency.exponentialRampToValueAtTime(900,t+.05);g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.08)}
+ o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.32)}catch(e){}}
+function log(text){const now=performance.now(),gap=last?Math.round(now-last):'-';last=now;const d=new Date(),ts=d.toLocaleTimeString('zh-TW',{hour12:false})+'.'+String(d.getMilliseconds()).padStart(3,'0');
+ const el=$('log');el.textContent+=ts+'　'+text.padEnd(8)+'　'+gap+'\n';const lines=el.textContent.split('\n');if(lines.length>60)el.textContent=lines.slice(-60).join('\n');el.scrollTop=el.scrollHeight}
+function handle(line){line=String(line).trim();if(!line)return;log(line);const m=line.match(/^P?([12])([12])$/);if(!m)return;const k=m[1]+m[2];counts[k]++;$('c'+k).textContent=counts[k];
+ const pad=$('p'+k);pad.classList.add('hit');setTimeout(()=>pad.classList.remove('hit'),120);beep(+m[2])}
+function setStatus(t,ok){$('status').textContent=t;$('connect').classList.toggle('on',!!ok);$('connect').textContent=ok?'已連接':'連接 micro:bit'}
+async function open(port){try{await port.open({baudRate:115200})}catch(e){if(!/already open/i.test(String(e))){setStatus('連接失敗：'+e.message);return}}
+ connected=true;setStatus('micro:bit 已連接，請按按鈕試試看',true);log('（已連接）');
+ const dec=new TextDecoderStream();port.readable.pipeTo(dec.writable).catch(()=>{});const reader=dec.readable.getReader();let buf='';
+ try{while(true){const {value,done}=await reader.read();if(done)break;buf+=value;let i;while((i=buf.indexOf('\n'))>=0){handle(buf.slice(0,i));buf=buf.slice(i+1)}}}catch(e){}
+ connected=false;setStatus('micro:bit 中斷了，請重新連接');log('（中斷）')}
+$('connect').onclick=async()=>{if(!('serial' in navigator)){$('warn').style.display='block';return}if(connected)return;
+ try{const port=await navigator.serial.requestPort({filters:[{usbVendorId:0x0d28}]});open(port)}catch(e){setStatus('沒有選到 micro:bit（如果清單是空的，請換一條可以傳資料的 USB 線）')}};
+$('reset').onclick=()=>{for(const k in counts){counts[k]=0;$('c'+k).textContent=0}$('log').textContent='';last=0};
+if(!('serial' in navigator))$('warn').style.display='block';
+else{navigator.serial.getPorts().then(ps=>{if(ps[0])open(ps[0])});navigator.serial.addEventListener('disconnect',()=>{connected=false;setStatus('micro:bit 被拔掉了，插回去後請重新連接')})}
+document.addEventListener('keydown',e=>{if(e.repeat)return;const map={KeyF:'P11',KeyD:'P12',KeyJ:'P21',KeyK:'P22'};if(map[e.code])handle(map[e.code])});
+</script>
+</body>
+</html>
