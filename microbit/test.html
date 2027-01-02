@@ -41,8 +41,8 @@ kbd{background:#eee;border:1px solid #ccc;border-radius:4px;padding:0 5px}
  <button id="reset" style="background:#eee">歸零</button>
 </div>
 <div class="grid">
- <div class="player"><h2 style="color:#c62835">1號勇士</h2><div class="pads"><div class="pad don" id="p11">咚<small>紅色按鈕 P0</small></div><div class="pad ka" id="p12">喀<small>藍色按鈕 P1</small></div></div><div class="count">咚 <b id="c11">0</b> 次　喀 <b id="c12">0</b> 次</div></div>
- <div class="player"><h2 style="color:#17865f">2號勇士</h2><div class="pads"><div class="pad don" id="p21">咚<small>紅色按鈕 P0</small></div><div class="pad ka" id="p22">喀<small>藍色按鈕 P1</small></div></div><div class="count">咚 <b id="c21">0</b> 次　喀 <b id="c22">0</b> 次</div></div>
+ <div class="player"><h2 style="color:#c62835">1號勇士</h2><div class="pads"><div class="pad don" id="p11">咚<small>設定成「咚」的板子</small></div><div class="pad ka" id="p12">喀<small>設定成「喀」的板子</small></div></div><div class="count">咚 <b id="c11">0</b> 次　喀 <b id="c12">0</b> 次</div></div>
+ <div class="player"><h2 style="color:#17865f">2號勇士</h2><div class="pads"><div class="pad don" id="p21">咚<small>設定成「咚」的板子</small></div><div class="pad ka" id="p22">喀<small>設定成「喀」的板子</small></div></div><div class="count">咚 <b id="c21">0</b> 次　喀 <b id="c22">0</b> 次</div></div>
 </div>
 <div class="box"><b>收到的原始訊號</b>（時間／訊號／和上一個相隔幾毫秒）<div id="log"></div></div>
 <div class="box tips"><b>測試步驟</b>
@@ -50,8 +50,8 @@ kbd{background:#eee;border:1px solid #ccc;border-radius:4px;padding:0 5px}
  <li>V2 接收器燒好 <code>v2-receiver.js</code>，用 USB 線插在電腦上，LED 會出現打勾。</li>
  <li>按上面的「連接 micro:bit」，在清單選 micro:bit，按「連線」。</li>
  <li>先按 <b>V2 上的 A、B 鍵</b>：1號的「咚」「喀」會亮 → 代表 USB 連線正常。</li>
- <li>再按 <b>V1 鼓棒的大按鈕</b>：對應的圓圈會亮 → 代表無線電正常。</li>
- <li>第二支鼓棒開機後同時按 A+B 變成「2」，再按大按鈕，2號的圓圈會亮。</li>
+ <li>每塊 V1 先按 <b>B 鍵</b>設定成要的鼓（1號咚、1號喀、2號咚、2號喀），LED 會輪流顯示號碼和圖案。</li>
+ <li>再按 <b>V1 接的大按鈕</b>：對應的圓圈會亮 → 代表接線和無線電都正常。</li>
 </ol>
 沒有 micro:bit 也可以先用鍵盤試這個畫面：1號 <kbd>F</kbd>＝咚、<kbd>D</kbd>＝喀；2號 <kbd>J</kbd>＝咚、<kbd>K</kbd>＝喀。
 </div>

@@ -1,36 +1,36 @@
-// 驅趕年獸小勇士：V1「鼓棒」程式（micro:bit V1 或 V2 都可以用）
+// 驅趕年獸小勇士：V1「鼓棒」程式（一塊板子＝一顆大按鈕）
 // 貼到 MakeCode（https://makecode.microbit.org）的「JavaScript」分頁，再下載燒錄到 V1。
+// 每一塊 V1 都燒同一個程式。
 //
-// 大按鈕接法（鱷魚夾）：
-//   紅色大按鈕（咚／鼓面）：一端接 P0，另一端接 GND
-//   藍色大按鈕（喀／鼓邊）：一端接 P1，另一端接 GND（簡單版可以不接）
-// micro:bit 上的 A 鍵＝咚、B 鍵＝喀，也可以用來測試。
+// 接線：大按鈕一端接 P0，另一端接 GND（只要兩條線）。
+// micro:bit 上的 A 鍵也算按一下，可以用來測試。
 //
-// 幾號勇士：開機預設 1 號。第二支鼓棒開機後「同時按 A+B」切換成 2 號
-// （LED 會顯示 1 或 2）。也可以直接把下面的 player 改成 2 再燒錄。
+// 這塊板子是誰的哪一顆鼓：按 B 鍵切換，順序是
+//   1號咚 → 1號喀 → 2號咚 → 2號喀 → 回到 1號咚
+// LED 會輪流顯示「號碼」和「鼓的圖案」：實心圓＝咚（紅色鼓面）、方框＝喀（藍色鼓邊）。
+// 關機後會回到下面 role 設定的值。不想每次開機都按 B，可以把 role 改成
+//   0＝1號咚、1＝1號喀、2＝2號咚、3＝2號喀，每塊板子分別燒錄。
 
-let player = 1
+let role = 0
 const GROUP = 27 // 無線電群組：V1、V2 要一樣；隔壁班干擾時兩邊一起改成別的數字
 
 radio.setGroup(GROUP)
 radio.setTransmitPower(7)
 pins.setPull(DigitalPin.P0, PinPullMode.PullUp)
-pins.setPull(DigitalPin.P1, PinPullMode.PullUp)
 
-const imgP1 = images.createImage(`
+const imgNum = [images.createImage(`
     . . # . .
     . # # . .
     . . # . .
     . . # . .
     . # # # .
-    `)
-const imgP2 = images.createImage(`
+    `), images.createImage(`
     . # # . .
     . . . # .
     . . # . .
     . # . . .
     . # # # .
-    `)
+    `)]
 const imgDon = images.createImage(`
     . # # # .
     # # # # #
@@ -45,58 +45,57 @@ const imgKa = images.createImage(`
     # . . . #
     # # # # #
     `)
+const imgHit = images.createImage(`
+    . . . . .
+    . . . . #
+    . . . # .
+    # . # . .
+    . # . . .
+    `)
+
+function player() { return Math.idiv(role, 2) + 1 }
+function kind() { return role % 2 + 1 } // 1＝咚、2＝喀
 
 let lastP0 = 1
-let lastP1 = 1
 let lastA = false
-let lastB = false
-let t0 = 0
-let t1 = 0
-let clearAt = 0
+let tHit = 0
+let busyUntil = 0
+let shown = -1
 
-function showPlayer() {
-    if (player == 1) imgP1.plotImage(0)
-    else imgP2.plotImage(0)
-}
-
-// kind：1＝咚（鼓面），2＝喀（鼓邊）
-function hit(kind: number) {
-    radio.sendNumber(player * 10 + kind)
-    if (kind == 1) imgDon.plotImage(0)
+function draw(now: number) {
+    const phase = Math.idiv(now, 700) % 2
+    if (phase == shown) return
+    shown = phase
+    if (phase == 0) imgNum[player() - 1].plotImage(0)
+    else if (kind() == 1) imgDon.plotImage(0)
     else imgKa.plotImage(0)
-    clearAt = input.runningTime() + 150
 }
 
-input.onButtonPressed(Button.AB, function () {
-    player = player == 1 ? 2 : 1
-    showPlayer()
+function hit() {
+    radio.sendNumber(player() * 10 + kind())
+    imgHit.plotImage(0)
+    busyUntil = input.runningTime() + 150
+    shown = -1
+}
+
+input.onButtonPressed(Button.B, function () {
+    role = (role + 1) % 4
+    busyUntil = 0
+    shown = -1
 })
 
 control.inBackground(function () {
     while (true) {
         const now = input.runningTime()
         const p0 = pins.digitalReadPin(DigitalPin.P0)
-        const p1 = pins.digitalReadPin(DigitalPin.P1)
         const a = input.buttonIsPressed(Button.A)
-        const b = input.buttonIsPressed(Button.B)
-        if (((p0 == 0 && lastP0 == 1) || (a && !lastA && !b)) && now - t0 > 60) {
-            t0 = now
-            hit(1)
-        }
-        if (((p1 == 0 && lastP1 == 1) || (b && !lastB && !a)) && now - t1 > 60) {
-            t1 = now
-            hit(2)
+        if (((p0 == 0 && lastP0 == 1) || (a && !lastA)) && now - tHit > 60) {
+            tHit = now
+            hit()
         }
         lastP0 = p0
-        lastP1 = p1
         lastA = a
-        lastB = b
-        if (clearAt > 0 && now > clearAt) {
-            clearAt = 0
-            showPlayer()
-        }
+        if (now > busyUntil) draw(now)
         basic.pause(2)
     }
 })
-
-showPlayer()
